@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { publishedToDate } from '$lib/ui/util/date'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import { Button } from 'mono-svelte'
   import { ArrowUturnUp, Icon } from 'svelte-hero-icons/dist'
   import type { ClassValue } from 'svelte/elements'

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Badge } from 'mono-svelte'
   import {
     ComputerDesktop,
@@ -87,10 +87,7 @@
         style="grid-area: icon;"
       />
     {/if}
-    <h2
-      class="font-medium text-base"
-      style="grid-area: title; place-self: end start;"
-    >
+    <h2 class="font-medium text-base" style="grid-area: title; place-self: end start;">
       {@render title?.()}
     </h2>
     {#if description}

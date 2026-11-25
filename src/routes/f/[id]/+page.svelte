@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { communityLink } from '$lib/app/util.svelte'
-  import { proxify } from '$lib/app/util/reactivity.svelte.js'
-  import EntityHeader from '$lib/ui/generic/EntityHeader.svelte'
-  import ItemList from '$lib/ui/generic/ItemList.svelte'
-  import { PostListShell } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { communityLink } from '#lib/app/util.svelte.ts'
+  import { proxify } from '#lib/app/util/reactivity.svelte.js'
+  import EntityHeader from '#lib/ui/generic/EntityHeader.svelte'
+  import ItemList from '#lib/ui/generic/ItemList.svelte'
+  import { PostListShell } from '#lib/ui/layout/index.ts'
   import { Expandable } from 'mono-svelte'
   import { SvelteURL } from 'svelte/reactivity'
 

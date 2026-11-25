@@ -1,10 +1,10 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { PiefedClient } from '$lib/api/piefed/adapter'
-  import { type ListingType } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { searchParam } from '$lib/app/util.svelte'
+  import { PiefedClient } from '#lib/api/piefed/adapter.ts'
+  import { type ListingType } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { searchParam } from '#lib/app/util.svelte.ts'
   import { Option, Select } from 'mono-svelte'
   import { type SelectProps } from 'mono-svelte/forms/select/Select.svelte'
   import {

@@ -37,9 +37,7 @@
       </div>
     {/if}
     <div class={['space-y-2', clazz]}>
-      <h1
-        class="text-slate-900 dark:text-zinc-100 text-xl font-medium text-center"
-      >
+      <h1 class="text-slate-900 dark:text-zinc-100 text-xl font-medium text-center">
         {title}
       </h1>
       {#if description}

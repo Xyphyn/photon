@@ -1,4 +1,4 @@
-import { client } from '$lib/api/client.svelte'
+import { client } from '#lib/api/client.svelte.ts'
 import type { PersonView } from 'lemmy-js-client'
 
 export class UserModel {

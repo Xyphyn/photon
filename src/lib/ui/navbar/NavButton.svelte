@@ -36,12 +36,7 @@
   {...rest}
   color="none"
   rounding="none"
-  class={[
-    'nav-btn',
-    adaptive && 'nav-btn-dynamic',
-    isSelected && 'nav-btn-selected',
-    clazz,
-  ]}
+  class={['nav-btn', adaptive && 'nav-btn-dynamic', isSelected && 'nav-btn-selected', clazz]}
   shadow="none"
   size="custom"
   {href}

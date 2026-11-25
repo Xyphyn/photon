@@ -1,4 +1,4 @@
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 import type {
   CommentView,
   CommunityView,
@@ -19,9 +19,10 @@ import type {
   Search,
   SearchResponse,
   TopicView,
-} from '$lib/api/types'
-import { profile } from '$lib/app/auth'
-import { recursiveEqual } from '$lib/app/util.svelte'
+} from '#lib/api/types/index.ts'
+
+import { profile } from '#lib/app/auth/index.ts'
+import { recursiveEqual } from '#lib/app/util.svelte.ts'
 import { SvelteMap } from 'svelte/reactivity'
 
 type FetchFn<P, R> = (params: P) => R
@@ -42,6 +43,7 @@ export class Feed<Params, Response> {
     if (!recursiveEqual(params, this.#lastParams)) {
       this.#data = undefined
     }
+
     this.#lastParams = params
 
     if (this.#data == null) this.#data = await this.#fetch(params)
@@ -150,9 +152,11 @@ export function feed<Type extends keyof FeedTypes>(
   init: (params: FeedTypes[Type][0]) => Promise<FeedTypes[Type][1]>,
 ): Feed<FeedTypes[Type][0], FeedTypes[Type][1]> {
   const feed = feeds.get(id)
+
   if (browser && feed) return feed
 
   const feedData = new Feed<any, any>(init)
+
   feeds.set(id, feedData)
 
   return feedData

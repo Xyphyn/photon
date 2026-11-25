@@ -1,6 +1,6 @@
-import { client } from '$lib/api/client.svelte'
-import { urlParam } from '$lib/app/util/params'
-import { feed } from '$lib/feature/feeds/feed.svelte.js'
+import { client } from '#lib/api/client.svelte.ts'
+import { urlParam } from '#lib/app/util/params.ts'
+import { feed } from '#lib/feature/feeds/feed.svelte.js'
 import type { MultiCommunityListingType, MultiCommunitySortType } from 'lemmy-js-client'
 
 export async function load({ fetch, parent, route, url }) {

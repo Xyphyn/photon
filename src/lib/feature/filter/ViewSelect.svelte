@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
   import { Option, Select } from 'mono-svelte'
   import { type SelectProps } from 'mono-svelte/forms/select/Select.svelte'
   import { Bars3, Icon, RectangleGroup, ViewColumns } from 'svelte-hero-icons/dist'

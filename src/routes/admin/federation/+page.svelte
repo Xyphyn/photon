@@ -1,28 +1,15 @@
 <script lang="ts">
-  import { client } from '$lib/api/client.svelte'
-  import type { Instance } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
-  import { Header } from '$lib/ui/layout'
-  import { publishedToDate } from '$lib/ui/util/date'
-  import {
-    Button,
-    FileInput,
-    Material,
-    Popover,
-    TextInput,
-    toast,
-  } from 'mono-svelte'
+  import { client } from '#lib/api/client.svelte.ts'
+  import type { Instance } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
+  import { Header } from '#lib/ui/layout/index.ts'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
+  import { Button, FileInput, Material, Popover, TextInput, toast } from 'mono-svelte'
   import RelativeDate from 'mono-svelte/util/RelativeDate.svelte'
-  import {
-    Check,
-    ExclamationTriangle,
-    Icon,
-    Plus,
-    XMark,
-  } from 'svelte-hero-icons/dist'
+  import { Check, ExclamationTriangle, Icon, Plus, XMark } from 'svelte-hero-icons/dist'
   import { flip } from 'svelte/animate'
   import { expoOut } from 'svelte/easing'
   import { preventDefault } from 'svelte/legacy'
@@ -137,8 +124,7 @@
       }
     }
 
-    reader.onerror = () =>
-      toast({ content: $t('toast.failCSV'), type: 'error' })
+    reader.onerror = () => toast({ content: $t('toast.failCSV'), type: 'error' })
 
     reader.readAsText(files[0])
   }
@@ -168,9 +154,7 @@
     <div class="flex-1 w-full max-h-168 h-full flex flex-col gap-2">
       <h2 class="font-bold text-lg">{$t('routes.admin.federation.blocked')}</h2>
       <form
-        onsubmit={preventDefault(() =>
-          moderateInstance(blockInstance.instance, true),
-        )}
+        onsubmit={preventDefault(() => moderateInstance(blockInstance.instance, true))}
         class="flex flex-row gap-2"
       >
         <TextInput
@@ -178,40 +162,27 @@
           class="flex-1"
           bind:value={blockInstance.instance}
         />
-        <Button
-          submit
-          loading={blockInstance.loading}
-          disabled={blockInstance.loading}
-        >
+        <Button submit loading={blockInstance.loading} disabled={blockInstance.loading}>
           {$t('routes.admin.federation.block')}
         </Button>
       </form>
       <Material class="h-full overflow-auto" color="uniform" rounding="2xl">
-        <ul
-          class="*:py-3 dark:divide-zinc-800! {allowInstance.instance != ''
-            ? 'opacity-50'
-            : ''}"
-        >
+        <ul class="*:py-3 dark:divide-zinc-800! {allowInstance.instance != '' ? 'opacity-50' : ''}">
           {#if blockedList.length > 0}
-            {#each blockedList.toSorted( (b, a) => b.domain.localeCompare(a.domain), ) as instance (instance.id)}
+            {#each blockedList.toSorted( (b, a) => b.domain.localeCompare(a.domain) ) as instance (instance.id)}
               <div
                 animate:flip={{ duration: 300, easing: expoOut }}
                 class="flex justify-between items-center first:pt-0 last:pb-0"
               >
                 <div class="flex flex-col">
                   <span class="font-medium">{instance.domain}</span>
-                  <span
-                    class="text-xs text-slate-600 dark:text-zinc-400 capitalize"
-                  >
+                  <span class="text-xs text-slate-600 dark:text-zinc-400 capitalize">
                     {instance.software ?? 'Unknown'} • <RelativeDate
                       date={publishedToDate(instance.published_at)}
                     />
                   </span>
                 </div>
-                <Button
-                  size="square-md"
-                  onclick={() => removeInstance(instance, true)}
-                  icon={XMark}
+                <Button size="square-md" onclick={() => removeInstance(instance, true)} icon={XMark}
                 ></Button>
               </div>
             {/each}
@@ -246,9 +217,7 @@
         {/if}
       </h2>
       <form
-        onsubmit={preventDefault(() =>
-          moderateInstance(allowInstance.instance, false),
-        )}
+        onsubmit={preventDefault(() => moderateInstance(allowInstance.instance, false))}
         class="flex flex-row gap-2"
       >
         <TextInput
@@ -256,27 +225,21 @@
           class="flex-1"
           bind:value={allowInstance.instance}
         />
-        <Button
-          submit
-          loading={allowInstance.loading}
-          disabled={allowInstance.loading}
-        >
+        <Button submit loading={allowInstance.loading} disabled={allowInstance.loading}>
           {$t('routes.admin.federation.allow')}
         </Button>
       </form>
       <Material class="h-full overflow-auto" color="uniform" rounding="2xl">
         <ul class="*:py-3 dark:divide-zinc-800!">
           {#if allowedList && allowedList.length > 0}
-            {#each allowedList.toSorted( (b, a) => b.domain.localeCompare(a.domain), ) as instance (instance.id)}
+            {#each allowedList.toSorted( (b, a) => b.domain.localeCompare(a.domain) ) as instance (instance.id)}
               <div
                 animate:flip={{ duration: 300, easing: expoOut }}
                 class="flex justify-between items-center first:pt-0 last:pb-0"
               >
                 <div class="flex flex-col">
                   <span class="font-medium">{instance.domain}</span>
-                  <span
-                    class="text-xs text-slate-600 dark:text-zinc-400 capitalize"
-                  >
+                  <span class="text-xs text-slate-600 dark:text-zinc-400 capitalize">
                     {instance.software ?? 'Unknown'} • <RelativeDate
                       date={publishedToDate(instance.published_at)}
                     />
@@ -294,9 +257,7 @@
               <Placeholder
                 icon={Check}
                 title={$t('routes.admin.federation.emptyAllow.title')}
-                description={$t(
-                  'routes.admin.federation.emptyAllow.description',
-                )}
+                description={$t('routes.admin.federation.emptyAllow.description')}
               />
             </div>
           {/if}

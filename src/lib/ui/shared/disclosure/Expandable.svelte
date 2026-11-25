@@ -37,11 +37,7 @@
       </div>
       {#if icon}
         <div
-          class={[
-            'ml-auto',
-            !open && 'rotate-90',
-            'transition-transform duration-300 ease-out',
-          ]}
+          class={['ml-auto', !open && 'rotate-90', 'transition-transform duration-300 ease-out']}
         >
           <Icon src={open ? Minus : Plus} size="15" micro class={[]} />
         </div>

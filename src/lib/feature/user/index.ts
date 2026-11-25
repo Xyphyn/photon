@@ -1,6 +1,6 @@
-import { client } from '$lib/api/client.svelte'
-import type { MyUserInfo } from '$lib/api/types'
-import { type ProfileInfo } from '$lib/app/auth'
+import { client } from '#lib/api/client.svelte.ts'
+import type { MyUserInfo } from '#lib/api/types/index.ts'
+import { type ProfileInfo } from '#lib/app/auth/index.ts'
 
 // TODO obliterate this file
 export async function blockUser(block: boolean, id: number) {

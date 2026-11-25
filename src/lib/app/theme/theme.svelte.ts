@@ -1,5 +1,5 @@
-import { browser } from '$app/environment'
-import { env } from '$env/dynamic/public'
+import { browser } from '$app/env'
+import { PUBLIC_COLORSCHEME } from '$app/env/public'
 import { getDefaultTheme, presets } from './presets'
 
 type ColorScheme = 'system' | 'light' | 'dark'
@@ -9,17 +9,13 @@ export interface ThemeData {
   themes: Theme[]
   currentTheme: number
 }
-
 export interface Theme {
   id: number
   colors: ThemeColors
   name: string
 }
-
 export interface ThemeColors {
-  [scheme: string]: {
-    [key: string]: string
-  }
+  [scheme: string]: { [key: string]: string }
 }
 
 export function hexToRgb(value: string) {
@@ -40,6 +36,7 @@ export function hexToRgb(value: string) {
 
   // Convert to RGB values
   const r = parseInt(hex.substring(0, 2), 16)
+
   const g = parseInt(hex.substring(2, 4), 16)
   const b = parseInt(hex.substring(4, 6), 16)
 
@@ -83,14 +80,10 @@ $effect.root(() => {
   })
   $effect(() => {
     if (browser) {
-      const prefersDark = window.matchMedia(
-        '(prefers-color-scheme: dark)',
-      ).matches
-
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
       const html = document.querySelector('html')
 
-      if (theme.colorScheme == 'system')
-        html?.classList.toggle('dark', prefersDark)
+      if (theme.colorScheme == 'system') html?.classList.toggle('dark', prefersDark)
       else html?.classList.toggle('dark', theme.colorScheme === 'dark')
 
       localStorage.setItem('colorScheme', theme.colorScheme)
@@ -98,13 +91,12 @@ $effect.root(() => {
   })
 })
 
-const configuredColorScheme = env.PUBLIC_COLORSCHEME ?? 'system'
+const configuredColorScheme = PUBLIC_COLORSCHEME ?? 'system'
 
 class ThemeState {
   constructor() {
     const localColorScheme: ColorScheme = browser
-      ? (localStorage.getItem('colorScheme') as ColorScheme) ||
-        configuredColorScheme
+      ? (localStorage.getItem('colorScheme') as ColorScheme) || configuredColorScheme
       : (configuredColorScheme as ColorScheme)
 
     this.#colorScheme = localColorScheme
@@ -118,8 +110,7 @@ class ThemeState {
     },
   )
   #current = $derived(
-    this.#data.themes.find((i) => i.id == this.#data.currentTheme) ??
-      getDefaultTheme(),
+    this.#data.themes.find((i) => i.id == this.#data.currentTheme) ?? getDefaultTheme(),
   )
   #colorScheme = $state<ColorScheme>(configuredColorScheme as ColorScheme)
   #vars = $derived(calculateVars(this.#current))
@@ -177,6 +168,7 @@ export const inDarkColorScheme = (): boolean => {
 
 function loadTheme() {
   if (!browser) return
+
   const localTheme = localStorage.getItem('theme.data')
 
   if (localTheme) {

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { View } from '$lib/app/settings.svelte'
-  import { parseURL } from '$lib/ui/form/Link.svelte'
+  import type { View } from '#lib/app/settings.svelte.ts'
+  import { parseURL } from '#lib/ui/form/Link.svelte'
   import { Material } from 'mono-svelte'
   import { Icon, Link } from 'svelte-hero-icons/dist'
   import { optimizeImageURL } from './post-helpers'

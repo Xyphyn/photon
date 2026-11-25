@@ -1,27 +1,26 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { page } from '$app/state'
-  import { site } from '$lib/api/client.svelte'
-  import { t } from '$lib/app/i18n'
-  import { LINKED_INSTANCE_URL } from '$lib/app/instance.svelte.js'
-  import { settings } from '$lib/app/settings.svelte'
-  import { proxify } from '$lib/app/util/reactivity.svelte.js'
-  import { Listing } from '$lib/feature/feeds/listing.svelte.js'
-  import { repos } from '$lib/feature/feeds/repo.svelte.js'
-  import Location from '$lib/feature/filter/Location.svelte'
-  import Sort from '$lib/feature/filter/Sort.svelte'
-  import ViewSelect from '$lib/feature/filter/ViewSelect.svelte'
-  import PostFeed from '$lib/feature/post/feed/PostFeed.svelte'
-  import VirtualFeed from '$lib/feature/post/feed/VirtualFeed.svelte'
-  import type { PostModel } from '$lib/feature/post/post.svelte.js'
-  import Skeleton from '$lib/ui/generic/Skeleton.svelte'
-  import { Header, Pageination } from '$lib/ui/layout'
+  import { site } from '#lib/api/client.svelte.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.js'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { proxify } from '#lib/app/util/reactivity.svelte.js'
+  import { Listing } from '#lib/feature/feeds/listing.svelte.js'
+  import { repos } from '#lib/feature/feeds/repo.svelte.js'
+  import Location from '#lib/feature/filter/Location.svelte'
+  import Sort from '#lib/feature/filter/Sort.svelte'
+  import ViewSelect from '#lib/feature/filter/ViewSelect.svelte'
+  import PostFeed from '#lib/feature/post/feed/PostFeed.svelte'
+  import VirtualFeed from '#lib/feature/post/feed/VirtualFeed.svelte'
+  import type { PostModel } from '#lib/feature/post/post.svelte.js'
+  import Skeleton from '#lib/ui/generic/Skeleton.svelte'
+  import { Header, Pageination } from '#lib/ui/layout/index.ts'
   import type { PostView } from 'lemmy-js-client'
   import { Button } from 'mono-svelte'
   import { ArrowRight, Icon } from 'svelte-hero-icons/dist'
 
   let { data = $bindable() } = $props()
-
   let listing = new Listing<PostModel, PostView>(
     data.feed instanceof Promise ? [] : data.feed.items,
     (p) => repos.posts.get(p),

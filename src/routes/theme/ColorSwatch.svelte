@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { hexToRgb } from '$lib/app/theme/theme.svelte'
+  import { hexToRgb } from '#lib/app/theme/theme.svelte.ts'
 
   interface Props {
     value: string
@@ -8,12 +8,7 @@
     onchange?: (value: string) => void
   }
 
-  let {
-    value = $bindable(),
-    oncontextmenu,
-    onchange,
-    class: clazz = '',
-  }: Props = $props()
+  let { value = $bindable(), oncontextmenu, onchange, class: clazz = '' }: Props = $props()
 </script>
 
 <div

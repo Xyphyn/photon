@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Tabs } from '$lib/ui/layout'
+  import { Tabs } from '#lib/ui/layout/index.ts'
 
   interface Props {
     children?: import('svelte').Snippet

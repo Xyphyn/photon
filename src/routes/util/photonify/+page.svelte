@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { photonify } from '$lib/app/markdown/renderers/plugins'
+  import { photonify } from '#lib/app/markdown/renderers/plugins.ts'
   import { TextInput } from 'mono-svelte'
 
   let link = $state('')
@@ -11,10 +11,6 @@
 <p>Convert a link from a Lemmy post to a Photon link.</p>
 
 <div class="flex flex-row items-center flex-wrap gap-4">
-  <TextInput
-    label="Input"
-    bind:value={link}
-    placeholder="https://lemmy.world/post/1"
-  />
+  <TextInput label="Input" bind:value={link} placeholder="https://lemmy.world/post/1" />
   <TextInput label="Output" value={photonified} />
 </div>

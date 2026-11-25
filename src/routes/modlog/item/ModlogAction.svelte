@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Modlog } from '$lib/api/types'
+  import type { Modlog } from '#lib/api/types/index.ts'
   import { Badge } from 'mono-svelte'
   import {
     CheckCircle,

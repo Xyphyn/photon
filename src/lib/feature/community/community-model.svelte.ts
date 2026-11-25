@@ -1,5 +1,5 @@
-import { client } from '$lib/api/client.svelte'
-import { profile } from '$lib/app/auth'
+import { client } from '#lib/api/client.svelte.ts'
+import { profile } from '#lib/app/auth/index.ts'
 import type { CommunityView, MultiCommunityView } from 'lemmy-js-client'
 
 export class CommunityModel {

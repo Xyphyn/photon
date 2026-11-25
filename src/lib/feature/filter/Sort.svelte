@@ -1,8 +1,8 @@
 <script lang="ts" generics="T extends PostSortType | CommunitySortType">
   import { page } from '$app/state'
-  import type { CommunitySortType, PostSortType } from '$lib/api/types'
-  import { t } from '$lib/app/i18n'
-  import { searchParam } from '$lib/app/util.svelte'
+  import type { CommunitySortType, PostSortType } from '#lib/api/types/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { searchParam } from '#lib/app/util.svelte.ts'
   import { Button, Option, Select } from 'mono-svelte'
   import { type SelectProps } from 'mono-svelte/forms/select/Select.svelte'
   import {

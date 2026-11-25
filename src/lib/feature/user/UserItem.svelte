@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { PersonView } from '$lib/api/types'
-  import { userLink } from '$lib/app/util.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
-  import LabelStat from '$lib/ui/info/LabelStat.svelte'
+  import type { PersonView } from '#lib/api/types/index.ts'
+  import { userLink } from '#lib/app/util.svelte.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
+  import LabelStat from '#lib/ui/info/LabelStat.svelte'
 
   interface Props {
     user: PersonView

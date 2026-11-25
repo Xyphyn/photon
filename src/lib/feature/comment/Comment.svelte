@@ -1,10 +1,10 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { t } from '$lib/app/i18n'
-  import Markdown from '$lib/app/markdown/Markdown.svelte'
-  import { settings } from '$lib/app/settings.svelte'
-  import { loader } from '$lib/app/util.svelte'
-  import { publishedToDate } from '$lib/ui/util/date'
+  import { t } from '#lib/app/i18n/index.ts'
+  import Markdown from '#lib/app/markdown/Markdown.svelte'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { loader } from '#lib/app/util.svelte.ts'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import { Button, Modal, toast } from 'mono-svelte'
   import RelativeDate, { formatRelativeDate } from 'mono-svelte/util/RelativeDate.svelte'
   import {

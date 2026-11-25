@@ -1,20 +1,20 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { page } from '$app/state'
-  import { client } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import { searchParam } from '$lib/app/util.svelte'
-  import CommunityLink from '$lib/feature/community/CommunityLink.svelte'
-  import { Listing } from '$lib/feature/feeds/listing.svelte'
-  import { postLink } from '$lib/feature/post'
-  import UserAutocomplete from '$lib/feature/user/UserAutocomplete.svelte'
-  import UserLink from '$lib/feature/user/UserLink.svelte'
-  import ObjectAutocomplete from '$lib/ui/form/ObjectAutocomplete.svelte'
-  import Fixate from '$lib/ui/generic/Fixate.svelte'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
-  import { Header, Pageination } from '$lib/ui/layout'
+  import { client } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { searchParam } from '#lib/app/util.svelte.ts'
+  import CommunityLink from '#lib/feature/community/CommunityLink.svelte'
+  import { Listing } from '#lib/feature/feeds/listing.svelte.ts'
+  import { postLink } from '#lib/feature/post/index.ts'
+  import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
+  import UserLink from '#lib/feature/user/UserLink.svelte'
+  import ObjectAutocomplete from '#lib/ui/form/ObjectAutocomplete.svelte'
+  import Fixate from '#lib/ui/generic/Fixate.svelte'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
+  import { Header, Pageination } from '#lib/ui/layout/index.ts'
   import { Button, Option, Select, Spinner } from 'mono-svelte'
   import {
     Bars3BottomRight,
@@ -27,7 +27,6 @@
   import ModlogItemTable from './item/ModlogItemTable.svelte'
 
   let { data } = $props()
-
   let listing = $derived(new Listing(data.modlog, (i) => i))
   let params = $derived(data.params)
 

@@ -20,10 +20,6 @@
   let photonified = $derived(photonify(href))
 </script>
 
-<a
-  href={photonified ?? href}
-  {title}
-  class="hover:underline text-blue-600 dark:text-blue-400"
->
+<a href={photonified ?? href} {title} class="hover:underline text-blue-600 dark:text-blue-400">
   {@render children?.()}
 </a>

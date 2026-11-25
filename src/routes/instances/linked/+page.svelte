@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import VirtualList from '$lib/app/render/VirtualList.svelte'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
-  import { publishedToDate } from '$lib/ui/util/date'
+  import { t } from '#lib/app/i18n/index.ts'
+  import VirtualList from '#lib/app/render/VirtualList.svelte'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import { Spinner, TextInput } from 'mono-svelte'
   import RelativeDate from 'mono-svelte/util/RelativeDate.svelte'
   import { Check } from 'svelte-hero-icons/dist'
@@ -41,14 +41,10 @@
       >
         {#snippet item(index)}
           {#if data.linked[index]}
-            <div
-              class="flex justify-between items-center first:pt-0 last:pb-0 my-3 px-6"
-            >
+            <div class="flex justify-between items-center first:pt-0 last:pb-0 my-3 px-6">
               <div class="flex flex-col">
                 <span class="font-medium">{data.linked[index].domain}</span>
-                <span
-                  class="text-xs text-slate-600 dark:text-zinc-400 capitalize"
-                >
+                <span class="text-xs text-slate-600 dark:text-zinc-400 capitalize">
                   {data.linked[index].software ?? 'Unknown'} • <RelativeDate
                     date={publishedToDate(data.linked[index].published)}
                   />

@@ -13,8 +13,7 @@ export default function (
       return src.match(/:::[^:\n]/)?.index
     },
     tokenizer(this: any, src: string) {
-      const rule =
-        /^:::[ \t]*spoiler[ \t]*([^\n]*)\n([\s\S]*?)\n[ \t]*:::[ \t]*(?:\n|$)/
+      const rule = /^:::[ \t]*spoiler[ \t]*([^\n]*)\n([\s\S]*?)\n[ \t]*:::[ \t]*(?:\n|$)/
       const match = rule.exec(src)
 
       if (match) {

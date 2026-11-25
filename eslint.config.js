@@ -4,7 +4,9 @@ import svelte from 'eslint-plugin-svelte'
 import globals from 'globals'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript-eslint'
-import svelteConfig from './svelte.config.js'
+import { loadConfig } from '@sveltejs/load-config'
+
+const svelteConfig = (await loadConfig('./', { traverse: false }))?.config
 
 const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url))
 
@@ -33,12 +35,7 @@ export default ts.config(
     },
   },
   {
-    files: [
-      'src/lib/**/*.ts',
-      '**/*.svelte',
-      '**/*.svelte.ts',
-      '**/*.svelte.js',
-    ],
+    files: ['src/lib/**/*.ts', '**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
     languageOptions: {
       parserOptions: {
         projectService: true,

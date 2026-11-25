@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { getClient } from '$lib/api/client.svelte'
+  import { getClient } from '#lib/api/client.svelte.ts'
   import type {
     CommunityResponse,
     CommunityView,
     SubscribedType,
-  } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
+  } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
   import { toast } from 'mono-svelte'
 
   interface Props {

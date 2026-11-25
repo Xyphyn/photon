@@ -1,7 +1,7 @@
-import { env } from '$env/dynamic/public'
-import type { CommentView, PersonView, Post } from '$lib/api/types'
-import { profile } from '$lib/app/auth'
-import { canParseUrl, findClosestNumber, isImage, isVideo } from '$lib/app/util.svelte'
+import { PUBLIC_IMAGE_PROXY } from '$app/env/public'
+import type { CommentView, PersonView, Post } from '#lib/api/types/index.ts'
+import { profile } from '#lib/app/auth/index.ts'
+import { canParseUrl, findClosestNumber, isImage, isVideo } from '#lib/app/util.svelte.ts'
 
 export const isCommentMutable = (comment: CommentView, me: PersonView) =>
   me.person.id == comment.creator.id
@@ -33,8 +33,9 @@ export const optimizeImageURL = (
       return urlStr
     }
 
-    const newUrl = new URL(env.PUBLIC_IMAGE_PROXY ? `${env.PUBLIC_IMAGE_PROXY}/thumbnail` : url)
-    if (env.PUBLIC_IMAGE_PROXY) newUrl.searchParams.set('url', encodeURIComponent(url.toString()))
+    const newUrl = new URL(PUBLIC_IMAGE_PROXY ? `${PUBLIC_IMAGE_PROXY}/thumbnail` : url)
+
+    if (PUBLIC_IMAGE_PROXY) newUrl.searchParams.set('url', encodeURIComponent(url.toString()))
 
     if (format) {
       newUrl.searchParams.set('format', format)
@@ -71,6 +72,7 @@ export function postLink(post: Post) {
 }
 
 export type MediaType = 'video' | 'image' | 'iframe' | 'embed' | 'poll' | 'event' | 'none'
+
 export type IframeType = 'youtube' | 'video' | 'none'
 
 export function mediaType(post?: Post | string): MediaType {

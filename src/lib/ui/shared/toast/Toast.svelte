@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Markdown from '$lib/app/markdown/Markdown.svelte'
+  import Markdown from '#lib/app/markdown/Markdown.svelte'
   import { Spinner } from 'mono-svelte'
   import {
     Check,
@@ -61,10 +61,7 @@
     {#if toast.title}
       <h1 class="text-base font-semibold">{toast.title}</h1>
     {/if}
-    <Markdown
-      source={toast.content}
-      class={toast.long ? 'text-[15px]' : 'text-sm font-medium'}
-    />
+    <Markdown source={toast.content} class={toast.long ? 'text-[15px]' : 'text-sm font-medium'} />
   </div>
   <div class="absolute top-0 right-0 flex items-center gap-1 m-1">
     {#if toast.action}

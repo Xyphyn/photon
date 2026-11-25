@@ -1,6 +1,6 @@
 <script>
-  import { t } from '$lib/app/i18n'
-  import { Tabs } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { Tabs } from '#lib/ui/layout/index.ts'
 
   let { children } = $props()
 </script>

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button, Material } from 'mono-svelte'
 
   function getError(message: string): { string: string; code: boolean } {
@@ -14,9 +14,7 @@
   }
 </script>
 
-<div
-  class="flex flex-col gap-4 my-auto h-full justify-center max-w-xl w-full mx-auto"
->
+<div class="flex flex-col gap-4 my-auto h-full justify-center max-w-xl w-full mx-auto">
   <Material rounding="3xl" padding="xl" color="error" class="space-y-2">
     <h1 class="text-4xl font-medium flex items-center flex-row gap-2 font-mono">
       {page.status}

@@ -1,6 +1,6 @@
-import { profile } from '$lib/app/auth'
-import { DEFAULT_INSTANCE_URL } from '$lib/app/instance.svelte'
-import { instanceToURL } from '$lib/app/util.svelte'
+import { profile } from '#lib/app/auth/index.ts'
+import { DEFAULT_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+import { instanceToURL } from '#lib/app/util.svelte.ts'
 import { error } from '@sveltejs/kit'
 import { BaseClient, DEFAULT_CLIENT_TYPE, type ClientType } from './base'
 import { LemmyV3Client } from './lemmy-v3/adapter'
@@ -24,8 +24,7 @@ export const site = new SiteData()
 
 async function customFetch(
   func:
-    | ((input: RequestInfo | URL, init?: RequestInit | undefined) => Promise<Response>)
-    | undefined,
+    ((input: RequestInfo | URL, init?: RequestInit | undefined) => Promise<Response>) | undefined,
   input: RequestInfo | URL,
   init?: RequestInit | undefined,
   auth?: string,

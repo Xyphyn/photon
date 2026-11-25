@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { env } from '$env/dynamic/public'
-  import { locale, t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import Location from '$lib/feature/filter/Location.svelte'
-  import Sort from '$lib/feature/filter/Sort.svelte'
-  import ViewSelect from '$lib/feature/filter/ViewSelect.svelte'
-  import Link from '$lib/ui/form/Link.svelte'
-  import Switch from '$lib/ui/form/Switch.svelte'
-  import { CommonList } from '$lib/ui/layout'
+  import { PUBLIC_XYLIGHT_MODE } from '$app/env/public'
+  import { locale, t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import Location from '#lib/feature/filter/Location.svelte'
+  import Sort from '#lib/feature/filter/Sort.svelte'
+  import ViewSelect from '#lib/feature/filter/ViewSelect.svelte'
+  import Link from '#lib/ui/form/Link.svelte'
+  import Switch from '#lib/ui/form/Switch.svelte'
+  import { CommonList } from '#lib/ui/layout/index.ts'
   import { Button, Option, Select } from 'mono-svelte'
   import {
     ArrowsPointingOut,
@@ -36,16 +36,12 @@
     Trophy,
     ViewColumns,
   } from 'svelte-hero-icons/dist'
+
   import Setting from '../Setting.svelte'
   import ToggleSetting from '../ToggleSetting.svelte'
   import Filter from './Filter.svelte'
 
-  let localeMap: Map<
-    string,
-    {
-      name: string
-    }
-  > = new Map([
+  let localeMap: Map<string, { name: string }> = new Map([
     ['en', { name: 'English' }],
     ['ar', { name: 'العربية' }],
     ['he', { name: 'עברית' }],
@@ -69,7 +65,7 @@
 </script>
 
 <CommonList>
-  {#if env.PUBLIC_XYLIGHT_MODE}
+  {#if PUBLIC_XYLIGHT_MODE}
     <Setting icon={Heart}>
       {#snippet title()}
         <span class="dark:text-pink-400 text-pink-600">
@@ -116,8 +112,7 @@
     </Select>
   </Setting>
   {#if $locale == 'he' || $locale == 'ar'}
-    <ToggleSetting bind:checked={settings.useRtl} title={$t('settings.app.lang.useRtl.title')}
-    ></ToggleSetting>
+    <ToggleSetting bind:checked={settings.useRtl} title={$t('settings.app.lang.useRtl.title')} />
   {/if}
   <Setting icon={ViewColumns}>
     {#snippet title()}

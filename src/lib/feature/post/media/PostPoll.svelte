@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { client } from '$lib/api/client.svelte'
-  import { PiefedClient } from '$lib/api/piefed/adapter'
-  import type { Post, PostPoll } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import { CommonList } from '$lib/ui/layout'
-  import EndPlaceholder from '$lib/ui/layout/EndPlaceholder.svelte'
-  import { publishedToDate } from '$lib/ui/util/date'
-  import { formatRelativeDate } from '$lib/ui/util/RelativeDate.svelte'
+  import { client } from '#lib/api/client.svelte.ts'
+  import { PiefedClient } from '#lib/api/piefed/adapter.ts'
+  import type { Post, PostPoll } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { CommonList } from '#lib/ui/layout/index.ts'
+  import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
+  import { formatRelativeDate } from '#lib/ui/util/RelativeDate.svelte'
   import { Button, toast } from 'mono-svelte'
   import { expoOut } from 'svelte/easing'
   import { slide } from 'svelte/transition'
@@ -20,15 +20,12 @@
   let { post }: Props = $props()
 
   let selected = $state<number | number[] | undefined>(
-    post.poll.my_votes?.length == 1
-      ? post.poll.my_votes[0]
-      : post.poll.my_votes,
+    post.poll.my_votes?.length == 1 ? post.poll.my_votes[0] : post.poll.my_votes,
   )
 
   let canVote = $state<boolean>(
     !(
-      (post.poll.end_poll &&
-        publishedToDate(post.poll.end_poll).getTime() < Date.now()) ||
+      (post.poll.end_poll && publishedToDate(post.poll.end_poll).getTime() < Date.now()) ||
       !profile.current.jwt ||
       (post.poll.my_votes?.length ?? 0) > 0
     ),
@@ -97,11 +94,8 @@
   <CommonList class="">
     {#each options.toSorted((a, b) => a.sort_order - b.sort_order) as choice}
       {@const active =
-        selected == choice.id ||
-        (typeof selected !== 'number' && selected?.includes(choice.id))}
-      {@const percentage = Math.floor(
-        (choice.num_votes / totalVotes || 0) * 100,
-      )}
+        selected == choice.id || (typeof selected !== 'number' && selected?.includes(choice.id))}
+      {@const percentage = Math.floor((choice.num_votes / totalVotes || 0) * 100)}
       {@const multi = post.poll.mode != 'single'}
       <li
         class="relative z-10 overflow-hidden has-disabled:pointer-events-none"
@@ -122,9 +116,7 @@
             style="width: {percentage}%; transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);"
           ></div>
         {/if}
-        <label
-          class="px-4 py-2 w-full text-left flex flex-row gap-2 items-center"
-        >
+        <label class="px-4 py-2 w-full text-left flex flex-row gap-2 items-center">
           {#if !multi}
             <input
               class="appearance-none absolute inset-0 cursor-pointer w-full h-full peer"
@@ -144,9 +136,7 @@
               disabled={!canVote}
             />
           {/if}
-          <div
-            class={['choice-indicator', multi ? 'rounded-md' : 'rounded-full']}
-          >
+          <div class={['choice-indicator', multi ? 'rounded-md' : 'rounded-full']}>
             <div></div>
           </div>
           <div class={['choice-text', 'text-slate-600 dark:text-zinc-400']}>
@@ -165,13 +155,7 @@
     {$t('post.poll.votes', { votes: totalVotes })}
     {#snippet action()}
       {#if (selected && canVote) || loading}
-        <Button
-          class="w-24"
-          color="primary"
-          submit
-          {loading}
-          disabled={loading}
-        >
+        <Button class="w-24" color="primary" submit {loading} disabled={loading}>
           {$t('form.submit')}
         </Button>
       {:else if post.poll.end_poll}

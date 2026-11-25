@@ -1,6 +1,6 @@
-import { client } from '$lib/api/client.svelte'
-import { type ModlogKind } from '$lib/api/types'
-import { urlParam } from '$lib/app/util/params'
+import { client } from '#lib/api/client.svelte.ts'
+import { type ModlogKind } from '#lib/api/types/index.ts'
+import { urlParam } from '#lib/app/util/params.ts'
 
 export async function load({ url, fetch }) {
   const community = urlParam.number(url, 'community')

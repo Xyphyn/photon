@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
   import { Button, Menu, MenuButton } from 'mono-svelte'
   import {
     Bookmark,

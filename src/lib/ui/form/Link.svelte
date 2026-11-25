@@ -19,14 +19,7 @@
     icon?: import('svelte').Snippet
   }
 
-  let {
-    href,
-    highlight = false,
-    children,
-    class: clazz = '',
-    icon,
-    ...rest
-  }: Props = $props()
+  let { href, highlight = false, children, class: clazz = '', icon, ...rest }: Props = $props()
 </script>
 
 <a

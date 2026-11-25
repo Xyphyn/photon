@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Person } from '$lib/api/types'
-  import { t } from '$lib/app/i18n'
-  import MarkdownEditor from '$lib/app/markdown/MarkdownEditor.svelte'
+  import type { Person } from '#lib/api/types/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
   import { Button, Modal } from 'mono-svelte'
   import UserLink from '../user/UserLink.svelte'
 

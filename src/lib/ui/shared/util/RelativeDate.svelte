@@ -1,6 +1,6 @@
 <script lang="ts" module>
-  import { locale } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
+  import { locale } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
 
   export function formatRelativeDate(
     date: Date,

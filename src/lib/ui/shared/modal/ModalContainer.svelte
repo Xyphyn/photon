@@ -25,12 +25,7 @@
             : 'flex-row'}"
         >
           {#each $shownModal.actions as action (action)}
-            <Button
-              size="lg"
-              class="flex-1 w-full"
-              onclick={action.action}
-              color={action.type}
-            >
+            <Button size="lg" class="flex-1 w-full" onclick={action.action} color={action.type}>
               {#if action.icon}
                 <Icon src={action.icon} mini size="16" />
               {/if}

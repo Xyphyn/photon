@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import CommentItem from '$lib/feature/comment/CommentItem.svelte'
-  import { isCommentView } from '$lib/feature/legacy/item'
-  import { PostItem } from '$lib/feature/post'
-  import Fixate from '$lib/ui/generic/Fixate.svelte'
-  import { CommonList, Header, Pageination } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import CommentItem from '#lib/feature/comment/CommentItem.svelte'
+  import { isCommentView } from '#lib/feature/legacy/item.ts'
+  import { PostItem } from '#lib/feature/post/index.ts'
+  import Fixate from '#lib/ui/generic/Fixate.svelte'
+  import { CommonList, Header, Pageination } from '#lib/ui/layout/index.ts'
 
   let { data = $bindable() } = $props()
 </script>
@@ -24,8 +24,5 @@
 </CommonList>
 
 <Fixate placement="bottom">
-  <Pageination
-    bind:page={data.filters.value.page}
-    href={(page) => `?page=${page}`}
-  />
+  <Pageination bind:page={data.filters.value.page} href={(page) => `?page=${page}`} />
 </Fixate>

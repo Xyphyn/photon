@@ -16,12 +16,12 @@
 </script>
 
 <script lang="ts">
-  import { site } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import FormattedNumber from '$lib/ui/util/FormattedNumber.svelte'
+  import { site } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import FormattedNumber from '#lib/ui/util/FormattedNumber.svelte'
   import { toast } from 'mono-svelte'
   import { ChevronDown, ChevronUp, Icon } from 'svelte-hero-icons/dist'
   import { backOut } from 'svelte/easing'

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Header, Tabs } from '$lib/ui/layout'
+  import { Header, Tabs } from '#lib/ui/layout/index.ts'
 
   let { children } = $props()
 </script>

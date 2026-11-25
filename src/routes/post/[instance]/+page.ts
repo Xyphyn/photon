@@ -1,5 +1,5 @@
 import { resolve } from '$app/paths'
-import { profile } from '$lib/app/auth'
+import { profile } from '#lib/app/auth/index.ts'
 import { error, redirect } from '@sveltejs/kit'
 
 export function load({ params }) {

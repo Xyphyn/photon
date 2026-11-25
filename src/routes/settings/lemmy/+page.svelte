@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import { CommonList } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { CommonList } from '#lib/ui/layout/index.ts'
   import { Switch } from 'mono-svelte'
   import {
     Bars3,

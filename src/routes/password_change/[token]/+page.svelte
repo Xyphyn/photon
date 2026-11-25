@@ -1,14 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { getClient, validateInstance } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import {
-    DEFAULT_INSTANCE_URL,
-    LINKED_INSTANCE_URL,
-  } from '$lib/app/instance.svelte'
-  import { Header } from '$lib/ui/layout'
+  import { getClient, validateInstance } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { DEFAULT_INSTANCE_URL, LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+  import { Header } from '#lib/ui/layout/index.ts'
   import { Button, TextInput, toast } from 'mono-svelte'
   import { preventDefault } from 'svelte/legacy'
 
@@ -28,8 +25,7 @@
   async function submit() {
     loading = true
     try {
-      if (!(await validateInstance(instance)))
-        throw new Error($t('toast.failInstanceURL'))
+      if (!(await validateInstance(instance))) throw new Error($t('toast.failInstanceURL'))
 
       await getClient(instance).passwordChangeAfterReset({
         password: password,

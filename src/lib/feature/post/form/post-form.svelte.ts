@@ -1,6 +1,12 @@
-import { client } from '$lib/api/client.svelte'
-import { PiefedClient } from '$lib/api/piefed/adapter'
-import type { Community, CommunityTag, PostEvent, PostPoll, PostView } from '$lib/api/types'
+import { client } from '#lib/api/client.svelte.ts'
+import { PiefedClient } from '#lib/api/piefed/adapter.ts'
+import type {
+  Community,
+  CommunityTag,
+  PostEvent,
+  PostPoll,
+  PostView,
+} from '#lib/api/types/index.ts'
 
 export type PostFormInit = {
   type?: 'normal' | 'poll' | 'event'

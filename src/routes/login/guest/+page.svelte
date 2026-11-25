@@ -1,17 +1,13 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import {
-    BaseClient,
-    type ClientType,
-    DEFAULT_CLIENT_TYPE,
-  } from '$lib/api/base'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import { LINKED_INSTANCE_URL } from '$lib/app/instance.svelte'
-  import { DOMAIN_REGEX_FORMS, instanceToURL } from '$lib/app/util.svelte'
-  import { Header } from '$lib/ui/layout'
+  import { BaseClient, type ClientType, DEFAULT_CLIENT_TYPE } from '#lib/api/base.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+  import { DOMAIN_REGEX_FORMS, instanceToURL } from '#lib/app/util.svelte.ts'
+  import { Header } from '#lib/ui/layout/index.ts'
   import { Button, Spinner, TextInput, toast } from 'mono-svelte'
   import { debounce } from 'mono-svelte/util/time'
   import { expoOut } from 'svelte/easing'
@@ -23,8 +19,7 @@
     children?: import('svelte').Snippet
   }
 
-  let { ref = page.url.searchParams.get('redirect') ?? '/', children }: Props =
-    $props()
+  let { ref = page.url.searchParams.get('redirect') ?? '/', children }: Props = $props()
 
   let form = $state<{
     instance: string
@@ -39,9 +34,7 @@
   })
 
   async function checkInstance() {
-    const type = await BaseClient.fetchInfo(
-      new URL(instanceToURL(form.instance)),
-    )
+    const type = await BaseClient.fetchInfo(new URL(instanceToURL(form.instance)))
     if (type == null) throw Error('not_live_supported')
     form.client = type?.type
   }

@@ -1,5 +1,5 @@
-import { client } from '$lib/api/client.svelte'
-import { urlParam } from '$lib/app/util/params'
+import { client } from '#lib/api/client.svelte.ts'
+import { urlParam } from '#lib/app/util/params.ts'
 
 export async function load({ fetch, url }) {
   const cursor = urlParam.optional(url, 'cursor')

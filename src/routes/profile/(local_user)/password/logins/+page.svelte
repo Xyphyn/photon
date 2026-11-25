@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Listing } from '$lib/feature/feeds/listing.svelte.js'
-  import { publishedToDate } from '$lib/ui/util/date'
+  import { Listing } from '#lib/feature/feeds/listing.svelte.js'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import { Material } from 'mono-svelte'
   import RelativeDate from 'mono-svelte/util/RelativeDate.svelte'
   import { UAParser } from 'ua-parser-js'

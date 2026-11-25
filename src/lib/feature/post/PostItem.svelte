@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { View } from '$lib/app/settings.svelte'
+  import type { View } from '#lib/app/settings.svelte.ts'
   import type { ClassValue } from 'svelte/elements'
   import { Post } from '.'
   import type { PostModel } from './post.svelte'

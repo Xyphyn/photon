@@ -1,7 +1,7 @@
 <script lang="ts">
-  import CommunityForm from '$lib/feature/community/CommunityForm.svelte'
-  import { repos } from '$lib/feature/feeds/repo.svelte.js'
-  import { Header } from '$lib/ui/layout'
+  import CommunityForm from '#lib/feature/community/CommunityForm.svelte'
+  import { repos } from '#lib/feature/feeds/repo.svelte.js'
+  import { Header } from '#lib/ui/layout/index.ts'
 
   let { data } = $props()
   let community = $derived(repos.communities.get(data.community.community_view))

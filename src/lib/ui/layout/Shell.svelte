@@ -1,11 +1,7 @@
 <script lang="ts">
-  import { settings } from '$lib/app/settings.svelte'
+  import { settings } from '#lib/app/settings.svelte.ts'
   import type { Snippet } from 'svelte'
-  import type {
-    ClassValue,
-    HTMLAttributes,
-    UIEventHandler,
-  } from 'svelte/elements'
+  import type { ClassValue, HTMLAttributes, UIEventHandler } from 'svelte/elements'
   import { scrollY } from 'svelte/reactivity/window'
   import InvertedCorner from './InvertedCorner.svelte'
 
@@ -37,17 +33,10 @@
 
 {@render children?.()}
 <div class="min-h-screen flex flex-col">
-  <div
-    class={['shell-navbar-holder', !dockVisible && 'max-md:-bottom-24!']}
-    aria-hidden="true"
-  >
+  <div class={['shell-navbar-holder', !dockVisible && 'max-md:-bottom-24!']} aria-hidden="true">
     <div class="md:hidden flex justify-between" dir="ltr">
-      <InvertedCorner
-        class="w-8 h-8 text-slate-50 dark:text-zinc-950 rotate-270"
-      />
-      <InvertedCorner
-        class="w-8 h-8 text-slate-50 dark:text-zinc-950 rotate-180"
-      />
+      <InvertedCorner class="w-8 h-8 text-slate-50 dark:text-zinc-950 rotate-270" />
+      <InvertedCorner class="w-8 h-8 text-slate-50 dark:text-zinc-950 rotate-180" />
     </div>
     {@render navbar?.({
       class: ['shell-navbar'],

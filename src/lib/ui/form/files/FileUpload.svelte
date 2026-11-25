@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { UploadImageResponse } from '$lib/api/types'
-  import { t } from '$lib/app/i18n'
-  import { formatBytes, loader } from '$lib/app/util.svelte'
+  import type { UploadImageResponse } from '#lib/api/types/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { formatBytes, loader } from '#lib/app/util.svelte.ts'
   import { Button, Modal } from 'mono-svelte'
   import { untrack, type Snippet } from 'svelte'
   import { DocumentPlus, Icon } from 'svelte-hero-icons/dist'

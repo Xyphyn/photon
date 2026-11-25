@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Markdown from '$lib/app/markdown/Markdown.svelte'
+  import Markdown from '#lib/app/markdown/Markdown.svelte'
   import { Button } from 'mono-svelte'
   import { ChevronDoubleDown, Icon } from 'svelte-hero-icons/dist'
   import type { ClassValue } from 'svelte/elements'

@@ -1,4 +1,4 @@
-import { profile } from '$lib/app/auth'
+import { profile } from '#lib/app/auth/index.ts'
 import { redirect } from '@sveltejs/kit'
 
 export async function load({ params }) {

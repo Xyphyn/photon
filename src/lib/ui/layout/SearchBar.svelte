@@ -1,6 +1,6 @@
 <script lang="ts">
   import { navigating, page } from '$app/state'
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button, TextInput } from 'mono-svelte'
   import { MagnifyingGlass } from 'svelte-hero-icons/dist'
 

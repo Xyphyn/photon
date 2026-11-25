@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { client } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { loader } from '$lib/app/util.svelte'
-  import { ban } from '$lib/feature/moderation/moderation'
-  import type { UserModel } from '$lib/feature/user/user.svelte'
-  import UserNote from '$lib/feature/user/UserNote.svelte'
+  import { client } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { loader } from '#lib/app/util.svelte.ts'
+  import { ban } from '#lib/feature/moderation/moderation.ts'
+  import type { UserModel } from '#lib/feature/user/user.svelte.ts'
+  import UserNote from '#lib/feature/user/UserNote.svelte'
   import { Button, Menu, MenuButton, Modal, removeToast, toast } from 'mono-svelte'
   import {
     AtSymbol,

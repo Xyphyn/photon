@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { createEventDispatcher, onDestroy, onMount } from 'svelte'
 
   // https://github.com/sveltejs/svelte/issues/3088#issuecomment-505785516
@@ -11,10 +11,15 @@
 
   onMount(() => {
     if (!browser) return
+
     portal = document?.createElement('div')
+
     if (portal) portal.className = 'portal-mount'
+
     document?.body.appendChild(portal)
+
     if (slottedElements) portal?.appendChild(slottedElements)
+
     dispatch('mounted')
   })
 

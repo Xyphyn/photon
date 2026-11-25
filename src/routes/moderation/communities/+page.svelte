@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { CommunityModel } from '$lib/feature/community/community-model.svelte'
-  import CommunityItem from '$lib/feature/community/CommunityItem.svelte'
-  import { CommonList, Header } from '$lib/ui/layout'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { CommunityModel } from '#lib/feature/community/community-model.svelte.ts'
+  import CommunityItem from '#lib/feature/community/CommunityItem.svelte'
+  import { CommonList, Header } from '#lib/ui/layout/index.ts'
   import { Button, Spinner } from 'mono-svelte'
 </script>
 

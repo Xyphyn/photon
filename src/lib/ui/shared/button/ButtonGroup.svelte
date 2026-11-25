@@ -7,12 +7,7 @@
     children?: Snippet
   }
 
-  let {
-    orientation = 'horizontal',
-    children,
-    class: clazz,
-    ...rest
-  }: Props = $props()
+  let { orientation = 'horizontal', children, class: clazz, ...rest }: Props = $props()
 </script>
 
 <div

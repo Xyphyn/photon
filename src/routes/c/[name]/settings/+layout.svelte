@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { communityLink } from '$lib/app/util.svelte'
-  import { repos } from '$lib/feature/feeds/repo.svelte'
-  import { Tabs } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { communityLink } from '#lib/app/util.svelte.ts'
+  import { repos } from '#lib/feature/feeds/repo.svelte.ts'
+  import { Tabs } from '#lib/ui/layout/index.ts'
   import type { PageData } from './$types'
 
   interface Props {

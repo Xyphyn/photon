@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { client } from '$lib/api/client.svelte'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
+  import { client } from '#lib/api/client.svelte.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button, TextInput, toast } from 'mono-svelte'
 
   interface Props {

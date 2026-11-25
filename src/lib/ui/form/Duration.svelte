@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Option, Select, TextInput } from 'mono-svelte'
 
   const multipliers = {
@@ -35,20 +35,10 @@
 
 <div class="flex flex-row items-end gap-2">
   {#if duration != 'permanent'}
-    <TextInput
-      {min}
-      {max}
-      type="number"
-      label="Number"
-      class="w-24"
-      bind:value={number}
+    <TextInput {min} {max} type="number" label="Number" class="w-24" bind:value={number}
     ></TextInput>
   {/if}
-  <Select
-    baseClass="flex-1"
-    label={$t('form.time.duration')}
-    bind:value={duration}
-  >
+  <Select baseClass="flex-1" label={$t('form.time.duration')} bind:value={duration}>
     <Option value="minute">{$t('form.time.minutes')}</Option>
     <Option value="hour">{$t('form.time.hours')}</Option>
     <Option value="day">{$t('form.time.days')}</Option>

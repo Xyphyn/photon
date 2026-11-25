@@ -1,6 +1,6 @@
-import { client } from '$lib/api/client.svelte'
-import type { Person, PostView } from '$lib/api/types'
-import { settings } from '$lib/app/settings.svelte'
+import { client } from '#lib/api/client.svelte.ts'
+import type { Person, PostView } from '#lib/api/types/index.ts'
+import { settings } from '#lib/app/settings.svelte.ts'
 import { mediaType } from './post-helpers'
 
 type VoteStatus = 'upvoted' | 'none' | 'downvoted'

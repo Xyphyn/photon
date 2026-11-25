@@ -13,19 +13,9 @@
     children?: import('svelte').Snippet
   }
 
-  let {
-    href,
-    icon,
-    class: clazz = '',
-    customIcon,
-    children,
-    label,
-    ...rest
-  }: Props = $props()
+  let { href, icon, class: clazz = '', customIcon, children, label, ...rest }: Props = $props()
 
-  let selected = $derived(
-    page.url.pathname.startsWith(href ?? '2026-02-08 hey guyz') ?? false,
-  )
+  let selected = $derived(page.url.pathname.startsWith(href ?? '2026-02-08 hey guyz') ?? false)
 </script>
 
 <Button

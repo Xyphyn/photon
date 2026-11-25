@@ -1,9 +1,9 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import { profile, type ProfileInfo } from '$lib/app/auth'
-  import { LINKED_INSTANCE_URL } from '$lib/app/instance.svelte'
-  import SidebarButton from '$lib/ui/sidebar/SidebarButton.svelte'
+  import { profile, type ProfileInfo } from '#lib/app/auth/index.ts'
+  import { LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+  import SidebarButton from '#lib/ui/sidebar/SidebarButton.svelte'
   import { Icon, QuestionMarkCircle } from 'svelte-hero-icons/dist'
   import ProfileAvatar from '../legacy/ProfileAvatar.svelte'
 
@@ -40,11 +40,7 @@
   {#snippet customIcon()}
     <ProfileAvatar profile={prof} selected={profile.current?.id == prof.id} />
   {/snippet}
-  <span
-    class="inline-flex flex-col gap-0 {profile.current?.id == prof.id
-      ? 'font-semibold'
-      : ''}"
-  >
+  <span class="inline-flex flex-col gap-0 {profile.current?.id == prof.id ? 'font-semibold' : ''}">
     {prof.username ?? prof.user?.local_user_view.person.name}
     {#if !guest && !LINKED_INSTANCE_URL}
       <span class="text-slate-500 dark:text-zinc-400 font-normal text-xs">

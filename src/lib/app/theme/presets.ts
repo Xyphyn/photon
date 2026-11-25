@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/public'
+import { PUBLIC_THEME } from '$app/env/public'
 import type { Theme, ThemeColors } from './theme.svelte'
 
 const PHOTON_DEFAULT = {
@@ -41,22 +41,20 @@ const PHOTON_DEFAULT = {
 }
 
 export function getDefaultColors(): ThemeColors {
-  return env.PUBLIC_THEME ? JSON.parse(env.PUBLIC_THEME) : PHOTON_DEFAULT
+  return PUBLIC_THEME ? JSON.parse(PUBLIC_THEME) : PHOTON_DEFAULT
 }
 
 export function getDefaultTheme(): Theme {
   return {
     id: 0,
     colors: getDefaultColors(),
-    name: env.PUBLIC_THEME ? 'Instance Default' : 'Mono',
+    name: PUBLIC_THEME ? 'Instance Default' : 'Mono',
   }
 }
 
 export const presets: Theme[] = [
   getDefaultTheme(),
-  ...(env.PUBLIC_THEME
-    ? [{ colors: PHOTON_DEFAULT, id: -10, name: 'Mono' }]
-    : []),
+  ...(PUBLIC_THEME ? [{ colors: PHOTON_DEFAULT, id: -10, name: 'Mono' }] : []),
   {
     colors: {
       slate: {

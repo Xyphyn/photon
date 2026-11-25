@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { proxify } from '$lib/app/util/reactivity.svelte.js'
-  import PictrsImage from '$lib/feature/user/PictrsImage.svelte'
-  import Fixate from '$lib/ui/generic/Fixate.svelte'
-  import { Header, Pageination } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { proxify } from '#lib/app/util/reactivity.svelte.js'
+  import PictrsImage from '#lib/feature/user/PictrsImage.svelte'
+  import Fixate from '#lib/ui/generic/Fixate.svelte'
+  import { Header, Pageination } from '#lib/ui/layout/index.ts'
   import { flip } from 'svelte/animate'
   import { expoInOut } from 'svelte/easing'
 

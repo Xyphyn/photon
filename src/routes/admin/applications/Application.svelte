@@ -1,24 +1,18 @@
 <script lang="ts">
-  import { client } from '$lib/api/client.svelte'
+  import { client } from '#lib/api/client.svelte.ts'
   import type {
     ApproveRegistrationApplication,
     RegistrationApplicationView,
-  } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import ApplicationDenyModal from '$lib/feature/moderation/ApplicationDenyModal.svelte'
-  import UserLink from '$lib/feature/user/UserLink.svelte'
-  import { publishedToDate } from '$lib/ui/util/date'
+  } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import ApplicationDenyModal from '#lib/feature/moderation/ApplicationDenyModal.svelte'
+  import UserLink from '#lib/feature/user/UserLink.svelte'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import { Button, ButtonGroup, Label, Material, toast } from 'mono-svelte'
   import RelativeDate from 'mono-svelte/util/RelativeDate.svelte'
-  import {
-    Check,
-    Icon,
-    ShieldCheck,
-    ShieldExclamation,
-    XMark,
-  } from 'svelte-hero-icons/dist'
+  import { Check, Icon, ShieldCheck, ShieldExclamation, XMark } from 'svelte-hero-icons/dist'
 
   interface Props {
     application: RegistrationApplicationView
@@ -56,13 +50,9 @@
     }
 
     try {
-      await client().approveRegistrationApplication(
-        registrationApplicationAnswer,
-      )
+      await client().approveRegistrationApplication(registrationApplicationAnswer)
       toast({
-        content: approve
-          ? $t('toast.approvedApplication')
-          : $t('toast.deniedApplication'),
+        content: approve ? $t('toast.approvedApplication') : $t('toast.deniedApplication'),
         type: 'success',
       })
       application.creator_local_user.accepted_application = approve
@@ -94,9 +84,7 @@
 <div class="flex flex-col gap-2">
   <div class="flex flex-col gap-2">
     <span class="text-slate-600 dark:text-zinc-400 text-xs">
-      <RelativeDate
-        date={publishedToDate(application.registration_application.published_at)}
-      />
+      <RelativeDate date={publishedToDate(application.registration_application.published_at)} />
     </span>
 
     <span class="text-sm">
@@ -104,12 +92,7 @@
     </span>
   </div>
   <div>
-    <Material
-      color="uniform"
-      rounding="xl"
-      padding="none"
-      class="dark:bg-zinc-925 p-3 py-2"
-    >
+    <Material color="uniform" rounding="xl" padding="none" class="dark:bg-zinc-925 p-3 py-2">
       <p>{application.registration_application.answer}</p>
     </Material>
   </div>
@@ -160,8 +143,8 @@
     <ButtonGroup orientation="horizontal" class="flex">
       <Button
         size="square-md"
-        class="hover:bg-slate-200 {application.creator_local_user
-          .accepted_application === false && application.admin
+        class="hover:bg-slate-200 {application.creator_local_user.accepted_application === false &&
+        application.admin
           ? 'text-red-500!'
           : ''}"
         aria-label={$t('routes.admin.applications.deny')}
@@ -172,8 +155,7 @@
       ></Button>
       <Button
         size="square-md"
-        class="hover:bg-slate-200 {application.creator_local_user
-          .accepted_application
+        class="hover:bg-slate-200 {application.creator_local_user.accepted_application
           ? 'text-green-500!'
           : ''}"
         title={$t('routes.admin.applications.approve')}

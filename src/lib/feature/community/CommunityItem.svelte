@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { locale, t } from '$lib/app/i18n'
-  import { communityLink, loader } from '$lib/app/util.svelte'
-  import CommonItem from '$lib/ui/layout/CommonItem.svelte'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { locale, t } from '#lib/app/i18n/index.ts'
+  import { communityLink, loader } from '#lib/app/util.svelte.ts'
+  import CommonItem from '#lib/ui/layout/CommonItem.svelte'
   import { Button, modal } from 'mono-svelte'
   import type { Snippet } from 'svelte'
   import {

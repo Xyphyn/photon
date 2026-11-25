@@ -1,7 +1,7 @@
 // TODO update to svelte 5 type stuff
 
-import { client } from '$lib/api/client.svelte'
-import type { Comment, Community, Person, PrivateMessageView } from '$lib/api/types'
+import { client } from '#lib/api/client.svelte.ts'
+import type { Comment, Community, Person, PrivateMessageView } from '#lib/api/types/index.ts'
 import { writable } from 'svelte/store'
 import type { CommentModel } from '../comment/comment.svelte'
 import type { PostModel } from '../post/post.svelte'

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { env } from '$env/dynamic/public'
-  import { site } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import { theme } from '$lib/app/theme/theme.svelte'
-  import InstanceCard from '$lib/feature/instance/InstanceCard.svelte'
+  import { PUBLIC_XYLIGHT_MODE } from '$app/env/public'
+  import { site } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { theme } from '#lib/app/theme/theme.svelte.ts'
+  import InstanceCard from '#lib/feature/instance/InstanceCard.svelte'
   import {
     Badge,
     Button,
@@ -53,10 +53,7 @@
 {/snippet}
 {#snippet notifBadge(number: number)}
   {#if number > 0}
-    <Badge
-      color="red-subtle"
-      class="min-w-5 h-5 p-0! px-0.5 grid place-items-center ml-auto"
-    >
+    <Badge color="red-subtle" class="min-w-5 h-5 p-0! px-0.5 grid place-items-center ml-auto">
       {number > 99 ? '∞' : number}
     </Badge>
   {/if}
@@ -145,10 +142,7 @@
     {label}
   </span>
 {/snippet}
-<MenuButton
-  onclick={() => (chords.commands = !chords.commands)}
-  icon={CommandLine}
->
+<MenuButton onclick={() => (chords.commands = !chords.commands)} icon={CommandLine}>
   {$t('nav.commands.prompt')}
   <div class="text-slate-600 dark:text-zinc-400 text-xs ml-auto max-sm:hidden">
     {@render key('Ctrl')}
@@ -185,7 +179,8 @@
     >
       <Icon src={ServerStack} size="16" micro />
     </Button>
-    {#if env.PUBLIC_XYLIGHT_MODE?.toLowerCase() == 'true'}
+
+    {#if PUBLIC_XYLIGHT_MODE?.toLowerCase() == 'true'}
       <Button
         color="tertiary"
         href="https://github.com/Xyphyn/Photon"

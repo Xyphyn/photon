@@ -138,11 +138,7 @@
       }
 
       @variant dark {
-        background: linear-gradient(
-          to bottom,
-          var(--color-zinc-800),
-          var(--color-zinc-900)
-        );
+        background: linear-gradient(to bottom, var(--color-zinc-800), var(--color-zinc-900));
         border-color: oklab(0.2 0 00%);
         box-shadow: 0px 1.5px 0px 0px --alpha(var(--color-zinc-700) / 80%) inset;
       }

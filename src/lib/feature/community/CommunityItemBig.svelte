@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { communityLink, loader } from '$lib/app/util.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
-  import Blobs from '$lib/ui/generic/Blobs.svelte'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { communityLink, loader } from '#lib/app/util.svelte.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
+  import Blobs from '#lib/ui/generic/Blobs.svelte'
   import { Button, modal } from 'mono-svelte'
   import type { Snippet } from 'svelte'
   import {

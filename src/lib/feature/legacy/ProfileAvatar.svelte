@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { type ProfileInfo } from '$lib/app/auth'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
+  import { type ProfileInfo } from '#lib/app/auth/index.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
 
   interface Props {
     profile?: ProfileInfo | undefined
@@ -20,11 +20,7 @@
       url={profile.avatar}
       alt={profile.username}
       width={size}
-      class={[
-        'shrink-0 rounded-full',
-        selected && 'scale-75',
-        'transition-transform',
-      ]}
+      class={['shrink-0 rounded-full', selected && 'scale-75', 'transition-transform']}
     />
   </div>
 {/if}

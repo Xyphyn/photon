@@ -39,16 +39,12 @@
       {@render customLabel?.()}
     </Label>
   {/if}
-  <label
-    class="w-max relative cursor-pointer space-x-2 flex flex-row items-center"
-  >
+  <label class="w-max relative cursor-pointer space-x-2 flex flex-row items-center">
     {#if button}{@render button()}{:else}
       <Button>Browse</Button>
     {/if}
     {#if previewURLs}
-      <div
-        class="flex flex-row items-center -space-x-1 hover:space-x-1 z-20 h-8"
-      >
+      <div class="flex flex-row items-center -space-x-1 hover:space-x-1 z-20 h-8">
         {#each previewURLs as file (file)}
           <img
             src={file}

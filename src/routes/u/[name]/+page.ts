@@ -1,5 +1,5 @@
-import { client } from '$lib/api/client.svelte'
-import { feed } from '$lib/feature/feeds/feed.svelte.js'
+import { client } from '#lib/api/client.svelte.ts'
+import { feed } from '#lib/feature/feeds/feed.svelte.js'
 import type { PostSortType } from 'lemmy-js-client'
 
 export async function load({ params, url, fetch, route }) {

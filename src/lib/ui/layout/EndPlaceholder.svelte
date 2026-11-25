@@ -50,10 +50,7 @@
 
 {#snippet divider()}
   <div
-    class={[
-      'flex-1 border-slate-200/70 dark:border-zinc-800 border-b',
-      !border && 'opacity-0',
-    ]}
+    class={['flex-1 border-slate-200/70 dark:border-zinc-800 border-b', !border && 'opacity-0']}
   ></div>
 {/snippet}
 
@@ -70,10 +67,7 @@
     {@render divider()}
   {/if}
   {#if children}
-    <svelte:element
-      this={element}
-      class="font-medium text-left flex flex-row gap-1 items-center"
-    >
+    <svelte:element this={element} class="font-medium text-left flex flex-row gap-1 items-center">
       {@render children?.()}
     </svelte:element>
   {/if}

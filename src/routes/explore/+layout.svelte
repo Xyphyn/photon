@@ -1,9 +1,9 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { t } from '$lib/app/i18n'
-  import Location from '$lib/feature/filter/Location.svelte'
-  import Sort from '$lib/feature/filter/Sort.svelte'
-  import { Header, SearchBar, Tabs } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import Location from '#lib/feature/filter/Location.svelte'
+  import Sort from '#lib/feature/filter/Sort.svelte'
+  import { Header, SearchBar, Tabs } from '#lib/ui/layout/index.ts'
 
   let { data, children } = $props()
 

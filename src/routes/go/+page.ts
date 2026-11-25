@@ -1,4 +1,4 @@
-import { photonify } from '$lib/app/markdown/renderers/plugins'
+import { photonify } from '#lib/app/markdown/renderers/plugins.ts'
 import { redirect } from '@sveltejs/kit'
 
 export async function load({ url }) {

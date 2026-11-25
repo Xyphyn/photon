@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { getClient } from '$lib/api/client.svelte'
-  import type { Community } from '$lib/api/types'
+  import { getClient } from '#lib/api/client.svelte.ts'
+  import type { Community } from '#lib/api/types/index.ts'
   import { MenuButton, Search } from 'mono-svelte'
   import { createEventDispatcher } from 'svelte'
   import { Icon, ServerStack, XCircle } from 'svelte-hero-icons/dist'

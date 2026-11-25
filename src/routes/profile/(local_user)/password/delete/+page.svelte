@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { client } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
+  import { client } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button, removeToast, Switch, TextInput, toast } from 'mono-svelte'
 
   let deletion = $state({
@@ -85,11 +85,7 @@
   }}
   class="w-full flex flex-col gap-4 max-w-xl"
 >
-  <TextInput
-    label={$t('form.password')}
-    type="password"
-    bind:value={deletion.password}
-  />
+  <TextInput label={$t('form.password')} type="password" bind:value={deletion.password} />
   <Switch bind:checked={deletion.deleteContent}>
     {$t('form.profile.deleteAccount.deleteContent')}
     {#snippet description()}

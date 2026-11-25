@@ -1,14 +1,14 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import type { PostView } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { LINKED_INSTANCE_URL } from '$lib/app/instance.svelte'
-  import { settings, type View } from '$lib/app/settings.svelte'
-  import { instanceToURL } from '$lib/app/util.svelte'
-  import { Photon } from '$lib/ui/icon/photon'
-  import { publishedToDate } from '$lib/ui/util/date'
-  import FormattedNumber from '$lib/ui/util/FormattedNumber.svelte'
+  import type { PostView } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+  import { settings, type View } from '#lib/app/settings.svelte.ts'
+  import { instanceToURL } from '#lib/app/util.svelte.ts'
+  import { Photon } from '#lib/ui/icon/photon.ts'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
+  import FormattedNumber from '#lib/ui/util/FormattedNumber.svelte'
   import { Button, Menu, MenuButton, MenuDivider, Modal, Spinner, toast } from 'mono-svelte'
   import {
     Bookmark,
@@ -126,7 +126,7 @@
 
   {#if settings.debugInfo}
     {#if debug}
-      {#await import('$lib/ui/util/debug/DebugObject.svelte') then { default: DebugObject }}
+      {#await import('#lib/ui/util/debug/DebugObject.svelte') then { default: DebugObject }}
         <DebugObject object={post} bind:open={debug} />
       {/await}
     {/if}
@@ -140,7 +140,7 @@
     ></Button>
   {/if}
   {#if profile.isMod(post.community) || profile.isAdmin}
-    {#await import('$lib/feature/moderation/ModerationMenu.svelte') then { default: ModerationMenu }}
+    {#await import('#lib/feature/moderation/ModerationMenu.svelte') then { default: ModerationMenu }}
       <ModerationMenu {post}>
         {#snippet target(attachment, acting)}
           <Button

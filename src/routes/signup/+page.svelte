@@ -16,30 +16,27 @@
 
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { env } from '$env/dynamic/public'
-  import { validateInstance } from '$lib/api/client.svelte'
-  import { t } from '$lib/app/i18n'
-  import { DEFAULT_INSTANCE_URL } from '$lib/app/instance.svelte'
-  import VirtualList from '$lib/app/render/VirtualList.svelte'
-  import { loader } from '$lib/app/util.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
-  import { CommonList, Header } from '$lib/ui/layout'
+  import { PUBLIC_RECOMMENDED_INSTANCES } from '$app/env/public'
+  import { validateInstance } from '#lib/api/client.svelte.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { DEFAULT_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+  import VirtualList from '#lib/app/render/VirtualList.svelte'
+  import { loader } from '#lib/app/util.svelte.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
+  import { CommonList, Header } from '#lib/ui/layout/index.ts'
   import { Button, Note, TextInput, toast } from 'mono-svelte'
   import { onMount } from 'svelte'
   import { ArrowLeft } from 'svelte-hero-icons/dist'
 
   let selectedInstance: string = $state('')
   let placeholder = $state(DEFAULT_INSTANCE_URL)
-
   let validating = $state(false)
   let loading = $state(false)
-
   let instances = $state<Instance[]>([])
 
   onMount(async () => {
     try {
-      const recommended = env.PUBLIC_RECOMMENDED_INSTANCES?.split(',')
-
+      const recommended = PUBLIC_RECOMMENDED_INSTANCES?.split(',')
       const res: Instance[] = (
         (await fetch(`https://servers.infra.phtn.app?limit=50`).then((r) => r.json())) as Instance[]
       )
@@ -49,15 +46,18 @@
 
       recommended?.forEach((rec) => {
         const found = res.find((i) => i.baseurl == rec)
+
         if (found) res.unshift({ ...found, recommended: true })
       })
 
       instances = res
 
       let placeholderIndex = 0
+
       setInterval(() => {
         if (!instances) return
         if (placeholderIndex >= instances.length) placeholderIndex = 0
+
         placeholder = instances?.[placeholderIndex].baseurl
         placeholderIndex++
       }, 2000)
@@ -162,6 +162,7 @@
     >
       {$t('form.submit')}
     </Button>
+
     <Button onclick={() => pick()} color="secondary" size="lg" {loading}>
       {$t('form.signup.pickForMe')}
     </Button>

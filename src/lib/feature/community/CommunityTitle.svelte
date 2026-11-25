@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Community } from '$lib/api/types'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
+  import type { Community } from '#lib/api/types/index.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
 
   interface Props {
     community: Community

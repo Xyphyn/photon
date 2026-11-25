@@ -254,13 +254,7 @@ export interface paths {
           q: string
           type_: 'Communities' | 'Posts' | 'Users' | 'Url' | 'Comments'
           limit?: number
-          listing_type?:
-            | 'All'
-            | 'Local'
-            | 'Subscribed'
-            | 'Popular'
-            | 'Moderating'
-            | 'ModeratorView'
+          listing_type?: 'All' | 'Local' | 'Subscribed' | 'Popular' | 'Moderating' | 'ModeratorView'
           page?: number
           sort?:
             | 'Active'
@@ -3047,13 +3041,7 @@ export interface paths {
             | 'Old'
             | 'Scaled'
             | 'Active'
-          type_?:
-            | 'All'
-            | 'Local'
-            | 'Subscribed'
-            | 'Popular'
-            | 'Moderating'
-            | 'ModeratorView'
+          type_?: 'All' | 'Local' | 'Subscribed' | 'Popular' | 'Moderating' | 'ModeratorView'
           community_name?: string
           community_id?: number
           saved_only?: boolean
@@ -3131,13 +3119,7 @@ export interface paths {
             | 'Old'
             | 'Scaled'
             | 'Active'
-          type_?:
-            | 'All'
-            | 'Local'
-            | 'Subscribed'
-            | 'Popular'
-            | 'Moderating'
-            | 'ModeratorView'
+          type_?: 'All' | 'Local' | 'Subscribed' | 'Popular' | 'Moderating' | 'ModeratorView'
           community_name?: string
           community_id?: number
           saved_only?: boolean
@@ -4824,21 +4806,10 @@ export interface components {
       /** @description Filter out communities with these words in their name */
       community_keyword_filter?: string[]
       /** @enum {string} */
-      default_comment_sort_type:
-        | 'Hot'
-        | 'Top'
-        | 'TopAll'
-        | 'New'
-        | 'Old'
-        | 'Controversial'
+      default_comment_sort_type: 'Hot' | 'Top' | 'TopAll' | 'New' | 'Old' | 'Controversial'
       /** @enum {string} */
       default_listing_type:
-        | 'All'
-        | 'Local'
-        | 'Subscribed'
-        | 'Popular'
-        | 'Moderating'
-        | 'ModeratorView'
+        'All' | 'Local' | 'Subscribed' | 'Popular' | 'Moderating' | 'ModeratorView'
       /** @enum {string} */
       default_sort_type?:
         | 'Active'

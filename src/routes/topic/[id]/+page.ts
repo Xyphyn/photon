@@ -1,7 +1,7 @@
-import { client } from '$lib/api/client.svelte'
-import type { SortType } from '$lib/api/types'
-import { settings } from '$lib/app/settings.svelte'
-import { feed } from '$lib/feature/feeds/feed.svelte'
+import { client } from '#lib/api/client.svelte.ts'
+import type { SortType } from '#lib/api/types/index.ts'
+import { settings } from '#lib/app/settings.svelte.ts'
+import { feed } from '#lib/feature/feeds/feed.svelte.ts'
 import { error } from '@sveltejs/kit'
 
 export async function load({ url, fetch, route, params }) {
@@ -9,8 +9,7 @@ export async function load({ url, fetch, route, params }) {
 
   if (!piefed.getTopics) error(404, 'unsupported')
 
-  const sort: SortType =
-    (url.searchParams.get('sort') as SortType) || settings.defaultSort.sort
+  const sort: SortType = (url.searchParams.get('sort') as SortType) || settings.defaultSort.sort
 
   const cursor = url.searchParams.get('cursor') as string | undefined
 

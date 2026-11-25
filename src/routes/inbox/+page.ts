@@ -1,6 +1,6 @@
-import { client } from '$lib/api/client.svelte.js'
-import { profile } from '$lib/app/auth'
-import { urlParam } from '$lib/app/util/params.js'
+import { client } from '#lib/api/client.svelte.js'
+import { profile } from '#lib/app/auth/index.ts'
+import { urlParam } from '#lib/app/util/params.js'
 import { error } from '@sveltejs/kit'
 import type { NotificationTypeFilter } from 'lemmy-js-client'
 

@@ -1,5 +1,5 @@
-import { client } from '$lib/api/client.svelte'
-import { awaitIfServer } from '$lib/app/util.svelte'
+import { client } from '#lib/api/client.svelte.ts'
+import { awaitIfServer } from '#lib/app/util.svelte.ts'
 
 export async function load({ fetch, url }) {
   const cursor = url.searchParams.get('cursor') || undefined

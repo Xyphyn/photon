@@ -1,21 +1,20 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { navigating, page } from '$app/state'
-  import { site } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { setSessionStorage } from '$lib/app/session'
-  import { proxify } from '$lib/app/util/reactivity.svelte.js'
-  import CommunityHeader from '$lib/feature/community/CommunityHeader.svelte'
-  import { repos } from '$lib/feature/feeds/repo.svelte.js'
-  import { resumables } from '$lib/feature/legacy/item'
-  import { PostListShell } from '$lib/ui/layout'
+  import { site } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { setSessionStorage } from '#lib/app/session.ts'
+  import { proxify } from '#lib/app/util/reactivity.svelte.js'
+  import CommunityHeader from '#lib/feature/community/CommunityHeader.svelte'
+  import { repos } from '#lib/feature/feeds/repo.svelte.js'
+  import { resumables } from '#lib/feature/legacy/item.ts'
+  import { PostListShell } from '#lib/ui/layout/index.ts'
   import { Badge, Button, Note } from 'mono-svelte'
   import { onDestroy, onMount } from 'svelte'
   import { ArrowRight, Icon, Plus } from 'svelte-hero-icons/dist'
 
   let { data } = $props()
-
   let posts = $derived(proxify(data.posts))
   let community = $derived(repos.communities.get(data.community.community_view))
 
@@ -71,7 +70,7 @@
       <Note>You've blocked this community.</Note>
     {/if}
     {#if profile.current.user}
-      {#if !data.community.discussion_languages.every( (l) => profile.current.user?.discussion_languages.includes(l), ) && profile.current.user.discussion_languages.length > 0}
+      {#if !data.community.discussion_languages.every( (l) => profile.current.user?.discussion_languages.includes(l) ) && profile.current.user.discussion_languages.length > 0}
         {@const missing = data.community.discussion_languages.filter(
           (i) => !profile.current.user?.discussion_languages.includes(i),
         )}

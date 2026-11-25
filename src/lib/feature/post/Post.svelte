@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { type View, settings } from '$lib/app/settings.svelte'
-  import { publishedToDate } from '$lib/ui/util/date'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { type View, settings } from '#lib/app/settings.svelte.ts'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import type { ClassValue } from 'svelte/elements'
   import { PostActions, PostBody, PostMedia, PostMediaCompact, PostMeta } from '.'
   import type { PostModel } from './post.svelte'

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import CommunityHeader from '$lib/feature/community/CommunityHeader.svelte'
-  import { repos } from '$lib/feature/feeds/repo.svelte'
-  import { ban } from '$lib/feature/moderation/moderation'
-  import UserAutocomplete from '$lib/feature/user/UserAutocomplete.svelte'
-  import Switch from '$lib/ui/form/Switch.svelte'
-  import { Header } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import CommunityHeader from '#lib/feature/community/CommunityHeader.svelte'
+  import { repos } from '#lib/feature/feeds/repo.svelte.ts'
+  import { ban } from '#lib/feature/moderation/moderation.ts'
+  import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
+  import Switch from '#lib/ui/form/Switch.svelte'
+  import { Header } from '#lib/ui/layout/index.ts'
   import { Button, Expandable, Material, Spinner } from 'mono-svelte'
   import ModlogItemCard from '../../../modlog/item/ModlogItemCard.svelte'
 

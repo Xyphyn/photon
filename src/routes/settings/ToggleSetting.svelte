@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Badge, Switch } from 'mono-svelte'
   import {
     ComputerDesktop,
@@ -36,9 +36,7 @@
   }: Props = $props()
 </script>
 
-<li
-  class="flex flex-col w-full justify-between gap-x-2 max-w-full setting @container/setting"
->
+<li class="flex flex-col w-full justify-between gap-x-2 max-w-full setting @container/setting">
   {#if Object.values(supportedPlatforms).some((v) => v == false) || beta}
     <div class="flex items-center gap-2 flex-wrap">
       {#if beta}
@@ -82,11 +80,7 @@
          rounded-lg color text-red-300 dark:text-red-300"
       />
     {/if}
-    <Switch
-      bind:checked
-      class="flex-row-reverse items-center w-full"
-      labelClass="flex-1 mr-auto"
-    >
+    <Switch bind:checked class="flex-row-reverse items-center w-full" labelClass="flex-1 mr-auto">
       <h1 class="font-medium text-base">{title}</h1>
       {#if description}
         <p class="text-slate-600 dark:text-zinc-400 text-sm">

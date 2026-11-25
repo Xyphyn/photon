@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import { Button } from 'mono-svelte'
   import type { Snippet } from 'svelte'
   import { ArchiveBox, ArrowsPointingOut, Plus } from 'svelte-hero-icons/dist'

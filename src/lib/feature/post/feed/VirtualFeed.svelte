@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
-  import { client } from '$lib/api/client.svelte'
-  import type { GetPosts } from '$lib/api/types'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import VirtualList from '$lib/app/render/VirtualList.svelte'
-  import { settings } from '$lib/app/settings.svelte'
-  import { repos } from '$lib/feature/feeds/repo.svelte'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
-  import EndPlaceholder from '$lib/ui/layout/EndPlaceholder.svelte'
+  import { browser } from '$app/env'
+  import { client } from '#lib/api/client.svelte.ts'
+  import type { GetPosts } from '#lib/api/types/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import VirtualList from '#lib/app/render/VirtualList.svelte'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { repos } from '#lib/feature/feeds/repo.svelte.ts'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
+  import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
   import type { PostView } from 'lemmy-js-client'
   import { Button, Material, Spinner } from 'mono-svelte'
   import { onDestroy, untrack } from 'svelte'
@@ -19,6 +19,7 @@
     ExclamationTriangle,
     Icon,
   } from 'svelte-hero-icons/dist'
+
   import InfiniteScroll from 'svelte-infinite-scroll'
   import type { Attachment } from 'svelte/attachments'
   import { expoOut } from 'svelte/easing'
@@ -56,13 +57,14 @@
   let error = $state()
   let loading = $state(false)
   let hasMore = $state(true)
-
   const abortLoad = new AbortController()
   let seenIds = new SvelteSet<number>(posts.map((post) => post.post.id))
 
   const removePost = (postId: number) => {
     const index = posts.findIndex((post) => post.post.id === postId)
+
     if (index === -1) return
+
     posts = posts.toSpliced(index, 1)
   }
 
@@ -81,20 +83,20 @@
         })
 
       error = null
-
       hasMore = newPosts.items.length != 0
-
       params.page_cursor = newPosts.next_page
 
       // this filter was added because some duplicate posts were appearing. I don't know if this is still happening
       const fresh = newPosts.items.filter((post) => {
         if (seenIds.has(post.post.id)) return false
+
         seenIds.add(post.post.id)
+
         return true
       })
+
       posts.push(...fresh.map(repos.posts.get))
       onLoadMore?.(fresh)
-
       loading = false
     } catch (e) {
       error = e
@@ -214,6 +216,7 @@
           />
           {errorMessage(error)}
         </div>
+
         <Button color="primary" {loading} disabled={loading} onclick={() => loadMore()}>
           {$t('message.retry')}
         </Button>
@@ -237,7 +240,7 @@
         </EndPlaceholder>
       </div>
     {/if}
-    <InfiniteScroll window threshold={300} on:loadMore={loadMore} />
+    <InfiniteScroll window threshold={300} on:loadMore />
   {/if}
   {@render children?.()}
 </ul>

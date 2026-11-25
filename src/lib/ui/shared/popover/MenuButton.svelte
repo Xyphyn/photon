@@ -57,12 +57,7 @@
   role="menuitem"
 >
   {#snippet prefix()}
-    <div
-      class={[
-        'contents shrink-0',
-        color == 'tertiary' && 'text-slate-600 dark:text-zinc-400',
-      ]}
-    >
+    <div class={['contents shrink-0', color == 'tertiary' && 'text-slate-600 dark:text-zinc-400']}>
       {#if icon}
         <Icon src={icon} micro size="16" />
       {:else}

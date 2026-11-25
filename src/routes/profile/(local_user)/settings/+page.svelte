@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { client, site } from '$lib/api/client.svelte'
-  import type { SaveUserSettings } from '$lib/api/types'
-  import { t } from '$lib/app/i18n'
-  import MarkdownEditor from '$lib/app/markdown/MarkdownEditor.svelte'
-  import { loader } from '$lib/app/util.svelte'
-  import { UserModel } from '$lib/feature/user/user.svelte'
-  import { uploadStrategy } from '$lib/ui/form/files/file-upload.svelte'
-  import FileUpload from '$lib/ui/form/files/FileUpload.svelte'
-  import FreeTextInput from '$lib/ui/form/FreeTextInput.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
-  import Fixate from '$lib/ui/generic/Fixate.svelte'
-  import { Header } from '$lib/ui/layout'
+  import { client, site } from '#lib/api/client.svelte.ts'
+  import type { SaveUserSettings } from '#lib/api/types/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
+  import { loader } from '#lib/app/util.svelte.ts'
+  import { UserModel } from '#lib/feature/user/user.svelte.ts'
+  import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
+  import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
+  import FreeTextInput from '#lib/ui/form/FreeTextInput.svelte'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
+  import Fixate from '#lib/ui/generic/Fixate.svelte'
+  import { Header } from '#lib/ui/layout/index.ts'
   import {
     Badge,
     Button,

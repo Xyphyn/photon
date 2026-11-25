@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button } from 'mono-svelte'
   import { ArrowLeft, Icon } from 'svelte-hero-icons/dist'
   import LoginPage from '../../login/+page.svelte'

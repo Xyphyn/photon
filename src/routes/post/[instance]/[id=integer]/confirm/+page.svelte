@@ -2,13 +2,13 @@
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
   import { page } from '$app/state'
-  import { client } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import ProfileButton from '$lib/feature/user/ProfileButton.svelte'
-  import { Header } from '$lib/ui/layout'
-  import SidebarButton from '$lib/ui/sidebar/SidebarButton.svelte'
+  import { client } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import ProfileButton from '#lib/feature/user/ProfileButton.svelte'
+  import { Header } from '#lib/ui/layout/index.ts'
+  import SidebarButton from '#lib/ui/sidebar/SidebarButton.svelte'
   import { Button, Material, TextLoader, toast } from 'mono-svelte'
   import { Plus } from 'svelte-hero-icons/dist'
   import { expoOut } from 'svelte/easing'
@@ -47,10 +47,7 @@
       goto(
         resolve(`/${type}/[instance]/[id=integer]`, {
           instance: profile.current.instance,
-          id:
-            type == 'post'
-              ? res.post!.post.id.toString()
-              : res.comment!.comment.id.toString(),
+          id: type == 'post' ? res.post!.post.id.toString() : res.comment!.comment.id.toString(),
         }),
         { replaceState: true },
       )
@@ -97,9 +94,7 @@
     </header>
   {:else}
     <header class="space-y-1">
-      <div
-        class="font-mono bg-slate-100 dark:bg-zinc-950 rounded-xs p-0.5 px-1 w-max"
-      >
+      <div class="font-mono bg-slate-100 dark:bg-zinc-950 rounded-xs p-0.5 px-1 w-max">
         {page.params.instance}/{type}/{page.params.id}
       </div>
       <Header>
@@ -113,12 +108,7 @@
     </header>
     <div class="flex flex-row items-center gap-2 flex-wrap">
       {#if profile.current.jwt}
-        <Button
-          loading={_state == 'loading'}
-          size="lg"
-          color="primary"
-          onclick={fetchOnHome}
-        >
+        <Button loading={_state == 'loading'} size="lg" color="primary" onclick={fetchOnHome}>
           {$t('routes.postRedirect.actions.fetch', {
             homeInstance: fetched,
           })}
@@ -129,9 +119,7 @@
       </Button>
     </div>
     {#if profile.meta.profiles}
-      {@const filtered = profile.meta.profiles.filter(
-        (i) => i.instance == page.params.instance,
-      )}
+      {@const filtered = profile.meta.profiles.filter((i) => i.instance == page.params.instance)}
       <div class="space-y-1">
         <div class="font-medium text-sm">
           {$t('routes.postRedirect.actions.switch', {

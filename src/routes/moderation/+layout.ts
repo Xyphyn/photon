@@ -1,4 +1,4 @@
-import { profile } from '$lib/app/auth'
+import { profile } from '#lib/app/auth/index.ts'
 import { error } from '@sveltejs/kit'
 
 export function load() {

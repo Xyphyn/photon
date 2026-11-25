@@ -11,22 +11,13 @@
     children?: Snippet
   }
 
-  let {
-    href,
-    icon,
-    title,
-    detail,
-    children,
-    orientation = 'horizontal',
-  }: Props = $props()
+  let { href, icon, title, detail, children, orientation = 'horizontal' }: Props = $props()
 </script>
 
 <div
   class={[
     'flex gap-2 p-5',
-    orientation == 'horizontal'
-      ? 'flex-row items-center'
-      : 'flex-col items-start',
+    orientation == 'horizontal' ? 'flex-row items-center' : 'flex-col items-start',
   ]}
 >
   <Avatar url={icon} alt={title} width={detail ? 32 : 24} circle={false} />

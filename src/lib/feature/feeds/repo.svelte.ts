@@ -1,5 +1,5 @@
-import { browser } from '$app/environment'
-import type { CommunityView, PostView } from '$lib/api/types'
+import { browser } from '$app/env'
+import type { CommunityView, PostView } from '#lib/api/types/index.ts'
 import { CommunityModel } from '../community/community-model.svelte'
 import { PostModel } from '../post/post.svelte'
 
@@ -23,9 +23,11 @@ class Repository<Key, PrimValue, Value> {
     if (!browser) return this.#from(primitive)
 
     const existing = this.data.get(this.#key(primitive))
+
     if (existing) return existing
 
     const model = this.#from(primitive)
+
     this.data.set(this.#key(primitive), model)
 
     return model

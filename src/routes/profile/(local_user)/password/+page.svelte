@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
+  import { t } from '#lib/app/i18n/index.ts'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import { Key } from 'svelte-hero-icons/dist'
 </script>
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import type { Filter } from '$lib/feature/post/filters.svelte'
-  import Switch from '$lib/ui/form/Switch.svelte'
+  import { t } from '#lib/app/i18n/index.ts'
+  import type { Filter } from '#lib/feature/post/filters.svelte'
+  import Switch from '#lib/ui/form/Switch.svelte'
   import { Button, TextInput } from 'mono-svelte'
   import { Trash } from 'svelte-hero-icons/dist'
 
@@ -13,11 +13,8 @@
   let { filter = $bindable(), onremove }: Props = $props()
 </script>
 
-<li
-  class="adaptive px-3 py-1.5 flex flex-row flex-wrap items-center xs gap-x-2 gap-y-0.5"
->
-  <TextInput bind:value={filter.match} label="" class="flex-1 min-w-96"
-  ></TextInput>
+<li class="adaptive px-3 py-1.5 flex flex-row flex-wrap items-center xs gap-x-2 gap-y-0.5">
+  <TextInput bind:value={filter.match} label="" class="flex-1 min-w-96"></TextInput>
   <Switch
     options={['hide', 'minimize', 'none']}
     optionNames={[
@@ -27,12 +24,7 @@
     ]}
     bind:selected={filter.action}
   />
-  <Button
-    icon={Trash}
-    size="square-md"
-    onclick={onremove}
-    aria-label={$t('common.remove')}
-  />
+  <Button icon={Trash} size="square-md" onclick={onremove} aria-label={$t('common.remove')} />
 </li>
 
 <style>

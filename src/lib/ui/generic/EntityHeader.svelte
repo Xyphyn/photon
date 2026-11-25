@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { PostBody } from '$lib/feature/post'
+  import { PostBody } from '#lib/feature/post/index.ts'
   import { Material } from 'mono-svelte'
   import type { ClassValue } from 'svelte/elements'
   import LabelStat from '../info/LabelStat.svelte'
@@ -46,9 +46,7 @@
 <div {...rest} class={['z-10 text-sm w-full space-y-4 @container', clazz]}>
   <Material padding="xl" rounding="3xl" class="flex flex-col gap-2 @lg:gap-4">
     {#if banner !== null}
-      <div
-        class="relative overflow-hidden rounded-t-[inherit] -m-6 mask-b-from-0 h-32 @lg:h-48"
-      >
+      <div class="relative overflow-hidden rounded-t-[inherit] -m-6 mask-b-from-0 h-32 @lg:h-48">
         {#if banner}
           <img
             src={banner}
@@ -92,8 +90,7 @@
         href={url}
         class={[
           'text-xl @md:text-2xl font-medium tracking-tight',
-          url &&
-            'hover:underline hover:text-primary-900 dark:hover:text-primary-100',
+          url && 'hover:underline hover:text-primary-900 dark:hover:text-primary-100',
         ]}
       >
         {name}
@@ -139,11 +136,7 @@
   {#if bio}
     <PostBody
       body={bio}
-      class={[
-        compact == 'lg' && 'lg:hidden',
-        compact == 'always' && 'hidden',
-        'relative',
-      ]}
+      class={[compact == 'lg' && 'lg:hidden', compact == 'always' && 'hidden', 'relative']}
       clickThrough={false}
     />
   {/if}

@@ -1,11 +1,10 @@
-import { client } from '$lib/api/client.svelte'
-import { ReactiveState } from '$lib/app/util.svelte'
-import { getItemPublished } from '$lib/feature/legacy/item'
+import { client } from '#lib/api/client.svelte.ts'
+import { ReactiveState } from '#lib/app/util.svelte.ts'
+import { getItemPublished } from '#lib/feature/legacy/item.ts'
 import { error } from '@sveltejs/kit'
 
 export async function load({ url, params }) {
-  if (params.type.toLowerCase() != 'up' && params.type.toLowerCase() != 'down')
-    error(404)
+  if (params.type.toLowerCase() != 'up' && params.type.toLowerCase() != 'down') error(404)
 
   const page = Number(url.searchParams.get('page')) || 1
 

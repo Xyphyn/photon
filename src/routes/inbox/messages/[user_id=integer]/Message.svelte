@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { PrivateMessageView } from '$lib/api/types'
-  import { t } from '$lib/app/i18n'
-  import Markdown from '$lib/app/markdown/Markdown.svelte'
-  import { publishedToDate } from '$lib/ui/util/date'
+  import type { PrivateMessageView } from '#lib/api/types/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import Markdown from '#lib/app/markdown/Markdown.svelte'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import { Button, Menu, MenuButton } from 'mono-svelte'
   import RelativeDate from 'mono-svelte/util/RelativeDate.svelte'
   import { EllipsisVertical, Flag, Icon, Trash } from 'svelte-hero-icons/dist'

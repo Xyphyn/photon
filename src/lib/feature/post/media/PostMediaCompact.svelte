@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { settings, type View } from '$lib/app/settings.svelte'
-  import { showImage } from '$lib/ui/generic/ExpandableImage.svelte'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings, type View } from '#lib/app/settings.svelte.ts'
+  import { showImage } from '#lib/ui/generic/ExpandableImage.svelte'
   import { Button, modal } from 'mono-svelte'
   import {
     Calendar,

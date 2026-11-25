@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { uploadStrategy } from '$lib/ui/form/files/file-upload.svelte'
-  import FileUpload from '$lib/ui/form/files/FileUpload.svelte'
-  import MultiSelect from '$lib/ui/form/Switch.svelte'
+  import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
+  import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
+  import MultiSelect from '#lib/ui/form/Switch.svelte'
   import { Button, Label, TextArea } from 'mono-svelte'
   import type { TextAreaProps } from 'mono-svelte/forms/TextArea.svelte'
   import { tick } from 'svelte'

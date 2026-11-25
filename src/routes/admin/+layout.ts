@@ -1,5 +1,5 @@
-import { client, site } from '$lib/api/client.svelte'
-import { profile } from '$lib/app/auth'
+import { client, site } from '#lib/api/client.svelte.ts'
+import { profile } from '#lib/app/auth/index.ts'
 import { error } from '@sveltejs/kit'
 
 export async function load({ fetch }) {

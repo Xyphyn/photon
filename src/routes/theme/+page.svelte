@@ -1,25 +1,10 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { getDefaultColors } from '$lib/app/theme/presets'
-  import { theme as themeData } from '$lib/app/theme/theme.svelte'
-  import { Header } from '$lib/ui/layout'
-  import {
-    action,
-    Button,
-    Material,
-    Modal,
-    modal,
-    Note,
-    TextArea,
-    toast,
-  } from 'mono-svelte'
-  import {
-    ArrowDownTray,
-    ArrowPath,
-    ArrowUpTray,
-    Icon,
-    Plus,
-  } from 'svelte-hero-icons/dist'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { getDefaultColors } from '#lib/app/theme/presets.ts'
+  import { theme as themeData } from '#lib/app/theme/theme.svelte.ts'
+  import { Header } from '#lib/ui/layout/index.ts'
+  import { action, Button, Material, Modal, modal, Note, TextArea, toast } from 'mono-svelte'
+  import { ArrowDownTray, ArrowPath, ArrowUpTray, Icon, Plus } from 'svelte-hero-icons/dist'
   import ColorSwatch from './ColorSwatch.svelte'
   import ThemePreset from './ThemePreset.svelte'
 
@@ -75,9 +60,7 @@
       </Button>
       <Button
         onclick={() => {
-          navigator.clipboard.writeText(
-            JSON.stringify(themeData.current.colors),
-          )
+          navigator.clipboard.writeText(JSON.stringify(themeData.current.colors))
           toast({ content: 'Copied theme preset to clipboard.' })
         }}
         size="lg"
@@ -126,11 +109,7 @@
   >
     {$t('routes.theme.preset.presets')}
   </h3>
-  <Material
-    color="uniform"
-    rounding="2xl"
-    class="overflow-auto max-h-96 relative @container"
-  >
+  <Material color="uniform" rounding="2xl" class="overflow-auto max-h-96 relative @container">
     <div
       class="grid grid-cols-1 @md:grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4
     gap-2"
@@ -167,11 +146,7 @@
     class:opacity-50={themeData.current.id <= 0}
     class:pointer-events-none={themeData.current.id <= 0}
   >
-    <Material
-      color="uniform"
-      class="items-center gap-x-4 color-grid gap-y-2"
-      rounding="2xl"
-    >
+    <Material color="uniform" class="items-center gap-x-4 color-grid gap-y-2" rounding="2xl">
       <Header size="sm" style="grid-column: span 2 / span 2;">
         {$t('routes.theme.accent')}
       </Header>
@@ -211,11 +186,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-4">
       {#each Object.entries(defaultColors) as [category, value] (category)}
         <Material rounding="2xl" color="uniform" class="flex flex-col gap-2">
-          <Header
-            class="capitalize"
-            size="sm"
-            style="grid-column: span 2 / span 2;"
-          >
+          <Header class="capitalize" size="sm" style="grid-column: span 2 / span 2;">
             {category}
           </Header>
           <div class="flex flex-row gap-1 flex-wrap items-center space-evenly">
@@ -229,8 +200,7 @@
                   }}
                   oncontextmenu={(e) => {
                     e.preventDefault()
-                    themeData.current.colors[category][shade] =
-                      defaultColors[category][shade]
+                    themeData.current.colors[category][shade] = defaultColors[category][shade]
 
                     return true
                   }}

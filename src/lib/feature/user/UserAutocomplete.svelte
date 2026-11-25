@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { getClient } from '$lib/api/client.svelte'
-  import type { ListingType, Person } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
+  import { getClient } from '#lib/api/client.svelte.ts'
+  import type { ListingType, Person } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
   import { MenuButton, Search } from 'mono-svelte'
   import { createEventDispatcher } from 'svelte'
   import { Icon, XCircle } from 'svelte-hero-icons/dist'

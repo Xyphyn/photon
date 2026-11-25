@@ -1,5 +1,5 @@
-import type { Comment, CommentView } from '$lib/api/types'
-import { t } from '$lib/app/i18n'
+import type { Comment, CommentView } from '#lib/api/types/index.ts'
+import { t } from '#lib/app/i18n/index.ts'
 import { SvelteMap } from 'svelte/reactivity'
 import { CommentModel } from './comment.svelte'
 

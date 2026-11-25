@@ -1,7 +1,7 @@
 <script>
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { Tabs } from '$lib/ui/layout'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { Tabs } from '#lib/ui/layout/index.ts'
   import { Badge } from 'mono-svelte'
 
   let { children } = $props()

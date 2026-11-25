@@ -1,5 +1,5 @@
-import { browser } from '$app/environment'
-import type { CommunityView } from '$lib/api/types'
+import { browser } from '$app/env'
+import type { CommunityView } from '#lib/api/types/index.ts'
 
 interface SessionStorage {
   lastSeenCommunity?: CommunityView
@@ -14,10 +14,7 @@ interface SessionStorage {
   }
 }
 
-export const setSessionStorage = (
-  key: keyof SessionStorage,
-  value: SessionStorage[typeof key],
-) => {
+export const setSessionStorage = (key: keyof SessionStorage, value: SessionStorage[typeof key]) => {
   if (!browser) return
   if (value == undefined) {
     sessionStorage.removeItem(key)
@@ -26,9 +23,7 @@ export const setSessionStorage = (
   }
 }
 
-export const getSessionStorage = (
-  key: keyof SessionStorage,
-): SessionStorage[typeof key] => {
+export const getSessionStorage = (key: keyof SessionStorage): SessionStorage[typeof key] => {
   if (!browser) return
   return JSON.parse(sessionStorage.getItem(key)!)
 }

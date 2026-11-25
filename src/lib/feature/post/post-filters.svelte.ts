@@ -1,5 +1,5 @@
-import type { PostView } from '$lib/api/types'
-import { settings } from '$lib/app/settings.svelte'
+import type { PostView } from '#lib/api/types/index.ts'
+import { settings } from '#lib/app/settings.svelte.ts'
 
 type FilterAction = 'none' | 'minimize' | 'hide'
 type FilterType = 'keyword'
@@ -22,16 +22,10 @@ const filtersEx: FilterEx[] = $derived(
   })),
 )
 
-export function filterPost(
-  post: PostView,
-  filters: FilterEx[] = filtersEx,
-): FilterAction {
+export function filterPost(post: PostView, filters: FilterEx[] = filtersEx): FilterAction {
   for (const filter of filters) {
     try {
-      if (
-        filter.regex.test(post.post.name) ||
-        filter.regex.test(post.post.body ?? '')
-      )
+      if (filter.regex.test(post.post.name) || filter.regex.test(post.post.body ?? ''))
         return filter.action
     } catch {
       /* */

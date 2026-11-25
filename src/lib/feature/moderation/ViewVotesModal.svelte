@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { client } from '$lib/api/client.svelte'
-  import type { CommentView, PostView, VoteView } from '$lib/api/types'
-  import { t } from '$lib/app/i18n'
+  import { client } from '#lib/api/client.svelte.ts'
+  import type { CommentView, PostView, VoteView } from '#lib/api/types/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button, Modal, Spinner } from 'mono-svelte'
   import {
     ArrowDownCircle,

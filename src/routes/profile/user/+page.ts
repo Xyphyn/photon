@@ -1,5 +1,5 @@
-import { client } from '$lib/api/client.svelte'
-import type { PersonView, PostSortType } from '$lib/api/types'
+import { client } from '#lib/api/client.svelte.ts'
+import type { PersonView, PostSortType } from '#lib/api/types/index.ts'
 
 export async function load({ url, fetch, parent }) {
   const cursor = url.searchParams.get('cursor') || undefined

@@ -40,19 +40,19 @@
 </script>
 
 <script lang="ts">
-  import { client } from '$lib/api/client.svelte'
-  import type { CommunityModeratorView } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import Markdown from '$lib/app/markdown/Markdown.svelte'
-  import { settings } from '$lib/app/settings.svelte'
-  import { communityLink, fullCommunityName, loader, userLink } from '$lib/app/util.svelte'
-  import EntityHeader from '$lib/ui/generic/EntityHeader.svelte'
-  import ItemList from '$lib/ui/generic/ItemList.svelte'
-  import LabelStat from '$lib/ui/info/LabelStat.svelte'
-  import EndPlaceholder from '$lib/ui/layout/EndPlaceholder.svelte'
-  import SidebarButton from '$lib/ui/sidebar/SidebarButton.svelte'
+  import { client } from '#lib/api/client.svelte.ts'
+  import type { CommunityModeratorView } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import Markdown from '#lib/app/markdown/Markdown.svelte'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { communityLink, fullCommunityName, loader, userLink } from '#lib/app/util.svelte.ts'
+  import EntityHeader from '#lib/ui/generic/EntityHeader.svelte'
+  import ItemList from '#lib/ui/generic/ItemList.svelte'
+  import LabelStat from '#lib/ui/info/LabelStat.svelte'
+  import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
+  import SidebarButton from '#lib/ui/sidebar/SidebarButton.svelte'
   import {
     action,
     Button,

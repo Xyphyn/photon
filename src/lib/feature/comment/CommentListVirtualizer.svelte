@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Post } from '$lib/api/types'
-  import VirtualList from '$lib/app/render/VirtualList.svelte'
+  import type { Post } from '#lib/api/types/index.ts'
+  import VirtualList from '#lib/app/render/VirtualList.svelte'
   import { onMount } from 'svelte'
   import { expoOut } from 'svelte/easing'
   import { fly } from 'svelte/transition'
@@ -24,8 +24,7 @@
     const observer = new ResizeObserver((entries) => {
       entries.forEach((entry) => {
         if (offsetEl) {
-          initialOffset =
-            entry.target.getBoundingClientRect().top + window.scrollY
+          initialOffset = entry.target.getBoundingClientRect().top + window.scrollY
         }
       })
     })
@@ -56,10 +55,7 @@
             : { opacity: 1, duration: 0 }}
           class="px-3 sm:px-6"
         >
-          <CommentTree
-            bind:nodes={() => [nodes[row]], (v) => (nodes[row] = v[0])}
-            {post}
-          />
+          <CommentTree bind:nodes={() => [nodes[row]], (v) => (nodes[row] = v[0])} {post} />
         </div>
       {/snippet}
     </VirtualList>

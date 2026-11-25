@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { pushState, replaceState } from '$app/navigation'
+  import { goto } from '$app/navigation'
   import { page } from '$app/state'
   import { Button } from 'mono-svelte'
   import Portal from 'mono-svelte/popover/Portal.svelte'
@@ -37,15 +37,16 @@
   }: Props = $props()
 
   const modalId = Math.random().toString()
-
   let el = $state<HTMLElement>()
   let hasHistoryEntry = false
 
   $effect(() => {
     if (open && modalId && !hasHistoryEntry) {
-      pushState('', {
-        openModals: [...(page.state.openModals ?? []), modalId],
+      goto('', {
+        shallow: true,
+        state: { openModals: [...(page.state.openModals ?? []), modalId] },
       })
+
       hasHistoryEntry = true
     }
   })
@@ -56,9 +57,12 @@
       const isInHistory = currentModals.includes(modalId)
 
       if (!isInHistory && open) {
-        replaceState('', {
-          openModals: currentModals.filter((id) => id !== modalId),
+        goto('', {
+          shallow: true,
+          replace: true,
+          state: { openModals: currentModals.filter((id) => id !== modalId) },
         })
+
         hasHistoryEntry = false
         open = false
       }
@@ -69,8 +73,8 @@
     open = false
 
     if ((page.state.openModals ?? []).includes(modalId)) history.back()
-    hasHistoryEntry = false
 
+    hasHistoryEntry = false
     ondismissed?.()
   }
 </script>
@@ -114,7 +118,7 @@
             size="square-sm"
             onclick={onclose}
             icon={XMark}
-          ></Button>
+          />
         {/if}
         {#if title !== null}
           <h1 class="font-medium tracking-tight text-xl leading-5 max-w-full">

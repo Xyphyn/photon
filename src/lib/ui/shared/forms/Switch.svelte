@@ -18,14 +18,10 @@
   }: Props = $props()
 </script>
 
-<label
-  class="font-normal cursor-pointer flex flex-row items-center gap-4 group {clazz}"
->
+<label class="font-normal cursor-pointer flex flex-row items-center gap-4 group {clazz}">
   <div
     class="w-11 h-6 rounded-full relative z-[inherit] cursor-pointer flex flex-row transition-colors shadow-xs
-{checked
-      ? 'bg-primary-900 dark:bg-primary-100'
-      : 'bg-slate-200 dark:bg-zinc-800'}
+{checked ? 'bg-primary-900 dark:bg-primary-100' : 'bg-slate-200 dark:bg-zinc-800'}
  p-0.5 shrink-0"
   >
     <input

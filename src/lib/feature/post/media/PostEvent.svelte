@@ -1,17 +1,11 @@
 <script lang="ts">
-  import type { Post, PostEvent } from '$lib/api/types'
-  import { locale, t } from '$lib/app/i18n'
-  import Blobs from '$lib/ui/generic/Blobs.svelte'
-  import { publishedToDate } from '$lib/ui/util/date'
-  import RelativeDate from '$lib/ui/util/RelativeDate.svelte'
+  import type { Post, PostEvent } from '#lib/api/types/index.ts'
+  import { locale, t } from '#lib/app/i18n/index.ts'
+  import Blobs from '#lib/ui/generic/Blobs.svelte'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
+  import RelativeDate from '#lib/ui/util/RelativeDate.svelte'
   import { Material } from 'mono-svelte'
-  import {
-    Calendar,
-    Clock,
-    CurrencyDollar,
-    Icon,
-    MapPin,
-  } from 'svelte-hero-icons/dist'
+  import { Calendar, Clock, CurrencyDollar, Icon, MapPin } from 'svelte-hero-icons/dist'
 
   interface Props {
     post: Post & { event: PostEvent }

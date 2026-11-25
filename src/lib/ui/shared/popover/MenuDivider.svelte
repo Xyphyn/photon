@@ -15,10 +15,5 @@
   ]}
 >
   <div class={[!showLabel && 'sr-only']}>{@render children?.()}</div>
-  <hr
-    class={[
-      'shrink flex-1 border-slate-100 dark:border-zinc-800',
-      !showLabel && '-mx-4',
-    ]}
-  />
+  <hr class={['shrink flex-1 border-slate-100 dark:border-zinc-800', !showLabel && '-mx-4']} />
 </div>

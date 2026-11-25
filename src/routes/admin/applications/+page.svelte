@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { proxify } from '$lib/app/util/reactivity.svelte'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
-  import { CommonList, Header, Pageination } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { proxify } from '#lib/app/util/reactivity.svelte.ts'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
+  import { CommonList, Header, Pageination } from '#lib/ui/layout/index.ts'
   import { Option, Select } from 'mono-svelte'
   import { ClipboardDocumentCheck, Funnel, Icon } from 'svelte-hero-icons/dist'
   import Application from './Application.svelte'

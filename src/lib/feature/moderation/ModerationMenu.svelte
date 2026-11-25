@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Menu, MenuButton, MenuDivider, toast } from 'mono-svelte'
   import type { Snippet } from 'svelte'
   import {

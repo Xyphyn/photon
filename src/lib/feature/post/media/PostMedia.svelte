@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type View } from '$lib/app/settings.svelte'
+  import { type View } from '#lib/app/settings.svelte.ts'
   import { PostIframe, PostImage, PostLink } from '..'
   import { iframeType } from '../post-helpers'
   import type { PostModel } from '../post.svelte'

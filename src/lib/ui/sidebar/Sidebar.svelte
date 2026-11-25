@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { env } from '$env/dynamic/public'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { LINKED_INSTANCE_URL } from '$lib/app/instance.svelte'
-  import { settings } from '$lib/app/settings.svelte'
-  import { theme } from '$lib/app/theme/theme.svelte'
-  import { communityLink } from '$lib/app/util.svelte'
-  import ProfileSelection from '$lib/feature/user/ProfileSelection.svelte'
+  import { PUBLIC_XYLIGHT_MODE } from '$app/env/public'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { theme } from '#lib/app/theme/theme.svelte.ts'
+  import { communityLink } from '#lib/app/util.svelte.ts'
+  import ProfileSelection from '#lib/feature/user/ProfileSelection.svelte'
   import { Badge, Expandable, Option, Select } from 'mono-svelte'
   import {
     ArrowLeftOnRectangle,
@@ -23,6 +23,7 @@
     UserCircle,
     UserGroup,
   } from 'svelte-hero-icons/dist'
+
   import type { ClassValue } from 'svelte/elements'
   import ItemList from '../generic/ItemList.svelte'
   import Logo from '../generic/Logo.svelte'
@@ -161,10 +162,12 @@
         {__VERSION__}
       </span>
     </div>
-    {#if env.PUBLIC_XYLIGHT_MODE?.toLowerCase() == 'true'}
+
+    {#if PUBLIC_XYLIGHT_MODE?.toLowerCase() == 'true'}
       <a class="text-blue-600 dark:text-blue-400" href="https://github.com/xyphyn/photon">
         {$t('nav.menu.source')}
       </a>
+
       <a class="text-blue-600 dark:text-blue-400" href="https://buymeacoffee.com/xylight">
         {$t('nav.menu.donate')}
       </a>

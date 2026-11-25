@@ -1,6 +1,6 @@
-import { client } from '$lib/api/client.svelte'
-import CommunityCard from '$lib/feature/community/CommunityCard.svelte'
-import { repos } from '$lib/feature/feeds/repo.svelte.js'
+import { client } from '#lib/api/client.svelte.ts'
+import CommunityCard from '#lib/feature/community/CommunityCard.svelte'
+import { repos } from '#lib/feature/feeds/repo.svelte.js'
 
 export async function load({ fetch, params }) {
   const community = await client({ func: fetch }).getCommunity({

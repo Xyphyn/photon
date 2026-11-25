@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import MarkdownEditor from '$lib/app/markdown/MarkdownEditor.svelte'
-  import { settings } from '$lib/app/settings.svelte'
-  import { removalTemplate } from '$lib/feature/moderation/moderation'
-  import { CommonList } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { removalTemplate } from '#lib/feature/moderation/moderation.ts'
+  import { CommonList } from '#lib/ui/layout/index.ts'
   import { Button, Expandable, TextInput } from 'mono-svelte'
   import { Icon, Plus, Trash } from 'svelte-hero-icons/dist'
   import Setting from '../Setting.svelte'
@@ -42,11 +42,7 @@
           {preset.title}
         {/snippet}
         <div class="flex flex-col gap-3">
-          <TextInput
-            label="Title"
-            bind:value={preset.title}
-            placeholder="Reason 1"
-          />
+          <TextInput label="Title" bind:value={preset.title} placeholder="Reason 1" />
           <MarkdownEditor
             bind:value={preset.content}
             label="Content"
@@ -86,8 +82,7 @@
           ...settings.moderation.presets,
           {
             title: `Preset ${settings.moderation.presets.length + 1}`,
-            content:
-              'Your submission in *{{post}}* was removed for *{{reason}}*.',
+            content: 'Your submission in *{{post}}* was removed for *{{reason}}*.',
           },
         ]
       }}

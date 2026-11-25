@@ -1,7 +1,7 @@
 import { goto } from '$app/navigation'
-import { client } from '$lib/api/client.svelte'
-import type { GetCaptchaResponse, GetSiteResponse } from '$lib/api/types'
-import { profile } from '$lib/app/auth'
+import { client } from '#lib/api/client.svelte.ts'
+import type { GetCaptchaResponse, GetSiteResponse } from '#lib/api/types/index.ts'
+import { profile } from '#lib/app/auth/index.ts'
 
 type StageType =
   | 'info'

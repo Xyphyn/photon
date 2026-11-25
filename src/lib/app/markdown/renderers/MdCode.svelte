@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button, Material, toast } from 'mono-svelte'
   import { ClipboardDocument, Icon } from 'svelte-hero-icons/dist'
 
@@ -34,9 +34,7 @@
   class="flex flex-col rounded-xl
   divide-y divide-slate-200 dark:divide-zinc-800 overflow-hidden"
 >
-  <div
-    class="w-full bg-slate-25 dark:bg-zinc-925 h-9 flex items-center justify-between p-2"
-  >
+  <div class="w-full bg-slate-25 dark:bg-zinc-925 h-9 flex items-center justify-between p-2">
     <pre class="code-baseline text-xs"> {codeblock.lang}</pre>
     <Button
       size="square-sm"
@@ -46,16 +44,10 @@
         toast({ content: $t('toast.copied') })
       }}
     >
-      <Icon
-        src={ClipboardDocument}
-        size="16"
-        micro
-        class="text-slate-600 dark:text-zinc-400"
-      />
+      <Icon src={ClipboardDocument} size="16" micro class="text-slate-600 dark:text-zinc-400" />
     </Button>
   </div>
-  <pre
-    class="code-baseline w-full overflow-x-auto text-xs bg-white dark:bg-zinc-950 px-4">
+  <pre class="code-baseline w-full overflow-x-auto text-xs bg-white dark:bg-zinc-950 px-4">
     {codeblock.code}
   </pre>
 </Material>

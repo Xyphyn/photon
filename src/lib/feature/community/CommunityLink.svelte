@@ -1,9 +1,9 @@
 <script lang="ts">
-  import type { Community } from '$lib/api/types'
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import { communityLink } from '$lib/app/util.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
+  import type { Community } from '#lib/api/types/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { communityLink } from '#lib/app/util.svelte.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
   import { ExclamationTriangle, Icon } from 'svelte-hero-icons/dist'
   import type { HTMLAnchorAttributes } from 'svelte/elements'
 

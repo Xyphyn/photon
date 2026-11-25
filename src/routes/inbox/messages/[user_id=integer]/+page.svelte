@@ -1,22 +1,23 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
-  import { client } from '$lib/api/client.svelte'
+  import { browser } from '$app/env'
+  import { client } from '#lib/api/client.svelte.ts'
   import type {
     Notification,
     NotificationView,
     PrivateMessageResponse,
     PrivateMessageView,
-  } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import MarkdownEditor from '$lib/app/markdown/MarkdownEditor.svelte'
-  import { settings } from '$lib/app/settings.svelte'
-  import { Listing } from '$lib/feature/feeds/listing.svelte'
-  import { report } from '$lib/feature/moderation/moderation'
-  import UserLink from '$lib/feature/user/UserLink.svelte'
-  import { Header } from '$lib/ui/layout'
-  import { publishedToDate } from '$lib/ui/util/date'
+  } from '#lib/api/types/index.ts'
+
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { Listing } from '#lib/feature/feeds/listing.svelte.ts'
+  import { report } from '#lib/feature/moderation/moderation.ts'
+  import UserLink from '#lib/feature/user/UserLink.svelte'
+  import { Header } from '#lib/ui/layout/index.ts'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import { Button, Material, TextInput, toast } from 'mono-svelte'
   import { onDestroy, onMount, tick } from 'svelte'
   import { ArrowLeft, ChevronUp, Icon, Minus, PaperAirplane, Plus } from 'svelte-hero-icons/dist'
@@ -32,17 +33,14 @@
       data.messages.items,
       (i) => {
         if (i.data.type_ != 'private_message') throw new TypeError('Invalid data type received')
+
         return i as { data: PrivateMessageView; notification: Notification }
       },
     ),
   )
+
   let creator = $derived(data.creator)
-
-  let textbox = $state({
-    message: '',
-    loading: false,
-  })
-
+  let textbox = $state({ message: '', loading: false })
   let chatWindow = $state<HTMLDivElement>()
 
   async function sendMessage(message: string): Promise<PrivateMessageResponse | undefined> {
@@ -119,7 +117,6 @@
         publishedToDate(b.data.private_message.published_at).getTime() -
         publishedToDate(a.data.private_message.published_at).getTime(),
     )
-
     markRead()
 
     return res
@@ -165,7 +162,8 @@
   {$t('filter.inbox.messages')}
   {#snippet extended()}
     <div class="flex flex-wrap gap-4">
-      <Button size="square-md" href="." title={$t('common.back')} icon={ArrowLeft}></Button>
+      <Button size="square-md" href="." title={$t('common.back')} icon={ArrowLeft} />
+
       <UserLink avatar user={creator.person_view.person} />
     </div>
   {/snippet}
@@ -243,8 +241,8 @@
       e.preventDefault()
 
       const res = await sendMessage(textbox.message)
-      if (!res) return
 
+      if (!res) return
       messages.items.unshift(
         messages.from({
           data: { ...res.private_message_view, type_: 'private_message' },
@@ -301,7 +299,7 @@
         loading={textbox.loading}
         disabled={textbox.loading}
         icon={PaperAirplane}
-      ></Button>
+      />
     </div>
   </form>
 </div>

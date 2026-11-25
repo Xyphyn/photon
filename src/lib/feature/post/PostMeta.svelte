@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { Community, CommunityTagsView, Person } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import Markdown from '$lib/app/markdown/Markdown.svelte'
-  import { type View, settings } from '$lib/app/settings.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
-  import { publishedToDate } from '$lib/ui/util/date'
+  import type { Community, CommunityTagsView, Person } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import Markdown from '#lib/app/markdown/Markdown.svelte'
+  import { type View, settings } from '#lib/app/settings.svelte.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
+  import { publishedToDate } from '#lib/ui/util/date.ts'
   import { Badge, Material, modal, Popover } from 'mono-svelte'
   import RelativeDate, { formatRelativeDate } from 'mono-svelte/util/RelativeDate.svelte'
   import {
@@ -26,14 +26,7 @@
   import UserLink from '../user/UserLink.svelte'
 
   type BadgeType =
-    | 'nsfw'
-    | 'saved'
-    | 'featured'
-    | 'deleted'
-    | 'removed'
-    | 'locked'
-    | 'moderator'
-    | 'admin'
+    'nsfw' | 'saved' | 'featured' | 'deleted' | 'removed' | 'locked' | 'moderator' | 'admin'
 
   interface Props {
     community?: Community

@@ -1,11 +1,6 @@
-import type { HandleServerError } from '@sveltejs/kit'
+import type { HandleServerError } from '@sveltejs/kit/hooks'
 
-export const handleError: HandleServerError = async ({
-  error,
-  event,
-  status,
-  message,
-}) => {
+export const handleError: HandleServerError = async ({ error, event, status, message }) => {
   if (status == 404) return
 
   console.error(`An error was captured:`)

@@ -8,12 +8,7 @@
     customIcon?: import('svelte').Snippet
   }
 
-  let {
-    name,
-    label = undefined,
-    icon = undefined,
-    customIcon,
-  }: Props = $props()
+  let { name, label = undefined, icon = undefined, customIcon }: Props = $props()
 </script>
 
 <div class="flex flex-row gap-2 items-center">

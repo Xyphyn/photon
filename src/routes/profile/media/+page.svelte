@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { Listing } from '$lib/feature/feeds/listing.svelte.js'
-  import PictrsImage from '$lib/feature/user/PictrsImage.svelte'
-  import Fixate from '$lib/ui/generic/Fixate.svelte'
-  import { Header, Pageination } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { Listing } from '#lib/feature/feeds/listing.svelte.js'
+  import PictrsImage from '#lib/feature/user/PictrsImage.svelte'
+  import Fixate from '#lib/ui/generic/Fixate.svelte'
+  import { Header, Pageination } from '#lib/ui/layout/index.ts'
   import { flip } from 'svelte/animate'
   import { expoInOut } from 'svelte/easing'
 

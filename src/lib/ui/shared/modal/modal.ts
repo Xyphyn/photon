@@ -1,4 +1,4 @@
-import { t } from '$lib/app/i18n'
+import { t } from '#lib/app/i18n/index.ts'
 import type { IconSource } from '@xylightdev/svelte-hero-icons'
 import type { Snippet } from 'svelte'
 import { writable } from 'svelte/store'

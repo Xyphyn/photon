@@ -11,8 +11,8 @@ import type {
   PrivateMessage,
   PrivateMessageReportView,
   PrivateMessageView,
-} from '$lib/api/types'
-import { profile } from '$lib/app/auth'
+} from '#lib/api/types/index.ts'
+import { profile } from '#lib/app/auth/index.ts'
 import { writable } from 'svelte/store'
 
 export type Result =

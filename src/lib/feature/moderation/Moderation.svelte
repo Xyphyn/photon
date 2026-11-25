@@ -5,10 +5,7 @@
 <!--These weird await hacks are for lazy loading, better network performance-->
 {#if $modals.reporting.open}
   {#await import('./ReportModal.svelte') then { default: ReportModal }}
-    <ReportModal
-      bind:open={$modals.reporting.open}
-      bind:item={$modals.reporting.item}
-    />
+    <ReportModal bind:open={$modals.reporting.open} bind:item={$modals.reporting.item} />
   {/await}
 {/if}
 {#if $modals.removing.open}

@@ -1,13 +1,9 @@
 <script lang="ts">
-  import Markdown from '$lib/app/markdown/Markdown.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
+  import Markdown from '#lib/app/markdown/Markdown.svelte'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
   import { Button } from 'mono-svelte'
   import type { Snippet } from 'svelte'
-  import {
-    ArrowUturnDown,
-    Icon,
-    QuestionMarkCircle,
-  } from 'svelte-hero-icons/dist'
+  import { ArrowUturnDown, Icon, QuestionMarkCircle } from 'svelte-hero-icons/dist'
   import type { HTMLButtonAttributes } from 'svelte/elements'
   import type { Action } from './actions.svelte'
 

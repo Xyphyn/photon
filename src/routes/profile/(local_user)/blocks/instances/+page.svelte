@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import ItemList from '$lib/ui/generic/ItemList.svelte'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import ItemList from '#lib/ui/generic/ItemList.svelte'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import { Button } from 'mono-svelte'
   import { Check, Trash } from 'svelte-hero-icons/dist'
 

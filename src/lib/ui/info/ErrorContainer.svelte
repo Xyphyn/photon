@@ -33,9 +33,7 @@
 
   let { scope, message, children, class: clazz = '' }: Props = $props()
 
-  let scopedErrors = $derived(
-    errors.filter((e) => e.scope == scope || e.scope == 'global'),
-  )
+  let scopedErrors = $derived(errors.filter((e) => e.scope == scope || e.scope == 'global'))
 </script>
 
 {#if scopedErrors.length > 0 || message}

@@ -1,5 +1,5 @@
-import { client } from '$lib/api/client.svelte'
-import { profile } from '$lib/app/auth'
+import { client } from '#lib/api/client.svelte.ts'
+import { profile } from '#lib/app/auth/index.ts'
 import { error } from '@sveltejs/kit'
 
 // disable ssr, as the server cannot be authenticated

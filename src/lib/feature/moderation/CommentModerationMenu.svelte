@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Menu, MenuButton, MenuDivider } from 'mono-svelte'
   import type { Snippet } from 'svelte'
   import {

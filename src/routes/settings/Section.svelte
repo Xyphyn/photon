@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CommonList } from '$lib/ui/layout'
+  import { CommonList } from '#lib/ui/layout/index.ts'
   import { Expandable } from 'mono-svelte'
 
   interface Props {
@@ -9,12 +9,7 @@
     children?: import('svelte').Snippet
   }
 
-  let {
-    title: passedTitle,
-    id,
-    open = $bindable(true),
-    children,
-  }: Props = $props()
+  let { title: passedTitle, id, open = $bindable(true), children }: Props = $props()
 </script>
 
 <Expandable bind:open class="border-y-0">

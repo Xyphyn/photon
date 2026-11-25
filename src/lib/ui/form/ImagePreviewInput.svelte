@@ -27,14 +27,10 @@
   <label
     class="flex flex-col items-center px-8 py-4 mx-auto w-full rounded-xl
   border border-slate-200 dark:border-zinc-800 bg-white dark:bg-black
-  cursor-pointer min-h-36 transition-colors {dragover
-      ? 'border-sky-500 text-sky-500'
-      : ''}
+  cursor-pointer min-h-36 transition-colors {dragover ? 'border-sky-500 text-sky-500' : ''}
   {url != undefined ? 'rounded-b-none' : ''}
   "
-    ondrop={preventDefault(
-      (event) => (files = (event as DragEvent).dataTransfer?.files ?? null),
-    )}
+    ondrop={preventDefault((event) => (files = (event as DragEvent).dataTransfer?.files ?? null))}
     ondragover={preventDefault((event) => {
       const dragEvent = event as DragEvent
       if (dragEvent.dataTransfer) {

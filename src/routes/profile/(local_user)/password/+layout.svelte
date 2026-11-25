@@ -1,7 +1,7 @@
 <script>
   import { page } from '$app/state'
-  import { t } from '$lib/app/i18n'
-  import { Header, Tabs } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { Header, Tabs } from '#lib/ui/layout/index.ts'
 
   let { children } = $props()
 
@@ -26,8 +26,7 @@
 </script>
 
 <Header pageHeader>
-  {routes.find((r) => page.url.pathname == r.href)?.name ??
-    $t('routes.profile.credentials')}
+  {routes.find((r) => page.url.pathname == r.href)?.name ?? $t('routes.profile.credentials')}
   {#snippet extended()}
     <Tabs style="subpage" margin={false} {routes}></Tabs>
   {/snippet}

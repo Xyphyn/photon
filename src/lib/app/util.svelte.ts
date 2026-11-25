@@ -1,7 +1,7 @@
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 import { goto } from '$app/navigation'
-import { env } from '$env/dynamic/public'
-import type { Community, Person } from '$lib/api/types'
+import { PUBLIC_XYLIGHT_MODE } from '$app/env/public'
+import type { Community, Person } from '#lib/api/types/index.ts'
 import { toast } from 'mono-svelte'
 import { SvelteURL } from 'svelte/reactivity'
 import { errorMessage } from './error'
@@ -15,6 +15,7 @@ export const findClosestNumber = (numbers: number[], target: number): number =>
 
 export const searchParam = (_url: URL, key: string, value: string, ...deleteKeys: string[]) => {
   const url = new SvelteURL(_url)
+
   url.searchParams.set(key, value)
   deleteKeys.forEach((k) => url.searchParams.delete(k))
   goto(url)
@@ -28,7 +29,7 @@ export const placeholders = {
   get: (type: 'url' | 'post' | 'body' | 'comment') => {
     switch (type) {
       case 'post':
-        return Math.random() < 0.01 && env.PUBLIC_XYLIGHT_MODE
+        return Math.random() < 0.01 && PUBLIC_XYLIGHT_MODE
           ? 'top 10 reasons why TCP is brilliant and UDP is a spawn of satan'
           : t.get('placeholders.title')
       case 'body':
@@ -54,8 +55,8 @@ export function moveItem<T>(array: T[], currentIndex: number, newIndex: number):
   }
 
   const newArray = [...array]
-
   const [item] = newArray.splice(currentIndex, 1)
+
   newArray.splice(newIndex, 0, item)
 
   return newArray
@@ -65,7 +66,6 @@ export const DOMAIN_REGEX =
   /^(http(s)?:\/\/)?((?!-)[A-Za-z0-9-]{1,63}\.)+[A-Za-z]{2,63}(:[0-9]{0,5})?$/g
 export const DOMAIN_REGEX_FORMS =
   '(http(s)?://)?((?!-)[A-Za-z0-9]{1,63}.)+[A-Za-z]{2,63}(:[0-9]{0,5})?'
-
 export const instanceToURL = (input: string) =>
   input.startsWith('http://') || input.startsWith('https://') ? input : `https://${input}`
 
@@ -96,9 +96,11 @@ export function fuzzySearch(text: string, pattern: string): number {
 
   for (let i = 0; i < patternLower.length; i++) {
     const index = textLower.indexOf(patternLower[i], lastIndex + 1)
+
     if (index === -1) return 0
 
     score += 1
+
     if (index === lastIndex + 1) {
       consecutiveBonus++
       score += consecutiveBonus
@@ -161,7 +163,6 @@ export const isVideo = (url: string | undefined) => {
 
 export const communityLink = (community: Community, prefix: string = '') =>
   `${prefix}/c/${fullCommunityName(community.name, community.ap_id)}`
-
 export const userLink = (person: Person, prefix: string = '') =>
   `${prefix}/u/${person.name}@${new SvelteURL(person.ap_id).hostname}`
 
@@ -219,6 +220,7 @@ export function formatBytes(bytes: number, locale = 'en-US') {
   if (bytes === 0) return new Intl.NumberFormat(locale, { style: 'unit', unit: 'byte' }).format(0)
 
   const k = 1024
+
   const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'petabyte']
 
   const i = Math.floor(Math.log(bytes) / Math.log(k))

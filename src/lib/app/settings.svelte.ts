@@ -1,14 +1,15 @@
-import { browser } from '$app/environment'
-import { env } from '$env/dynamic/public'
-import type { CommentSortType, ListingType, SortType } from '$lib/api/types'
-import type { Filter } from '$lib/feature/post/filters.svelte'
+import { browser } from '$app/env'
+import { PUBLIC_SSR_ENABLED, PUBLIC_MODLOG_CARD_VIEW } from '$app/env/public'
+import type { CommentSortType, ListingType, SortType } from '#lib/api/types/index.ts'
+import type { Filter } from '#lib/feature/post/filters.svelte'
 import { locale } from './i18n'
 
 export type View = 'cozy' | 'compact'
-export const SSR_ENABLED = env.PUBLIC_SSR_ENABLED?.toLowerCase() == 'true'
+export const SSR_ENABLED = PUBLIC_SSR_ENABLED?.toLowerCase() == 'true'
 
 const toBool = (str: string | undefined) => {
   if (!str) return null
+
   return str.toLowerCase() === 'true'
 }
 
@@ -18,7 +19,6 @@ interface Preset {
 }
 
 type Leaf<T = any> = { default: T; env?: string }
-
 type InferSettings<S> = {
   -readonly [K in keyof S]: S[K] extends Leaf<infer T> ? T : InferSettings<S[K]>
 }
@@ -94,7 +94,7 @@ const settingsSchema = {
     defaultRemoveAction: { default: null as 'comment' | 'message' | null },
   },
   modlogCardView: {
-    default: (toBool(env.PUBLIC_MODLOG_CARD_VIEW) ?? undefined) as boolean | undefined,
+    default: (toBool(PUBLIC_MODLOG_CARD_VIEW) ?? undefined) as boolean | undefined,
   },
   debugInfo: { default: false, env: 'PUBLIC_DEBUG_INFO' },
   expandImages: { default: true, env: 'PUBLIC_EXPAND_IMAGES' },
@@ -199,6 +199,7 @@ function isObject(item: object) {
 
 export function mergeDeep(target: any, ...sources: any[]) {
   if (!sources.length) return target
+
   const source = sources.shift()
 
   if (isObject(target) && isObject(source)) {

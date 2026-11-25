@@ -1,5 +1,5 @@
 <script lang="ts" generics="T">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { Expandable } from 'mono-svelte'
   import { debounce } from 'mono-svelte/util/time'
   import { type Snippet, onDestroy, onMount, untrack } from 'svelte'
@@ -60,13 +60,10 @@
   }
 
   onDestroy(() => {
-    restore = {
-      itemHeights: itemHeights,
-    }
+    restore = { itemHeights }
   })
 
   let virtualListEl = $state<HTMLElement>()
-
   let itemHeights = $state<(number | null)[]>([
     ...(restore?.itemHeights ?? Array(items.length).fill(null)),
   ])
@@ -97,6 +94,7 @@
         return targetPx
       }
     }
+
     return 0
   })
 
@@ -138,20 +136,19 @@
     if (!virtualListEl) return []
 
     viewportHeight = innerHeight?.current ?? 1000
+
     const scrollTop = scrollY - initialOffset
-
     let newVisibleItems: { index: number; offset: number }[] = []
-
     const firstIndex = findFirstVisibleIndex(scrollTop, cumulativeItemHeights)
-
     const startIndex = Math.max(0, firstIndex - overscan)
-
     let i = startIndex
     let offset = i == 0 ? 0 : cumulativeItemHeights[i - 1]
 
     while (i < items.length) {
-      newVisibleItems.push({ index: i, offset: offset })
+      newVisibleItems.push({ index: i, offset })
+
       const height = itemHeights[i] || estimatedHeight
+
       offset += height
 
       if (offset > scrollTop + viewportHeight + overscan * estimatedHeight) break
@@ -175,11 +172,15 @@
   const debouncedUpdate = debounce((entries: ResizeObserverEntry[]) => {
     for (const entry of entries) {
       const indexAttr = entry.target.getAttribute('data-index')
+
       if (indexAttr === null) continue
+
       const index = Number(indexAttr)
+
       if (isNaN(index)) continue
 
       const newHeight = entry.contentRect.height
+
       if (itemHeights[index] !== newHeight) {
         itemHeights[index] = newHeight
         if (!initialRender) visibleItems = updateVisibleItems()
@@ -211,11 +212,15 @@
     if (virtualListEl && browser) {
       Array.from(virtualListEl.children).forEach((node) => {
         const indexAttr = node.getAttribute('data-index')
+
         if (indexAttr === null) return
+
         const index = Number(indexAttr)
+
         if (isNaN(index)) return
 
         const newHeight = node.getBoundingClientRect().height
+
         if (itemHeights[index] !== newHeight) {
           itemHeights[index] = newHeight
         }

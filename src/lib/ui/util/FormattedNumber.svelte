@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale } from '$lib/app/i18n'
+  import { locale } from '#lib/app/i18n/index.ts'
 
   interface Props {
     number: number

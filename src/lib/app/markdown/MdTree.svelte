@@ -22,11 +22,7 @@
       {#each tokens as token}
         {#if type != 'list' && type != 'table'}
           {#if token.tokens && token.tokens.length > 0}
-            <Self
-              tokens={token.tokens as Tokens.Generic[]}
-              {renderers}
-              {...rest}
-            />
+            <Self tokens={token.tokens as Tokens.Generic[]} {renderers} {...rest} />
           {:else if token.text}
             {token.text}
           {:else if text}

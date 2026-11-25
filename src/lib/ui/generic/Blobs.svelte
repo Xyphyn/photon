@@ -51,28 +51,11 @@
 
 <svg width="120%" height="120%" viewBox="0 -100 1171 241" fill="none">
   <defs>
-    <filter
-      id="noiseFilter_{uniqueId}"
-      x="0%"
-      y="0%"
-      width="100%"
-      height="100%"
-    >
-      <feTurbulence
-        baseFrequency="0.9"
-        numOctaves="3"
-        seed="5"
-        stitchTiles="stitch"
-      />
+    <filter id="noiseFilter_{uniqueId}" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence baseFrequency="0.9" numOctaves="3" seed="5" stitchTiles="stitch" />
     </filter>
 
-    <filter
-      id="mainBlur_{uniqueId}"
-      x="-20%"
-      y="-50%"
-      width="140%"
-      height="200%"
-    >
+    <filter id="mainBlur_{uniqueId}" x="-20%" y="-50%" width="140%" height="200%">
       <feGaussianBlur stdDeviation="45" result="blur" />
       <feBlend mode="normal" in="blur" in2="BackgroundImageFix" />
     </filter>
@@ -105,13 +88,7 @@
       fill="url(#grad1_{uniqueId})"
       opacity="0.8"
     />
-    <circle
-      cx={colors[6].pos}
-      cy="-20"
-      r="180"
-      fill="url(#grad2_{uniqueId})"
-      opacity="0.7"
-    />
+    <circle cx={colors[6].pos} cy="-20" r="180" fill="url(#grad2_{uniqueId})" opacity="0.7" />
     <ellipse
       cx={colors[7].pos}
       cy="10"
@@ -120,21 +97,8 @@
       fill="url(#grad3_{uniqueId})"
       opacity="0.6"
     />
-    <circle
-      cx={colors[8].pos}
-      cy="30"
-      r="120"
-      fill={colors[9].str}
-      opacity="0.5"
-    />
-    <ellipse
-      cx={colors[9].pos}
-      cy="20"
-      rx="150"
-      ry="80"
-      fill={colors[10].str}
-      opacity="0.4"
-    />
+    <circle cx={colors[8].pos} cy="30" r="120" fill={colors[9].str} opacity="0.5" />
+    <ellipse cx={colors[9].pos} cy="20" rx="150" ry="80" fill={colors[10].str} opacity="0.4" />
   </g>
   <rect
     width="100%"

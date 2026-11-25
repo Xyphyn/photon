@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { client, site } from '$lib/api/client.svelte'
-  import { t } from '$lib/app/i18n'
-  import MarkdownEditor from '$lib/app/markdown/MarkdownEditor.svelte'
-  import { loader } from '$lib/app/util.svelte'
-  import { proxify } from '$lib/app/util/reactivity.svelte'
-  import { uploadStrategy } from '$lib/ui/form/files/file-upload.svelte'
-  import FileUpload from '$lib/ui/form/files/FileUpload.svelte'
-  import MultiSelect from '$lib/ui/form/Switch.svelte'
-  import { Header } from '$lib/ui/layout'
+  import { client, site } from '#lib/api/client.svelte.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
+  import { loader } from '#lib/app/util.svelte.ts'
+  import { proxify } from '#lib/app/util/reactivity.svelte.ts'
+  import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
+  import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
+  import MultiSelect from '#lib/ui/form/Switch.svelte'
+  import { Header } from '#lib/ui/layout/index.ts'
   import {
     Badge,
     Button,

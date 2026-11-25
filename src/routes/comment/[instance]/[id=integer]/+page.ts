@@ -1,6 +1,6 @@
 import { resolve } from '$app/paths'
-import { client } from '$lib/api/client.svelte'
-import { profile } from '$lib/app/auth'
+import { client } from '#lib/api/client.svelte.ts'
+import { profile } from '#lib/app/auth/index.ts'
 import { redirect } from '@sveltejs/kit'
 
 export async function load({ params, fetch }) {

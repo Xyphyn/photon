@@ -1,7 +1,7 @@
-import { client } from '$lib/api/client.svelte'
-import type { ListingType, SearchResponse, SearchType } from '$lib/api/types'
-import { urlParam } from '$lib/app/util/params.js'
-import { feed } from '$lib/feature/feeds/feed.svelte.js'
+import { client } from '#lib/api/client.svelte.ts'
+import type { ListingType, SearchResponse, SearchType } from '#lib/api/types/index.ts'
+import { urlParam } from '#lib/app/util/params.js'
+import { feed } from '#lib/feature/feeds/feed.svelte.js'
 
 export async function load({ url, fetch, route }) {
   const query = urlParam.string<string>(url, 'q', '')

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { iframeType, mediaType, optimizeImageURL, PostIframe } from '$lib/feature/post'
-  import { showImage } from '$lib/ui/generic/ExpandableImage.svelte'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { iframeType, mediaType, optimizeImageURL, PostIframe } from '#lib/feature/post/index.ts'
+  import { showImage } from '#lib/ui/generic/ExpandableImage.svelte'
   import { getContext } from 'svelte'
   import { ArrowDownTray, Icon } from 'svelte-hero-icons/dist'
 

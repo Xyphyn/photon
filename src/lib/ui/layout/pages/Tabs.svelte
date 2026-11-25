@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import TabButton from '$lib/ui/form/TabButton.svelte'
+  import TabButton from '#lib/ui/form/TabButton.svelte'
   import { SvelteURL } from 'svelte/reactivity'
 
   interface Props {

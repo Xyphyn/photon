@@ -1,4 +1,4 @@
-import { aliases, loadTranslations, locales } from '$lib/app/i18n'
+import { aliases, loadTranslations, locales } from '#lib/app/i18n/index.ts'
 import { get } from 'svelte/store'
 
 export const load = async ({ request }) => {

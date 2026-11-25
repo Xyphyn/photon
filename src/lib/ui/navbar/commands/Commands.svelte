@@ -1,23 +1,18 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { theme } from '$lib/app/theme/theme.svelte'
-  import { fuzzySearch } from '$lib/app/util.svelte'
-  import { resumables } from '$lib/feature/legacy/item'
-  import { CommonList } from '$lib/ui/layout'
-  import EndPlaceholder from '$lib/ui/layout/EndPlaceholder.svelte'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { theme } from '#lib/app/theme/theme.svelte.ts'
+  import { fuzzySearch } from '#lib/app/util.svelte.ts'
+  import { resumables } from '#lib/feature/legacy/item.ts'
+  import { CommonList } from '#lib/ui/layout/index.ts'
+  import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
   import { TextInput } from 'mono-svelte'
   import { createEventDispatcher, onMount } from 'svelte'
   import { Home, Icon } from 'svelte-hero-icons/dist'
-  import {
-    type Action,
-    type Group,
-    dynamicActions,
-    getGroups,
-  } from './actions.svelte'
+  import { type Action, type Group, dynamicActions, getGroups } from './actions.svelte'
   import CommandItem from './CommandItem.svelte'
 
   interface Props {
@@ -80,10 +75,7 @@
             return {
               ...group,
               actions: scoredActions,
-              score: Math.max(
-                fuzzySearch(group.name, term),
-                ...scoredActions.map((a) => a.score),
-              ),
+              score: Math.max(fuzzySearch(group.name, term), ...scoredActions.map((a) => a.score)),
             }
           })
           .filter((group) => group.actions.length > 0)
@@ -116,15 +108,10 @@
     updateFilteredGroups()
   }
 
-  function flattenActions(
-    actions: Action[],
-    subaction: boolean = true,
-  ): Action[] {
+  function flattenActions(actions: Action[], subaction: boolean = true): Action[] {
     return actions.flatMap((action) => [
       action,
-      ...(action.subActions && subaction
-        ? flattenActions(action.subActions)
-        : []),
+      ...(action.subActions && subaction ? flattenActions(action.subActions) : []),
     ])
   }
 
@@ -140,9 +127,7 @@
 
   function handleKeydown(event: KeyboardEvent) {
     if (event.ctrlKey) {
-      const actions = groups
-        .flatMap((g) => g.actions)
-        .filter((a) => a.shortcut != undefined)
+      const actions = groups.flatMap((g) => g.actions).filter((a) => a.shortcut != undefined)
 
       actions.forEach((a) => {
         if (event.key === a.shortcut) {
@@ -163,9 +148,7 @@
         break
       case 'ArrowUp':
         event.preventDefault()
-        selectedIndex =
-          (selectedIndex - 1 + flattenedActions.length) %
-          flattenedActions.length
+        selectedIndex = (selectedIndex - 1 + flattenedActions.length) % flattenedActions.length
         focusItem(selectedIndex)
         break
       case 'Enter':
@@ -223,9 +206,7 @@
     if (input) input.focus()
   })
 
-  let flattenedActions = $derived(
-    filteredGroups.flatMap((group) => group.actions),
-  )
+  let flattenedActions = $derived(filteredGroups.flatMap((group) => group.actions))
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
@@ -240,10 +221,7 @@
 <div class="h-128 overflow-auto border-slate-200 dark:border-zinc-800 p-5">
   {#if breadcrumbs.length > 0}
     <div class="flex items-center gap-2 my-1">
-      <button
-        class="text-[13px] font-medium text-slate-600 dark:text-zinc-400"
-        onclick={goBack}
-      >
+      <button class="text-[13px] font-medium text-slate-600 dark:text-zinc-400" onclick={goBack}>
         <Icon src={Home} size="16" mini />
       </button>
       {#each breadcrumbs as crumb}
@@ -261,15 +239,9 @@
         <CommonList size="xs" class="p-0! sm:p-0! lg:p-0!">
           {#each group.actions as action, actionIndex}
             {@const globalIndex =
-              filteredGroups
-                .slice(0, groupIndex)
-                .reduce((sum, g) => sum + g.actions.length, 0) + actionIndex}
-            <li
-              class={[
-                'custom-size',
-                globalIndex == selectedIndex && 'selected',
-              ]}
-            >
+              filteredGroups.slice(0, groupIndex).reduce((sum, g) => sum + g.actions.length, 0) +
+              actionIndex}
+            <li class={['custom-size', globalIndex == selectedIndex && 'selected']}>
               <CommandItem
                 {action}
                 onclick={(e) => {

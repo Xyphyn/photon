@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import { DOMAIN_REGEX_FORMS } from '$lib/app/util.svelte'
-  import { CommonList } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { DOMAIN_REGEX_FORMS } from '#lib/app/util.svelte.ts'
+  import { CommonList } from '#lib/ui/layout/index.ts'
   import { Option, Select, TextInput } from 'mono-svelte'
   import { CursorArrowRays, VideoCamera } from 'svelte-hero-icons/dist'
   import Setting from '../Setting.svelte'

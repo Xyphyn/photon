@@ -1,17 +1,17 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { page } from '$app/state'
-  import type { CommentSortType, CommentView, PostView } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { settings } from '$lib/app/settings.svelte'
-  import { buildCommentsTree } from '$lib/feature/comment/comment-tree.svelte'
-  import { CommentModel } from '$lib/feature/comment/comment.svelte'
-  import CommentForm from '$lib/feature/comment/CommentForm.svelte'
-  import CommentListVirtualizer from '$lib/feature/comment/CommentListVirtualizer.svelte'
-  import CommentTree from '$lib/feature/comment/CommentTree.svelte'
-  import { postLink } from '$lib/feature/post'
-  import EndPlaceholder from '$lib/ui/layout/EndPlaceholder.svelte'
+  import type { CommentSortType, CommentView, PostView } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import { buildCommentsTree } from '#lib/feature/comment/comment-tree.svelte.ts'
+  import { CommentModel } from '#lib/feature/comment/comment.svelte.ts'
+  import CommentForm from '#lib/feature/comment/CommentForm.svelte'
+  import CommentListVirtualizer from '#lib/feature/comment/CommentListVirtualizer.svelte'
+  import CommentTree from '#lib/feature/comment/CommentTree.svelte'
+  import { postLink } from '#lib/feature/post/index.ts'
+  import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
   import { Button, Option, Select } from 'mono-svelte'
   import { onMount } from 'svelte'
   import {
@@ -47,9 +47,10 @@
     showContext,
     singleThread,
   }: Props = $props()
-  let commenting = $state(false)
 
+  let commenting = $state(false)
   let tree = $state(buildCommentsTree(comments))
+
   $effect(() => {
     tree = buildCommentsTree(comments)
   })
@@ -80,8 +81,8 @@
         {$t('filter.sort.controversial')}
       </Option>
     </Select>
-    <Button size="custom" class="h-8.5 w-8.5" rounding="xl" onclick={onupdate} icon={ArrowPath}
-    ></Button>
+
+    <Button size="custom" class="h-8.5 w-8.5" rounding="xl" onclick={onupdate} icon={ArrowPath} />
   </div>
 {/snippet}
 

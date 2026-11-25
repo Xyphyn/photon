@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { communityLink } from '$lib/app/util.svelte.js'
-  import ItemList from '$lib/ui/generic/ItemList.svelte'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { communityLink } from '#lib/app/util.svelte.js'
+  import ItemList from '#lib/ui/generic/ItemList.svelte'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import { Button } from 'mono-svelte'
   import { ArrowUturnUp, Check, Trash } from 'svelte-hero-icons/dist'
 

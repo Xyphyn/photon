@@ -1,9 +1,9 @@
 <script lang="ts" module>
   import { env } from '$env/dynamic/public'
-  import type { Person } from '$lib/api/types'
-  import { settings } from '$lib/app/settings.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
-  import Logo from '$lib/ui/generic/Logo.svelte'
+  import type { Person } from '#lib/api/types/index.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
+  import Logo from '#lib/ui/generic/Logo.svelte'
   import { Badge } from 'mono-svelte'
   import { Icon, type IconSource, Language, NoSymbol } from 'svelte-hero-icons/dist'
 

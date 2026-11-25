@@ -1,8 +1,8 @@
-import { client } from '$lib/api/client.svelte.js'
-import type { PostSortType } from '$lib/api/types'
-import { settings } from '$lib/app/settings.svelte'
-import { urlParam } from '$lib/app/util/params.js'
-import { feed } from '$lib/feature/feeds/feed.svelte.js'
+import { client } from '#lib/api/client.svelte.js'
+import type { PostSortType } from '#lib/api/types/index.ts'
+import { settings } from '#lib/app/settings.svelte.ts'
+import { urlParam } from '#lib/app/util/params.js'
+import { feed } from '#lib/feature/feeds/feed.svelte.js'
 
 export async function load({ params, fetch, url, route }) {
   const cursor = urlParam.optional(url, 'cursor')

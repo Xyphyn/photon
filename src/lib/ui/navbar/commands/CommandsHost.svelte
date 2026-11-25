@@ -5,7 +5,7 @@
 </script>
 
 <script lang="ts">
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Modal, TextLoader } from 'mono-svelte'
 
   function handleKeydown(event: KeyboardEvent) {

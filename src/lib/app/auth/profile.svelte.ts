@@ -1,9 +1,9 @@
-import { browser } from '$app/environment'
-import { env } from '$env/dynamic/public'
-import { DEFAULT_CLIENT_TYPE, type ClientType } from '$lib/api/base'
-import { client, site } from '$lib/api/client.svelte'
-import type { Community, GetSiteResponse, MyUserInfo } from '$lib/api/types'
-import { publishedToDate } from '$lib/ui/util/date'
+import { browser } from '$app/env'
+import { PUBLIC_MIGRATE_COOKIE, PUBLIC_INSTANCE_URL } from '$app/env/public'
+import { DEFAULT_CLIENT_TYPE, type ClientType } from '#lib/api/base.ts'
+import { client, site } from '#lib/api/client.svelte.ts'
+import type { Community, GetSiteResponse, MyUserInfo } from '#lib/api/types/index.ts'
+import { publishedToDate } from '#lib/ui/util/date.ts'
 import { toast } from 'mono-svelte'
 import { errorMessage } from '../error'
 import { t } from '../i18n'
@@ -13,7 +13,9 @@ import { InboxService } from './inbox.svelte'
 
 function getFromStorage<T>(key: string): T | undefined {
   if (!browser) return
+
   const lc = localStorage.getItem(key)
+
   if (!lc) return undefined
 
   return JSON.parse(lc)
@@ -83,6 +85,7 @@ export class Profile {
       instanceURL: this.#current.instance,
     }),
   )
+
   inbox: InboxService = $state(new InboxService(this))
 
   getDefaultProfile(): ProfileInfo {
@@ -108,12 +111,13 @@ export class Profile {
   }
 
   private async initCookieMigrate() {
-    if (!(env.PUBLIC_MIGRATE_COOKIE && this.meta.profiles.length == 0 && env.PUBLIC_INSTANCE_URL))
-      return
+    if (!(PUBLIC_MIGRATE_COOKIE && this.meta.profiles.length == 0 && PUBLIC_INSTANCE_URL)) return
 
     const jwt = getCookie('jwt')
+
     if (!jwt) return
-    const result = await this.add(jwt, env.PUBLIC_INSTANCE_URL ?? '', DEFAULT_CLIENT_TYPE)
+
+    const result = await this.add(jwt, PUBLIC_INSTANCE_URL ?? '', DEFAULT_CLIENT_TYPE)
 
     if (result)
       toast({
@@ -157,6 +161,7 @@ export class Profile {
         this.#current.instance,
         this.#current.client,
       )
+
       if (!res?.user)
         toast({
           content:
@@ -306,6 +311,7 @@ async function fetchUserContext(
   const user = await myUserPromise
     .then((r) => {
       clearTimeout(timer)
+
       return r
     })
     .catch((e) => {
@@ -314,10 +320,7 @@ async function fetchUserContext(
 
   if (!user) return
 
-  return {
-    user: user,
-    site: await site,
-  }
+  return { user, site: await site }
 }
 
 function serializeUser(user: ProfileInfo): ProfileInfo {

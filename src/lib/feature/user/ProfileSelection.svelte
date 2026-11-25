@@ -1,11 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import { DEFAULT_CLIENT_TYPE } from '$lib/api/base'
-  import { profile, type ProfileInfo } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { LINKED_INSTANCE_URL } from '$lib/app/instance.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
+  import { DEFAULT_CLIENT_TYPE } from '#lib/api/base.ts'
+  import { profile, type ProfileInfo } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
   import { Badge, Button, Menu, MenuButton } from 'mono-svelte'
   import {
     CheckCircle,
@@ -15,10 +15,7 @@
     UserGroup,
   } from 'svelte-hero-icons/dist'
 
-  let {
-    profiles,
-    selectable = true,
-  }: { profiles: ProfileInfo[]; selectable?: boolean } = $props()
+  let { profiles, selectable = true }: { profiles: ProfileInfo[]; selectable?: boolean } = $props()
 
   function switchTo(id: number) {
     profile.meta.profile = id
@@ -42,11 +39,7 @@
       aria-label={$t('aria.sidebar.accounts')}
     >
       {#snippet prefix()}
-        <Avatar
-          url={profile.current.avatar}
-          alt={profile.current.username}
-          width={24}
-        />
+        <Avatar url={profile.current.avatar} alt={profile.current.username} width={24} />
       {/snippet}
       <div class="flex-1">
         <div class="font-medium">{profile.current.username}</div>
@@ -61,12 +54,7 @@
       </div>
       {#snippet suffix()}
         {#if selectable}
-          <Icon
-            src={ChevronUpDown}
-            size="16"
-            micro
-            class="block justify-self-end"
-          />
+          <Icon src={ChevronUpDown} size="16" micro class="block justify-self-end" />
         {/if}
       {/snippet}
     </Button>
@@ -98,12 +86,7 @@
         </Badge>
       {/if}
       {#if selected}
-        <Icon
-          src={CheckCircle}
-          class="text-primary-900 dark:text-primary-100"
-          size="16"
-          micro
-        />
+        <Icon src={CheckCircle} class="text-primary-900 dark:text-primary-100" size="16" micro />
       {/if}
     </MenuButton>
   {/each}

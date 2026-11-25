@@ -1,6 +1,6 @@
-import { client } from '$lib/api/client.svelte'
-import type { CommentView, Person } from '$lib/api/types'
-import { profile } from '$lib/app/auth'
+import { client } from '#lib/api/client.svelte.ts'
+import type { CommentView, Person } from '#lib/api/types/index.ts'
+import { profile } from '#lib/app/auth/index.ts'
 
 type VoteStatus = 'upvoted' | 'none' | 'downvoted'
 

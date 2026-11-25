@@ -1,7 +1,7 @@
 <script lang="ts">
   import { invalidate } from '$app/navigation'
   import { page as pageData } from '$app/state'
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button } from 'mono-svelte'
   import { ChevronLeft, ChevronRight, Icon } from 'svelte-hero-icons/dist'
   import { backOut } from 'svelte/easing'

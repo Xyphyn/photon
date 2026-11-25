@@ -1,16 +1,13 @@
 <script lang="ts">
-  import { DEFAULT_CLIENT_TYPE } from '$lib/api/base'
-  import { type ProfileInfo, profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import {
-    DEFAULT_INSTANCE_URL,
-    LINKED_INSTANCE_URL,
-  } from '$lib/app/instance.svelte'
-  import { settings } from '$lib/app/settings.svelte'
-  import ProfileAvatar from '$lib/feature/legacy/ProfileAvatar.svelte'
-  import Placeholder from '$lib/ui/info/Placeholder.svelte'
-  import { CommonList, Header } from '$lib/ui/layout'
-  import DebugObject from '$lib/ui/util/debug/DebugObject.svelte'
+  import { DEFAULT_CLIENT_TYPE } from '#lib/api/base.ts'
+  import { type ProfileInfo, profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { DEFAULT_INSTANCE_URL, LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
+  import { settings } from '#lib/app/settings.svelte.ts'
+  import ProfileAvatar from '#lib/feature/legacy/ProfileAvatar.svelte'
+  import Placeholder from '#lib/ui/info/Placeholder.svelte'
+  import { CommonList, Header } from '#lib/ui/layout/index.ts'
+  import DebugObject from '#lib/ui/util/debug/DebugObject.svelte'
   import { Badge, Button, Menu, MenuButton, Modal } from 'mono-svelte'
   import {
     ArrowLeftOnRectangle,
@@ -45,9 +42,7 @@
 
 {#if debugging}
   <DebugObject
-    object={debugProfile?.id == profile.current?.id
-      ? profile.current
-      : debugProfile}
+    object={debugProfile?.id == profile.current?.id ? profile.current : debugProfile}
     bind:open={debugging}
   >
     {#snippet title()}
@@ -77,9 +72,7 @@
       </div>
     </div>
     <div class="flex flex-row gap-2 items-center">
-      <Button size="lg" class="flex-1" onclick={() => (removing.shown = false)}>
-        Cancel
-      </Button>
+      <Button size="lg" class="flex-1" onclick={() => (removing.shown = false)}>Cancel</Button>
       <Button
         onclick={() => {
           removing.shown = false
@@ -112,12 +105,7 @@
         {$t('account.signup')}
       </Button>
       {#if !LINKED_INSTANCE_URL}
-        <Button
-          href="/accounts/login/guest"
-          size="lg"
-          rounding="2xl"
-          icon={Plus}
-        >
+        <Button href="/accounts/login/guest" size="lg" rounding="2xl" icon={Plus}>
           {$t('account.addGuest')}
         </Button>
       {/if}
@@ -137,9 +125,7 @@
   <form class="accounts-grid gap-4">
     <CommonList animate={false}>
       {#each profile.meta.profiles as p}
-        <li
-          class={['xs px-4 py-1', p.id == profile.meta.profile && 'selected']}
-        >
+        <li class={['xs px-4 py-1', p.id == profile.meta.profile && 'selected']}>
           <label class="relative block">
             <input
               type="radio"
@@ -158,11 +144,7 @@
               <div
                 class="absolute -inset-2 -inset-x-3 sm:-inset-y-3 sm:-inset-x-4 group-first/li:rounded-t-2xl group-last/li:rounded-b-2xl rounded-md ring-2 ring-inherit"
               ></div>
-              <ProfileAvatar
-                profile={p}
-                selected={profile?.current.id == p.id}
-                size={24}
-              />
+              <ProfileAvatar profile={p} selected={profile?.current.id == p.id} size={24} />
               <div class="flex flex-col overflow-hidden">
                 <span class="break-words font-medium text-base">
                   {p.username}
@@ -194,10 +176,7 @@
                 {/snippet}
                 <!-- svelte-ignore a11y_click_events_have_key_events -->
                 <!-- svelte-ignore a11y_no_static_element_interactions -->
-                <div
-                  class="px-4 py-2 flex items-center gap-2"
-                  onclick={(e) => e.stopPropagation()}
-                >
+                <div class="px-4 py-2 flex items-center gap-2" onclick={(e) => e.stopPropagation()}>
                   <Button
                     size="square-md"
                     color="secondary"

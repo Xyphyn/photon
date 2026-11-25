@@ -1,4 +1,4 @@
-import { client } from '$lib/api/client.svelte'
+import { client } from '#lib/api/client.svelte.ts'
 
 export async function load({ params, fetch }) {
   const modlog = client({ func: fetch }).getModlog({

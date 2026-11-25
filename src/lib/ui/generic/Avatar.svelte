@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { optimizeImageURL } from '$lib/feature/post'
+  import { optimizeImageURL } from '#lib/feature/post/index.ts'
   import { createAvatar } from '@dicebear/core'
   import * as initials from '@dicebear/initials'
   import type { ClassValue } from 'svelte/elements'

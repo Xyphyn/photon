@@ -1,6 +1,6 @@
 <script>
-  import { t } from '$lib/app/i18n'
-  import { Header } from '$lib/ui/layout'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { Header } from '#lib/ui/layout/index.ts'
 </script>
 
 <Header pageHeader>

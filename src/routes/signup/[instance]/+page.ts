@@ -1,4 +1,4 @@
-import { client } from '$lib/api/client.svelte'
+import { client } from '#lib/api/client.svelte.ts'
 import { SvelteURL } from 'svelte/reactivity'
 
 export async function load({ params, fetch }) {

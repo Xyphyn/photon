@@ -1,12 +1,12 @@
 import { goto } from '$app/navigation'
 import { resolve } from '$app/paths'
-import { client } from '$lib/api/client.svelte'
-import { PiefedClient } from '$lib/api/piefed/adapter.js'
-import { profile } from '$lib/app/auth'
-import { settings } from '$lib/app/settings.svelte'
-import CommunityCard from '$lib/feature/community/CommunityCard.svelte'
-import { feed } from '$lib/feature/feeds/feed.svelte'
-import { repos } from '$lib/feature/feeds/repo.svelte.js'
+import { client } from '#lib/api/client.svelte.ts'
+import { PiefedClient } from '#lib/api/piefed/adapter.js'
+import { profile } from '#lib/app/auth/index.ts'
+import { settings } from '#lib/app/settings.svelte.ts'
+import CommunityCard from '#lib/feature/community/CommunityCard.svelte'
+import { feed } from '#lib/feature/feeds/feed.svelte.ts'
+import { repos } from '#lib/feature/feeds/repo.svelte.js'
 
 function buildContext(thread?: string) {
   let parentId: number | undefined

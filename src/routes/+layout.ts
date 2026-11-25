@@ -1,9 +1,9 @@
-import { browser } from '$app/environment'
-import { env } from '$env/dynamic/public'
-import { aliases, loadTranslations } from '$lib/app/i18n'
-import { settings } from '$lib/app/settings.svelte'
+import { browser } from '$app/env'
+import { PUBLIC_SSR_ENABLED } from '$app/env/public'
+import { aliases, loadTranslations } from '#lib/app/i18n/index.ts'
+import { settings } from '#lib/app/settings.svelte.ts'
 
-export const ssr = env.PUBLIC_SSR_ENABLED?.toLowerCase() == 'true'
+export const ssr = PUBLIC_SSR_ENABLED?.toLowerCase() == 'true'
 
 export async function load() {
   if (browser) {

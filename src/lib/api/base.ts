@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/public'
+import { PUBLIC_INSTANCE_TYPE } from '$app/env/public'
 import * as types from './types'
 
 export type ClientType =
@@ -7,30 +7,15 @@ export type ClientType =
   | { name: 'piefed'; baseUrl: '/api/alpha' }
 
 export const DEFAULT_CLIENT_TYPE: ClientType =
-  env.PUBLIC_INSTANCE_TYPE == 'piefedalpha'
-    ? {
-        name: 'piefed',
-        baseUrl: '/api/alpha',
-      }
-    : env.PUBLIC_INSTANCE_TYPE == 'lemmyv3'
-      ? {
-          name: 'lemmy',
-          baseUrl: '/api/v3',
-        }
-      : {
-          name: 'lemmy',
-          baseUrl: '/api/v4',
-        }
+  PUBLIC_INSTANCE_TYPE == 'piefedalpha'
+    ? { name: 'piefed', baseUrl: '/api/alpha' }
+    : PUBLIC_INSTANCE_TYPE == 'lemmyv3'
+      ? { name: 'lemmy', baseUrl: '/api/v3' }
+      : { name: 'lemmy', baseUrl: '/api/v4' }
 
 export abstract class BaseClient {
   abstract type: ClientType
-
-  static constants: {
-    password: {
-      minLength: number
-      maxLength: number
-    }
-  }
+  static constants: { password: { minLength: number; maxLength: number } }
 
   static async fetchInfo(
     base: string | URL,
@@ -63,6 +48,7 @@ export abstract class BaseClient {
             version: software.version,
           }
         }
+
         default:
           return null
       }
@@ -127,6 +113,7 @@ export abstract class BaseClient {
   // TODO unify saving with posts too
   // i have options for unifying these since I'm making the API client myself now
   abstract saveComment(form: types.SaveComment): Promise<types.CommentResponse>
+
   abstract distinguishComment(form: types.DistinguishComment): Promise<types.CommentResponse>
   abstract getComments(form: types.GetComments): Promise<types.PagedResponse<types.CommentView>>
   abstract getCommentsSlim(
@@ -233,7 +220,6 @@ export abstract class BaseClient {
   abstract markNotificationAsRead(
     form: types.MarkNotificationAsRead,
   ): Promise<types.SuccessResponse>
-
   abstract resolvePostReport(form: types.ResolvePostReport): Promise<types.PostReportResponse>
   abstract resolvePrivateMessageReport(
     form: types.ResolvePrivateMessageReport,

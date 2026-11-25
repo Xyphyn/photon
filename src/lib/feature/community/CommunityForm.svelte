@@ -1,18 +1,18 @@
 <script lang="ts">
   // TODO make community form use
   import { goto } from '$app/navigation'
-  import { client, site } from '$lib/api/client.svelte'
-  import type { CommunityVisibility } from '$lib/api/types'
-  import { profile } from '$lib/app/auth'
-  import { errorMessage } from '$lib/app/error'
-  import { t } from '$lib/app/i18n'
-  import MarkdownEditor from '$lib/app/markdown/MarkdownEditor.svelte'
-  import { communityLink } from '$lib/app/util.svelte'
-  import { uploadStrategy } from '$lib/ui/form/files/file-upload.svelte'
-  import FileUpload from '$lib/ui/form/files/FileUpload.svelte'
-  import FreeTextInput from '$lib/ui/form/FreeTextInput.svelte'
-  import Avatar from '$lib/ui/generic/Avatar.svelte'
-  import { Header } from '$lib/ui/layout'
+  import { client, site } from '#lib/api/client.svelte.ts'
+  import type { CommunityVisibility } from '#lib/api/types/index.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { errorMessage } from '#lib/app/error.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
+  import { communityLink } from '#lib/app/util.svelte.ts'
+  import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
+  import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
+  import FreeTextInput from '#lib/ui/form/FreeTextInput.svelte'
+  import Avatar from '#lib/ui/generic/Avatar.svelte'
+  import { Header } from '#lib/ui/layout/index.ts'
   import {
     Badge,
     Button,

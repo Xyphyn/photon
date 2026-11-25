@@ -1,11 +1,6 @@
 // Reexport your entry components here
 
-export {
-  default as Button,
-  buttonColor,
-  buttonShadow,
-  buttonSize,
-} from './button/Button.svelte'
+export { default as Button, buttonColor, buttonShadow, buttonSize } from './button/Button.svelte'
 export { default as ButtonGroup } from './button/ButtonGroup.svelte'
 export { default as Spinner } from './loader/Spinner.svelte'
 export { default as TextLoader } from './loader/TextLoader.svelte'

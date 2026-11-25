@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import { pushState } from '$app/navigation'
   import { page } from '$app/state'
-  import { t } from '$lib/app/i18n'
+  import { t } from '#lib/app/i18n/index.ts'
   import { Button, Material, toast } from 'mono-svelte'
   import { Share, XMark } from 'svelte-hero-icons/dist'
   import { backOut } from 'svelte/easing'
@@ -42,9 +42,7 @@
       width={800}
       height={800}
       src={page.state.openImage}
-      class={[
-        'max-w-full mx-auto my-auto overscroll-contain bg-white dark:bg-zinc-900',
-      ]}
+      class={['max-w-full mx-auto my-auto overscroll-contain bg-white dark:bg-zinc-900']}
       transition:scale={{ start: 1.04, easing: backOut, duration: 250 }}
       {alt}
     />

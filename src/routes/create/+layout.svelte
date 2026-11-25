@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { site } from '$lib/api/client.svelte'
-  import { profile } from '$lib/app/auth'
-  import { t } from '$lib/app/i18n'
-  import { Header, Tabs } from '$lib/ui/layout'
+  import { site } from '#lib/api/client.svelte.ts'
+  import { profile } from '#lib/app/auth/index.ts'
+  import { t } from '#lib/app/i18n/index.ts'
+  import { Header, Tabs } from '#lib/ui/layout/index.ts'
 
   let { children } = $props()
 </script>
