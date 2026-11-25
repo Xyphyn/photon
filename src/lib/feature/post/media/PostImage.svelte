@@ -4,7 +4,7 @@
   import { showImage } from '#lib/ui/generic/ExpandableImage.svelte'
   import { Button, modal } from 'mono-svelte'
   import { onMount } from 'svelte'
-  import { bestImageURL, postLink } from '../post-helpers'
+  import { bestImageURL, postLink } from '../post-helpers.ts'
 
   interface Props {
     post: Post
@@ -28,7 +28,7 @@
     'bg-slate-100 dark:bg-zinc-900 transition-colors',
     'border border-slate-200 dark:border-zinc-800 group',
   ]}
-  data-sveltekit-preload-data="off"
+  data-sveltekit-preload-data="false"
   aria-label={post.name}
   onclick={() => showImage(bestImageURL(post, false, -1, null))}
   role="button"

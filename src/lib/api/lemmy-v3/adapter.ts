@@ -1,7 +1,7 @@
 import { LemmyHttp } from 'lemmy-js-client-v3'
-import { BaseClient } from '../base'
-import * as types from '../types'
-import * as rewrite from './rewrite'
+import { BaseClient } from '../base.ts'
+import * as types from '../types/index.ts'
+import * as rewrite from './rewrite.ts'
 
 export class LemmyV3Client extends BaseClient {
   static constants = { password: { minLength: 8, maxLength: 128 } }

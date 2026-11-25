@@ -6,7 +6,7 @@ import {
   PUBLIC_INTERNAL_INSTANCE,
 } from '$app/env/public'
 
-import { profile } from './auth'
+import { profile } from './auth/index.ts'
 
 class InstanceData {
   #instance = $derived(profile.current.instance)

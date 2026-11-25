@@ -3,7 +3,7 @@ import type { ListingType, PostSortType } from '#lib/api/types/index.ts'
 import { t } from '#lib/app/i18n/index.ts'
 import { settings } from '#lib/app/settings.svelte.ts'
 import { awaitIfServer } from '#lib/app/util.svelte.ts'
-import { urlParam } from '#lib/app/util/params.js'
+import { urlParam } from '#lib/app/util/params.ts'
 import { feed } from '#lib/feature/feeds/feed.svelte.ts'
 import { ChevronDoubleUp } from '@xylightdev/svelte-hero-icons'
 

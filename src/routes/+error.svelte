@@ -33,7 +33,11 @@
     {/if}
   </Material>
   <div class="flex items-center gap-2 px-4">
-    <Button size="lg" onclick={() => goto(page.url, { invalidateAll: true })}>
+    <Button
+      size="lg"
+      onclick={() =>
+        goto(page.url.href, { refreshAll: true }).catch(() => window.location.reload())}
+    >
       {$t('message.retry')}
     </Button>
     <Button href="/" size="lg">

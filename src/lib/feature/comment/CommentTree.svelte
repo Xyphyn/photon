@@ -7,7 +7,7 @@
   import { t } from '#lib/app/i18n/index.ts'
   import { Button, toast } from 'mono-svelte'
   import { ArrowDownCircle } from 'svelte-hero-icons/dist'
-  import { type CommentNodeI, buildCommentsTree } from './comment-tree.svelte'
+  import { type CommentNodeI, buildCommentsTree } from './comment-tree.svelte.ts'
   import Comment from './Comment.svelte'
   import CommentTree from './CommentTree.svelte'
 

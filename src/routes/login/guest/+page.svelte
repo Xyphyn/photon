@@ -56,7 +56,7 @@
 
       toast({ content: $t('toast.addAccount'), type: 'success' })
 
-      goto(ref)
+      await goto(ref).catch(() => goto('/'))
     } catch (err) {
       toast({
         content: errorMessage(err as string),

@@ -5,11 +5,11 @@ import { client, site } from '#lib/api/client.svelte.ts'
 import type { Community, GetSiteResponse, MyUserInfo } from '#lib/api/types/index.ts'
 import { publishedToDate } from '#lib/ui/util/date.ts'
 import { toast } from 'mono-svelte'
-import { errorMessage } from '../error'
-import { t } from '../i18n'
-import { DEFAULT_INSTANCE_URL } from '../instance.svelte'
-import { instanceToURL, moveItem } from '../util.svelte'
-import { InboxService } from './inbox.svelte'
+import { errorMessage } from '../error.ts'
+import { t } from '../i18n/index.ts'
+import { DEFAULT_INSTANCE_URL } from '../instance.svelte.ts'
+import { instanceToURL, moveItem } from '../util.svelte.ts'
+import { InboxService } from './inbox.svelte.ts'
 
 function getFromStorage<T>(key: string): T | undefined {
   if (!browser) return

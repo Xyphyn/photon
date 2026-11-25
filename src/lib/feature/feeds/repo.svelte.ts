@@ -1,7 +1,7 @@
 import { browser } from '$app/env'
 import type { CommunityView, PostView } from '#lib/api/types/index.ts'
-import { CommunityModel } from '../community/community-model.svelte'
-import { PostModel } from '../post/post.svelte'
+import { CommunityModel } from '../community/community-model.svelte.ts'
+import { PostModel } from '../post/post-model.svelte.ts'
 
 // The Repository stores client-side cache for uhh
 // ok so basically now that posts are classes (PostModel) and stuff like that

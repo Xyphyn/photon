@@ -6,7 +6,7 @@
     flip,
     offset,
     shift,
-  } from '@floating-ui/dom'
+  } from 'svelte-floating-ui/dom'
   import { Material } from 'mono-svelte'
   import { createFloatingActions } from 'svelte-floating-ui'
   import type { Attachment } from 'svelte/attachments'

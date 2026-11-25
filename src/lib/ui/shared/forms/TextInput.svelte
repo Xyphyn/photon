@@ -2,7 +2,7 @@
   import { Label } from 'mono-svelte'
   import { Icon, type IconSource } from 'svelte-hero-icons/dist'
   import type { HTMLInputAttributes } from 'svelte/elements'
-  import { generateID } from './helper'
+  import { generateID } from './helper.ts'
 
   export type Size = keyof typeof sizeClass
   export type Shadow = keyof typeof shadowClass

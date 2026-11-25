@@ -1,9 +1,9 @@
 import { client } from '#lib/api/client.svelte.ts'
 import { settings } from '#lib/app/settings.svelte.ts'
-import { urlParam } from '#lib/app/util/params.js'
+import { urlParam } from '#lib/app/util/params.ts'
 import CommunityCard from '#lib/feature/community/CommunityCard.svelte'
 import { feed } from '#lib/feature/feeds/feed.svelte.ts'
-import { repos } from '#lib/feature/feeds/repo.svelte.js'
+import { repos } from '#lib/feature/feeds/repo.svelte.ts'
 import type { PostSortType } from 'lemmy-js-client'
 
 export async function load({ params, fetch, url, route }) {

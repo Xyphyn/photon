@@ -16,9 +16,9 @@
     Plus,
     Trash,
   } from 'svelte-hero-icons/dist'
-  import { optimizeImageURL } from '../post'
+  import { optimizeImageURL } from '../post/index.ts'
   import CommunityCard from './CommunityCard.svelte'
-  import type { CommunityModel } from './community-model.svelte'
+  import type { CommunityModel } from './community-model.svelte.ts'
 
   interface Props {
     community: CommunityModel

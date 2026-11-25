@@ -49,7 +49,7 @@
           instance: profile.current.instance,
           id: type == 'post' ? res.post!.post.id.toString() : res.comment!.comment.id.toString(),
         }),
-        { replaceState: true },
+        { replace: true },
       )
       _state = 'found'
     } catch (err) {

@@ -1,5 +1,5 @@
 import { PUBLIC_THEME } from '$app/env/public'
-import type { Theme, ThemeColors } from './theme.svelte'
+import type { Theme, ThemeColors } from './theme.svelte.ts'
 
 const PHOTON_DEFAULT = {
   slate: {

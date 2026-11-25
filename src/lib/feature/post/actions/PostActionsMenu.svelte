@@ -15,8 +15,8 @@
     Trash,
     XMark,
   } from 'svelte-hero-icons/dist'
-  import { type PostFormInit } from '../form/post-form.svelte'
-  import type { PostModel } from '../post.svelte'
+  import { type PostFormInit } from '../form/post-form.svelte.ts'
+  import type { PostModel } from '../post-model.svelte.ts'
 
   interface Props {
     post: PostModel

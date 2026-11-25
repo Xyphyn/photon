@@ -33,7 +33,7 @@
   )
 
   // i am on 2 hours of sleep i apologize
-  function isSelected(url: URL, href: SvelteURL, type: 'search' | 'pathname') {
+  function isSelected(url: typeof page.url, href: SvelteURL, type: 'search' | 'pathname') {
     const currentSearch = new Set(url.searchParams.values())
     const hrefSearch = new Set(href.searchParams.values())
     // checks if there is any

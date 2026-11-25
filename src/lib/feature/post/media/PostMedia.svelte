@@ -1,8 +1,8 @@
 <script lang="ts">
   import { type View } from '#lib/app/settings.svelte.ts'
   import { PostIframe, PostImage, PostLink } from '..'
-  import { iframeType } from '../post-helpers'
-  import type { PostModel } from '../post.svelte'
+  import { iframeType } from '../post-helpers.ts'
+  import type { PostModel } from '../post-model.svelte.ts'
   import PostEvent from './PostEvent.svelte'
   import PostPoll from './PostPoll.svelte'
 

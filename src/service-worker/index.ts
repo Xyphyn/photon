@@ -1,16 +1,14 @@
-/// <reference types="@sveltejs/kit" />
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
-
-import { build, files, version } from '$service-worker'
+import { version } from '$app/env'
+import { assets, immutable } from '$app/manifest'
+import { asset, resolve } from '$app/paths'
+import { self } from '$app/service-worker'
 
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`
 
-const ASSETS = [
-  ...build, // the app itself
-  ...files, // everything in `static`
+const ASSETS: string[] = [
+  ...immutable.map((file) => `${resolve('/')}${file.path}`), // the app itself
+  ...assets.map((file) => asset(file.path)), // everything in `static`
 ]
 
 self.addEventListener('install', (event) => {
@@ -36,8 +34,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(deleteOldCaches())
 })
 
-self.addEventListener('fetch', (e) => {
-  const event = e as FetchEvent
+self.addEventListener('fetch', (event) => {
   // ignore POST requests etc
   if (event.request.method !== 'GET') return
 
@@ -45,7 +42,7 @@ self.addEventListener('fetch', (e) => {
     const url = new URL(event.request.url)
     const cache = await caches.open(CACHE)
 
-    // `build`/`files` can always be served from the cache
+    // `immutable`/`assets` can always be served from the cache
     if (ASSETS.includes(url.pathname)) {
       const response = await cache.match(url.pathname)
 

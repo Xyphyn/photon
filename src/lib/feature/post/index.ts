@@ -10,4 +10,4 @@ export { default as PostLink } from './PostLink.svelte'
 export { default as PostMeta } from './PostMeta.svelte'
 export { default as PostVote } from './PostVote.svelte'
 
-export * from './post-helpers'
+export * from './post-helpers.ts'

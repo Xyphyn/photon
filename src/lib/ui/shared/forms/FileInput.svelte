@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Button, Label } from 'mono-svelte'
-  import { generateID } from './helper'
+  import { generateID } from './helper.ts'
 
   interface Props {
     accept?: string

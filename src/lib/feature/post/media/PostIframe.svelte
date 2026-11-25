@@ -2,7 +2,7 @@
   import { settings } from '#lib/app/settings.svelte.ts'
   import Blobs from '#lib/ui/generic/Blobs.svelte'
   import { Icon, type IconSource, Play, PuzzlePiece, VideoCamera } from 'svelte-hero-icons/dist'
-  import { type IframeType, optimizeImageURL } from '../post-helpers'
+  import { type IframeType, optimizeImageURL } from '../post-helpers.ts'
 
   const youtubeDomain = (place: 'youtube' | 'invidious' | 'piped') => {
     switch (place) {

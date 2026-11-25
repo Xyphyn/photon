@@ -1,6 +1,6 @@
 import { browser } from '$app/env'
 import { PUBLIC_COLORSCHEME } from '$app/env/public'
-import { getDefaultTheme, presets } from './presets'
+import { getDefaultTheme, presets } from './presets.ts'
 
 type ColorScheme = 'system' | 'light' | 'dark'
 

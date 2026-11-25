@@ -1,12 +1,12 @@
-import { goto } from '$app/navigation'
-import { resolve } from '$app/paths'
 import { client } from '#lib/api/client.svelte.ts'
-import { PiefedClient } from '#lib/api/piefed/adapter.js'
+import { PiefedClient } from '#lib/api/piefed/adapter.ts'
 import { profile } from '#lib/app/auth/index.ts'
 import { settings } from '#lib/app/settings.svelte.ts'
 import CommunityCard from '#lib/feature/community/CommunityCard.svelte'
 import { feed } from '#lib/feature/feeds/feed.svelte.ts'
-import { repos } from '#lib/feature/feeds/repo.svelte.js'
+import { repos } from '#lib/feature/feeds/repo.svelte.ts'
+import { goto } from '$app/navigation'
+import { resolve } from '$app/paths'
 
 function buildContext(thread?: string) {
   let parentId: number | undefined
@@ -30,7 +30,7 @@ function buildContext(thread?: string) {
 export async function load({ params, url, route }) {
   if (profile.current.instance != params.instance) {
     goto(resolve('/post/[instance]/[id=integer]/confirm', params), {
-      replaceState: true,
+      replace: true,
     })
   }
 

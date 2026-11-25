@@ -3,7 +3,7 @@
   import { parseURL } from '#lib/ui/form/Link.svelte'
   import { Material } from 'mono-svelte'
   import { Icon, Link } from 'svelte-hero-icons/dist'
-  import { optimizeImageURL } from './post-helpers'
+  import { optimizeImageURL } from './post-helpers.ts'
 
   interface Props {
     url: string

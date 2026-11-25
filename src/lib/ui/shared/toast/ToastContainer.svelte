@@ -2,7 +2,7 @@
   import { flip } from 'svelte/animate'
   import { expoOut } from 'svelte/easing'
   import Toast from './Toast.svelte'
-  import { toasts } from './toasts'
+  import { toasts } from './toasts.ts'
 </script>
 
 <div

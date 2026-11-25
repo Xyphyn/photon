@@ -8,7 +8,7 @@
   import { repos } from '#lib/feature/feeds/repo.svelte.ts'
   import Sort from '#lib/feature/filter/Sort.svelte'
   import { PostItem } from '#lib/feature/post/index.ts'
-  import { PostModel } from '#lib/feature/post/post.svelte'
+  import { PostModel } from '#lib/feature/post/post-model.svelte.ts'
   import { UserModel } from '#lib/feature/user/user.svelte.ts'
   import UserLink from '#lib/feature/user/UserLink.svelte'
   import EntityHeader from '#lib/ui/generic/EntityHeader.svelte'

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { modals } from './moderation'
+  import { modals } from './moderation.ts'
 </script>
 
 <!--These weird await hacks are for lazy loading, better network performance-->

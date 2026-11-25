@@ -1,8 +1,8 @@
 import { client } from '#lib/api/client.svelte.ts'
 import type { PersonContentType } from '#lib/api/types/index.ts'
 import { profile } from '#lib/app/auth/index.ts'
-import { urlParam } from '#lib/app/util/params.js'
-import { feed } from '#lib/feature/feeds/feed.svelte.js'
+import { urlParam } from '#lib/app/util/params.ts'
+import { feed } from '#lib/feature/feeds/feed.svelte.ts'
 import { error } from '@sveltejs/kit'
 
 export async function load({ url, fetch, route }) {

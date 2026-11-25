@@ -18,11 +18,11 @@
     PaperAirplane,
     ShieldCheck,
   } from 'svelte-hero-icons/dist'
-  import { CommentModel } from '../comment/comment.svelte'
-  import { repos } from '../feeds/repo.svelte'
-  import { PostItem } from '../post'
-  import { PostModel } from '../post/post.svelte'
-  import type { InboxItemModel } from './inbox-item.svelte'
+  import { CommentModel } from '../comment/comment.svelte.ts'
+  import { repos } from '../feeds/repo.svelte.ts'
+  import { PostItem } from '../post/index.ts'
+  import { PostModel } from '../post/post-model.svelte.ts'
+  import type { InboxItemModel } from './inbox-item.svelte.ts'
 
   interface Props {
     item: InboxItemModel

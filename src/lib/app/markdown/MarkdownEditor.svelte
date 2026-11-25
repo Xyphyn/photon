@@ -18,7 +18,7 @@
     Strikethrough,
   } from 'svelte-hero-icons/dist'
   import type { ClassValue } from 'svelte/elements'
-  import { t } from '../i18n'
+  import { t } from '../i18n/index.ts'
   import Markdown from './Markdown.svelte'
 
   interface Props extends TextAreaProps {

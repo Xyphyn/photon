@@ -1,11 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import { errorMessage } from '#lib/app/error.js'
+  import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import Markdown from '#lib/app/markdown/Markdown.svelte'
   import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
-  import { loader } from '#lib/app/util.svelte.js'
+  import { loader } from '#lib/app/util.svelte.ts'
   import InstanceCard from '#lib/feature/instance/InstanceCard.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import ErrorContainer, { pushError } from '#lib/ui/info/ErrorContainer.svelte'
@@ -14,7 +14,7 @@
   import { ArrowPath, AtSymbol, Envelope, ExclamationTriangle, Key } from 'svelte-hero-icons/dist'
   import { expoOut } from 'svelte/easing'
   import { fly } from 'svelte/transition'
-  import { SignupForm } from './signup-form.svelte.js'
+  import { SignupForm } from './signup-form.svelte.ts'
 
   let { data } = $props()
 

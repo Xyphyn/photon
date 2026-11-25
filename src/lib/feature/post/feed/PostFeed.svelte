@@ -6,8 +6,8 @@
   import type { Snippet } from 'svelte'
   import { ArchiveBox, ArrowsPointingOut, Plus } from 'svelte-hero-icons/dist'
   import { Post } from '..'
-  import { filterPost, type FilteredItem } from '../post-filters.svelte'
-  import type { PostModel } from '../post.svelte'
+  import { filterPost, type FilteredItem } from '../post-filters.svelte.ts'
+  import type { PostModel } from '../post-model.svelte.ts'
 
   interface Props {
     posts: PostModel[]

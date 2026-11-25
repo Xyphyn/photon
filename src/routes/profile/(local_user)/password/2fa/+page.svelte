@@ -39,7 +39,7 @@
           type: 'success',
         })
 
-        goto(page.url, { invalidateAll: true })
+        goto(page.url.href, { refreshAll: true })
       } else {
         const res = await client().generateTotpSecret()
         totpLink = res.totp_secret_url
@@ -118,7 +118,7 @@
         title={$t('form.profile.2fa.disabled')}
       >
         <Button onclick={() => twofa(true, false)} rounding="pill" color="primary">
-          {$t('form.setup')}
+          {$t('common.setup')}
         </Button>
       </Placeholder>
     {/if}

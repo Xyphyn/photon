@@ -68,7 +68,7 @@
     )
 
     toast({ content: $t('routes.moderation.markAllComplete'), type: 'success' })
-    await goto(page.url, { invalidateAll: true })
+    await goto(page.url.href, { refreshAll: true })
 
     batch.progress = -1
   }

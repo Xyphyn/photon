@@ -28,7 +28,7 @@
 
   let customHref = (href?: string) => {
     if (href?.startsWith('?')) {
-      const current = new SvelteURLSearchParams(pageData.url.searchParams)
+      const current = new SvelteURLSearchParams(pageData.url.search)
       const newParams = new SvelteURLSearchParams(href)
 
       current.delete(Array.from(newParams.keys())[0])
@@ -58,7 +58,7 @@
       <Button
         href={customHref(href?.(cursor?.back ?? page - 1))}
         color="tertiary"
-        onclick={() => invalidate(pageData.url)}
+        onclick={() => invalidate(pageData.url.href)}
         title={$t('common.back')}
         rounding="pill"
         size="custom"
@@ -89,7 +89,7 @@
     <Button
       href={customHref(href?.(cursor?.next ?? page + 1))}
       color="tertiary"
-      onclick={() => invalidate(pageData.url)}
+      onclick={() => invalidate(pageData.url.href)}
       title={$t('common.next')}
       size="custom"
       rounding="pill"

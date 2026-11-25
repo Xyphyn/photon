@@ -20,8 +20,8 @@
   function switchTo(id: number) {
     profile.meta.profile = id
 
-    goto(page.url, {
-      invalidateAll: true,
+    goto(page.url.href, {
+      refreshAll: true,
     })
   }
 </script>

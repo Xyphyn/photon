@@ -13,8 +13,8 @@
     PresentationChartBar,
     VideoCamera,
   } from 'svelte-hero-icons/dist'
-  import { bestImageURL, postLink } from '../post-helpers'
-  import type { PostModel } from '../post.svelte'
+  import { bestImageURL, postLink } from '../post-helpers.ts'
+  import type { PostModel } from '../post-model.svelte.ts'
 
   const thumbnailSize = (view: View) =>
     view == 'compact' ? 'w-22 h-22 sm:w-28' : 'w-24 h-24 sm:w-32'

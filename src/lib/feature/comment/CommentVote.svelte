@@ -10,7 +10,7 @@
   import { backOut } from 'svelte/easing'
   import { fly } from 'svelte/transition'
   import { shouldShowVoteColor } from '../post/PostVote.svelte'
-  import type { CommentModel } from './comment.svelte'
+  import type { CommentModel } from './comment.svelte.ts'
 
   interface Props {
     comment: CommentModel

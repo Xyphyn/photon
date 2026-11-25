@@ -11,10 +11,10 @@
   import { Button, Modal, Option, Select, Switch, toast } from 'mono-svelte'
   import { Fire, Trash } from 'svelte-hero-icons/dist'
   import Comment from '../comment/Comment.svelte'
-  import { CommentModel } from '../comment/comment.svelte'
-  import { Post } from '../post'
-  import { PostModel } from '../post/post.svelte'
-  import { removalTemplate } from './moderation'
+  import { CommentModel } from '../comment/comment.svelte.ts'
+  import { Post } from '../post/index.ts'
+  import { PostModel } from '../post/post-model.svelte.ts'
+  import { removalTemplate } from './moderation.ts'
 
   interface Props {
     open: boolean

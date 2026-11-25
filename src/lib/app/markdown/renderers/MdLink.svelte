@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { photonify } from './plugins'
+  import { photonify } from './plugins.ts'
 
   interface Props {
     href?: string

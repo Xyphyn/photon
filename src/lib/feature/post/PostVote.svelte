@@ -26,7 +26,7 @@
   import { ChevronDown, ChevronUp, Icon } from 'svelte-hero-icons/dist'
   import { backOut } from 'svelte/easing'
   import { fly } from 'svelte/transition'
-  import type { PostModel } from './post.svelte'
+  import type { PostModel } from './post-model.svelte.ts'
 
   interface Props {
     post: PostModel

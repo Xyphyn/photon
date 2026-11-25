@@ -1,4 +1,4 @@
-import type { Profile } from './profile.svelte'
+import type { Profile } from './profile.svelte.ts'
 
 interface Notifications {
   inbox: number

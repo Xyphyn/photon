@@ -1,5 +1,5 @@
 import { LemmyHttp, type RequestState } from 'lemmy-js-client'
-import type { BaseClient, ClientType } from '../base'
+import type { BaseClient, ClientType } from '../base.ts'
 
 export const LemmyClientConstants = {
   password: { minLength: 8, maxLength: 60 },

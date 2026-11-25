@@ -1,6 +1,6 @@
 import { client } from '#lib/api/client.svelte.ts'
 import type { NotificationView } from 'lemmy-js-client'
-import { postLink } from '../post'
+import { postLink } from '../post/index.ts'
 
 export class InboxItemModel {
   #data: NotificationView

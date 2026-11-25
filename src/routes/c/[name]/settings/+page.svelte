@@ -1,6 +1,6 @@
 <script lang="ts">
   import CommunityForm from '#lib/feature/community/CommunityForm.svelte'
-  import { repos } from '#lib/feature/feeds/repo.svelte.js'
+  import { repos } from '#lib/feature/feeds/repo.svelte.ts'
   import { Header } from '#lib/ui/layout/index.ts'
 
   let { data } = $props()

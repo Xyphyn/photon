@@ -4,8 +4,8 @@
   import { client } from '#lib/api/client.svelte.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { loader, searchParam } from '#lib/app/util.svelte.ts'
-  import { Listing } from '#lib/feature/feeds/listing.svelte.js'
-  import { InboxItemModel } from '#lib/feature/inbox/inbox-item.svelte.js'
+  import { Listing } from '#lib/feature/feeds/listing.svelte.ts'
+  import { InboxItemModel } from '#lib/feature/inbox/inbox-item.svelte.ts'
   import InboxItem from '#lib/feature/inbox/InboxItem.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
@@ -26,8 +26,8 @@
       (v) => (loading = v),
       () => client().markAllNotificationsAsRead(),
       () => {
-        goto(page.url, {
-          invalidateAll: true,
+        goto(page.url.href, {
+          refreshAll: true,
         }).then(() => {
           loading = false
         })
@@ -79,7 +79,7 @@
         {$t('routes.inbox.markAsRead')}
       </Button>
       <Button
-        onclick={() => goto(page.url, { invalidateAll: true })}
+        onclick={() => goto(page.url.href, { refreshAll: true })}
         size="square-lg"
         aria-label={$t('common.refresh')}
         icon={ArrowPath}

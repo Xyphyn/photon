@@ -4,7 +4,7 @@
   import { onMount } from 'svelte'
   import { expoOut } from 'svelte/easing'
   import { fly } from 'svelte/transition'
-  import type { CommentNodeI } from './comments.svelte'
+  import type { CommentNodeI } from './comment-tree.svelte.ts'
   import CommentTree from './CommentTree.svelte'
 
   interface Props {

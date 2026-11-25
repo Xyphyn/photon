@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Button, Modal } from 'mono-svelte'
   import { Icon } from 'svelte-hero-icons/dist'
-  import { shownModal } from './modal'
+  import { shownModal } from './modal.ts'
 </script>
 
 {#key $shownModal}

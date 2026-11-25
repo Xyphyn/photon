@@ -16,8 +16,8 @@
     Trash,
   } from 'svelte-hero-icons/dist'
   import type { Attachment } from 'svelte/attachments'
-  import { PostModel } from '../post/post.svelte'
-  import { ban, remove, viewVotes } from './moderation'
+  import { PostModel } from '../post/post-model.svelte.ts'
+  import { ban, remove, viewVotes } from './moderation.ts'
 
   interface Props {
     post: PostModel

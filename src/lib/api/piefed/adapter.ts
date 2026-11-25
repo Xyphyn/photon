@@ -1,7 +1,7 @@
 import createClient from 'openapi-fetch'
-import type { BaseClient, ClientType } from '../base'
-import type { LemmyV3Client } from '../lemmy-v3/adapter'
-import type * as types from '../types'
+import type { BaseClient, ClientType } from '../base.ts'
+import type { LemmyV3Client } from '../lemmy-v3/adapter.ts'
+import type * as types from '../types/index.ts'
 import {
   fromCreateComment,
   fromCreatePost,
@@ -28,7 +28,7 @@ import {
   toPrivateMessageView,
   toSortType,
   toTopicView,
-} from './rewrite'
+} from './rewrite.ts'
 import type { components, paths } from './schema'
 
 type piefed = components['schemas']

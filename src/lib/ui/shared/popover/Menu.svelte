@@ -6,7 +6,7 @@
     flip,
     offset,
     shift,
-  } from '@floating-ui/dom'
+  } from 'svelte-floating-ui/dom'
   import { Popover } from 'mono-svelte'
   import type { Snippet } from 'svelte'
   import type { Attachment } from 'svelte/attachments'

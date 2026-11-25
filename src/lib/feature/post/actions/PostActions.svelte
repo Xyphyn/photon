@@ -24,9 +24,9 @@
     ShieldCheck,
   } from 'svelte-hero-icons/dist'
   import { PostVote } from '..'
-  import { PostFormState } from '../form/post-form.svelte'
-  import { postLink } from '../post-helpers'
-  import type { PostModel } from '../post.svelte'
+  import { PostFormState } from '../form/post-form.svelte.ts'
+  import { postLink } from '../post-helpers.ts'
+  import type { PostModel } from '../post-model.svelte.ts'
 
   let saving = $state(false)
   let editing = $state(false)

@@ -3,7 +3,7 @@
   import { profile } from '#lib/app/auth/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
-  import { proxify } from '#lib/app/util/reactivity.svelte.js'
+  import { proxify } from '#lib/app/util/reactivity.svelte.ts'
   import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
   import UserLink from '#lib/feature/user/UserLink.svelte'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'

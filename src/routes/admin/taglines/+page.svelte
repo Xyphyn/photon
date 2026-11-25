@@ -5,7 +5,7 @@
   import { t } from '#lib/app/i18n/index.ts'
   import Markdown from '#lib/app/markdown/Markdown.svelte'
   import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
-  import { proxify } from '#lib/app/util/reactivity.svelte.js'
+  import { proxify } from '#lib/app/util/reactivity.svelte.ts'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import { CommonList, Header } from '#lib/ui/layout/index.ts'
   import { Button, toast } from 'mono-svelte'

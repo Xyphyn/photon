@@ -13,8 +13,8 @@
     Trash,
   } from 'svelte-hero-icons/dist'
   import type { Attachment } from 'svelte/attachments'
-  import type { CommentModel } from '../comment/comment.svelte'
-  import { ban, remove, viewVotes } from './moderation'
+  import type { CommentModel } from '../comment/comment.svelte.ts'
+  import { ban, remove, viewVotes } from './moderation.ts'
 
   interface Props {
     item: CommentModel

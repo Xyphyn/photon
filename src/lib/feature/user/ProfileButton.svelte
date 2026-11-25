@@ -29,11 +29,13 @@
       profile.meta.profile = prof.id
     }
 
-    await goto(page.url, {
-      invalidateAll: true,
-    })
-
-    switching = false
+    try {
+      await goto(page.url.href, {
+        refreshAll: true,
+      })
+    } finally {
+      switching = false
+    }
   }}
   class="w-full font-normal"
 >

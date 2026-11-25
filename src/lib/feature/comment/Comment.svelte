@@ -23,8 +23,8 @@
   import UserLink from '../user/UserLink.svelte'
   import CommentActions from './CommentActions.svelte'
   import CommentForm from './CommentForm.svelte'
-  import type { CommentNodeI } from './comment-tree.svelte'
-  import { CommentModel } from './comment.svelte'
+  import type { CommentNodeI } from './comment-tree.svelte.ts'
+  import { CommentModel } from './comment.svelte.ts'
 
   interface Props {
     node: CommentNodeI

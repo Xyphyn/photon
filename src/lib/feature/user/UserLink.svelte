@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { env } from '$env/dynamic/public'
+  import { PUBLIC_BADGES } from '$app/env/public'
   import type { Person } from '#lib/api/types/index.ts'
   import { settings } from '#lib/app/settings.svelte.ts'
   import Avatar from '#lib/ui/generic/Avatar.svelte'
@@ -9,8 +9,8 @@
 
   function parseBadge() {
     try {
-      if (env.PUBLIC_BADGES) {
-        return JSON.parse(env.PUBLIC_BADGES)
+      if (PUBLIC_BADGES) {
+        return JSON.parse(PUBLIC_BADGES)
       } else {
         return {}
       }

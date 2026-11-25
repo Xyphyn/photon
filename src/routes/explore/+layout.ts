@@ -1,5 +1,5 @@
 import { type CommunitySortType, type ListingType } from '#lib/api/types/index.ts'
-import { urlParam } from '#lib/app/util/params.js'
+import { urlParam } from '#lib/app/util/params.ts'
 
 export function load({ url }) {
   const sort = urlParam.string<CommunitySortType>(url, 'sort', 'active_daily')

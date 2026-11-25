@@ -2,11 +2,11 @@ import { profile } from '#lib/app/auth/index.ts'
 import { DEFAULT_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
 import { instanceToURL } from '#lib/app/util.svelte.ts'
 import { error } from '@sveltejs/kit'
-import { BaseClient, DEFAULT_CLIENT_TYPE, type ClientType } from './base'
-import { LemmyV3Client } from './lemmy-v3/adapter'
-import { LemmyV4Client } from './lemmy-v4/adapter'
-import { PiefedClient } from './piefed/adapter'
-import type { GetSiteResponse } from './types'
+import { BaseClient, DEFAULT_CLIENT_TYPE, type ClientType } from './base.ts'
+import { LemmyV3Client } from './lemmy-v3/adapter.ts'
+import { LemmyV4Client } from './lemmy-v4/adapter.ts'
+import { PiefedClient } from './piefed/adapter.ts'
+import type { GetSiteResponse } from './types/index.ts'
 
 class SiteData {
   #data = $state<GetSiteResponse>()

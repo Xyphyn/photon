@@ -74,7 +74,7 @@
 
         if (result) {
           toast({ content: $t('toast.logIn'), type: 'success' })
-          goto(ref)
+          await goto(ref).catch(() => goto('/'))
         }
       } else {
         throw new Error('Invalid credentials')

@@ -1,4 +1,4 @@
-import { t } from './i18n'
+import { t } from './i18n/index.ts'
 
 // eslint-disable-next-line
 export function errorMessage(error: any, instance?: string): string {

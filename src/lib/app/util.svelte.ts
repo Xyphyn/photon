@@ -1,11 +1,11 @@
-import { browser } from '$app/env'
-import { goto } from '$app/navigation'
-import { PUBLIC_XYLIGHT_MODE } from '$app/env/public'
 import type { Community, Person } from '#lib/api/types/index.ts'
+import { browser } from '$app/env'
+import { PUBLIC_XYLIGHT_MODE } from '$app/env/public'
+import { goto } from '$app/navigation'
 import { toast } from 'mono-svelte'
 import { SvelteURL } from 'svelte/reactivity'
-import { errorMessage } from './error'
-import { t } from './i18n'
+import { errorMessage } from './error.ts'
+import { t } from './i18n/index.ts'
 
 // Despite the name, this will round up
 // This is because I do not care
@@ -13,8 +13,13 @@ import { t } from './i18n'
 export const findClosestNumber = (numbers: number[], target: number): number =>
   numbers.reduce((prev, curr) => (curr >= target && (prev < target || curr < prev) ? curr : prev))
 
-export const searchParam = (_url: URL, key: string, value: string, ...deleteKeys: string[]) => {
-  const url = new SvelteURL(_url)
+export const searchParam = (
+  _url: { readonly href: string },
+  key: string,
+  value: string,
+  ...deleteKeys: string[]
+) => {
+  const url = new SvelteURL(_url.href)
 
   url.searchParams.set(key, value)
   deleteKeys.forEach((k) => url.searchParams.delete(k))
@@ -65,7 +70,7 @@ export function moveItem<T>(array: T[], currentIndex: number, newIndex: number):
 export const DOMAIN_REGEX =
   /^(http(s)?:\/\/)?((?!-)[A-Za-z0-9-]{1,63}\.)+[A-Za-z]{2,63}(:[0-9]{0,5})?$/g
 export const DOMAIN_REGEX_FORMS =
-  '(http(s)?://)?((?!-)[A-Za-z0-9]{1,63}.)+[A-Za-z]{2,63}(:[0-9]{0,5})?'
+  '(http(s)?://)?((?!-)[A-Za-z0-9-]{1,63}.)+[A-Za-z]{2,63}(:[0-9]{0,5})?'
 export const instanceToURL = (input: string) =>
   input.startsWith('http://') || input.startsWith('https://') ? input : `https://${input}`
 
@@ -234,7 +239,11 @@ export function formatBytes(bytes: number, locale = 'en-US') {
   }).format(value)
 }
 
-export function withParams(url: URL, ...params: { key: string; value: string }[]): URL {
-  params.forEach((param) => url.searchParams.set(param.key, param.value))
-  return url
+export function withParams(
+  url: { readonly href: string },
+  ...params: { key: string; value: string }[]
+): URL {
+  const copy = new URL(url.href)
+  params.forEach((param) => copy.searchParams.set(param.key, param.value))
+  return copy
 }

@@ -5,7 +5,7 @@
   import { Button, Modal } from 'mono-svelte'
   import { untrack, type Snippet } from 'svelte'
   import { DocumentPlus, Icon } from 'svelte-hero-icons/dist'
-  import { uploadStrategy } from './file-upload.svelte'
+  import { uploadStrategy } from './file-upload.svelte.ts'
 
   interface Props {
     accept?: string

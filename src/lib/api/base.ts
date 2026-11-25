@@ -1,5 +1,5 @@
 import { PUBLIC_INSTANCE_TYPE } from '$app/env/public'
-import * as types from './types'
+import * as types from './types/index.ts'
 
 export type ClientType =
   | { name: 'lemmy'; baseUrl: '/api/v3' }

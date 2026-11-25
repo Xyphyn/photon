@@ -9,10 +9,10 @@
   import ButtonGroup from 'mono-svelte/button/ButtonGroup.svelte'
   import { Plus } from 'svelte-hero-icons/dist'
   import { preventDefault, run } from 'svelte/legacy'
-  import { CommentModel } from '../comment/comment.svelte'
+  import { CommentModel } from '../comment/comment.svelte.ts'
   import CommentItem from '../comment/CommentItem.svelte'
   import PrivateMessage from '../inbox/PrivateMessage.svelte'
-  import { PostModel } from '../post/post.svelte'
+  import { PostModel } from '../post/post-model.svelte.ts'
   import PostItem from '../post/PostItem.svelte'
 
   interface Props {

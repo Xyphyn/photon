@@ -12,7 +12,7 @@
   } from 'svelte-hero-icons/dist'
   import { expoOut } from 'svelte/easing'
   import { fly, scale } from 'svelte/transition'
-  import { type Toast, toastColors, toasts } from './toasts'
+  import { type Toast, toastColors, toasts } from './toasts.ts'
 
   interface Props {
     toast: Toast

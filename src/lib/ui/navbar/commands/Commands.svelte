@@ -12,7 +12,7 @@
   import { TextInput } from 'mono-svelte'
   import { createEventDispatcher, onMount } from 'svelte'
   import { Home, Icon } from 'svelte-hero-icons/dist'
-  import { type Action, type Group, dynamicActions, getGroups } from './actions.svelte'
+  import { type Action, type Group, dynamicActions, getGroups } from './actions.svelte.ts'
   import CommandItem from './CommandItem.svelte'
 
   interface Props {

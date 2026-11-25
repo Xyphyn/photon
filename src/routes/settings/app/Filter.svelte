@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/app/i18n/index.ts'
-  import type { Filter } from '#lib/feature/post/filters.svelte'
+  import type { Filter } from '#lib/feature/post/post-filters.svelte.ts'
   import Switch from '#lib/ui/form/Switch.svelte'
   import { Button, TextInput } from 'mono-svelte'
   import { Trash } from 'svelte-hero-icons/dist'

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Button } from 'mono-svelte'
   import type { Snippet } from 'svelte'
-  import { CommonList } from '../layout'
+  import { CommonList } from '../layout/index.ts'
   import Avatar from './Avatar.svelte'
 
   type Item = {

@@ -5,7 +5,7 @@
   import type { Snippet } from 'svelte'
   import { ArrowUturnDown, Icon, QuestionMarkCircle } from 'svelte-hero-icons/dist'
   import type { HTMLButtonAttributes } from 'svelte/elements'
-  import type { Action } from './actions.svelte'
+  import type { Action } from './actions.svelte.ts'
 
   interface Props {
     action: Action

@@ -4,7 +4,7 @@
   import { publishedToDate } from '#lib/ui/util/date.ts'
   import type { ClassValue } from 'svelte/elements'
   import { PostActions, PostBody, PostMedia, PostMediaCompact, PostMeta } from '.'
-  import type { PostModel } from './post.svelte'
+  import type { PostModel } from './post-model.svelte.ts'
 
   interface Props {
     post: PostModel

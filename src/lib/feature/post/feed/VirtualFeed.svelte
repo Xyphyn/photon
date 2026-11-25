@@ -26,7 +26,7 @@
   import { SvelteSet } from 'svelte/reactivity'
   import { fly } from 'svelte/transition'
   import { Post } from '..'
-  import { PostModel } from '../post.svelte'
+  import { PostModel } from '../post-model.svelte.ts'
 
   interface Props {
     posts: PostModel[]

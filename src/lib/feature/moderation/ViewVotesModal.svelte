@@ -11,7 +11,7 @@
     Icon,
     Newspaper,
   } from 'svelte-hero-icons/dist'
-  import { isCommentView, isPostView } from '../legacy/item'
+  import { isCommentView, isPostView } from '../legacy/item.ts'
   import UserLink from '../user/UserLink.svelte'
 
   interface Props {

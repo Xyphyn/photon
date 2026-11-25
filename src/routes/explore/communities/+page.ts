@@ -1,5 +1,5 @@
 import { client } from '#lib/api/client.svelte.ts'
-import { feed } from '#lib/feature/feeds/feed.svelte.js'
+import { feed } from '#lib/feature/feeds/feed.svelte.ts'
 
 export async function load({ fetch, parent }) {
   const { cursor, query, sort, type, period } = await parent()

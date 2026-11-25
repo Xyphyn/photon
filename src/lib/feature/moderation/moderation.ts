@@ -3,8 +3,8 @@
 import { client } from '#lib/api/client.svelte.ts'
 import type { Comment, Community, Person, PrivateMessageView } from '#lib/api/types/index.ts'
 import { writable } from 'svelte/store'
-import type { CommentModel } from '../comment/comment.svelte'
-import type { PostModel } from '../post/post.svelte'
+import type { CommentModel } from '../comment/comment.svelte.ts'
+import type { PostModel } from '../post/post-model.svelte.ts'
 
 interface Modals {
   reporting: {

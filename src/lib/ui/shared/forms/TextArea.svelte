@@ -1,7 +1,7 @@
 <script module lang="ts">
   import { Label } from 'mono-svelte'
   import type { ClassValue, HTMLTextareaAttributes } from 'svelte/elements'
-  import { generateID } from './helper'
+  import { generateID } from './helper.ts'
 
   export type Size = keyof typeof sizeClass
 

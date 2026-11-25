@@ -1,11 +1,11 @@
-import { goto } from '$app/navigation'
-import { page } from '$app/state'
 import { profile as currentProfile, type ProfileInfo } from '#lib/app/auth/index.ts'
 import { t } from '#lib/app/i18n/index.ts'
 import { settings } from '#lib/app/settings.svelte.ts'
 import { theme, type ThemeData } from '#lib/app/theme/theme.svelte.ts'
 import { fullCommunityName } from '#lib/app/util.svelte.ts'
 import type { ResumableItem } from '#lib/feature/legacy/item.ts'
+import { goto } from '$app/navigation'
+import { page } from '$app/state'
 import {
   ArrowRightOnRectangle,
   ArrowTrendingDown,
@@ -313,8 +313,8 @@ export function getGroups(
             currentProfile.meta.profile = p.id
           }
 
-          await goto(page.url, {
-            invalidateAll: true,
+          await goto(page.url.href, {
+            refreshAll: true,
           })
         },
       })),

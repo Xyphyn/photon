@@ -15,9 +15,9 @@
     Trash,
   } from 'svelte-hero-icons/dist'
   import CommentModerationMenu from '../moderation/CommentModerationMenu.svelte'
-  import { report } from '../moderation/moderation'
+  import { report } from '../moderation/moderation.ts'
   import CommentVote from './CommentVote.svelte'
-  import type { CommentModel } from './comment.svelte'
+  import type { CommentModel } from './comment.svelte.ts'
 
   interface Props {
     comment: CommentModel

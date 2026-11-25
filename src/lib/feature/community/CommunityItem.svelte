@@ -17,7 +17,7 @@
   } from 'svelte-hero-icons/dist'
   import { SvelteURL } from 'svelte/reactivity'
   import CommunityCard from './CommunityCard.svelte'
-  import { CommunityModel, MultiCommunityModel } from './community-model.svelte'
+  import { CommunityModel, MultiCommunityModel } from './community-model.svelte.ts'
 
   interface Props {
     community: CommunityModel | MultiCommunityModel

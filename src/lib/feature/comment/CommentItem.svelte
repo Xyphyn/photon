@@ -4,9 +4,9 @@
   import { Button } from 'mono-svelte'
   import { ArrowUturnUp, Icon } from 'svelte-hero-icons/dist'
   import type { ClassValue } from 'svelte/elements'
-  import { PostMeta } from '../post'
+  import { PostMeta } from '../post/index.ts'
   import Comment from './Comment.svelte'
-  import type { CommentModel } from './comment.svelte'
+  import type { CommentModel } from './comment.svelte.ts'
 
   interface Props {
     comment: CommentModel

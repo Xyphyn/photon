@@ -5,7 +5,7 @@
   import { type Snippet, onDestroy, onMount, untrack } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
   import { innerHeight } from 'svelte/reactivity/window'
-  import { settings } from '../settings.svelte'
+  import { settings } from '../settings.svelte.ts'
 
   interface Props extends HTMLAttributes<HTMLDivElement> {
     items: T[]
