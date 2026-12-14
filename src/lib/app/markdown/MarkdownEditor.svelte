@@ -129,6 +129,7 @@
         e.forEach((i) => {
           wrapSelection(`![](${i})\n\n`, '')
         })
+        uploadingImage = false
       }}
     />
   </Modal>
