@@ -1,5 +1,4 @@
 import * as v4 from 'lemmy-js-client'
-import type { Community } from '.'
 
 export interface SetPersonFlair {
   community_id: number
@@ -25,7 +24,7 @@ export interface FeedView {
   actor_id: string
   ap_domain: string
   children: FeedView[]
-  communities?: Community[]
+  communities?: v4.Community[]
   communities_count: number
   id: number
   is_instance_feed: boolean
@@ -59,7 +58,7 @@ export interface GetTopics {
 
 export interface TopicView {
   children: TopicView[]
-  communities?: Community[]
+  communities?: v4.Community[]
   communities_count: number
   id: number
   name: string

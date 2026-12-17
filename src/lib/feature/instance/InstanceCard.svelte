@@ -8,8 +8,10 @@
   import ItemList from '#lib/ui/generic/ItemList.svelte'
   import LabelStat from '#lib/ui/info/LabelStat.svelte'
   import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
+  import Badge from '#lib/ui/shared/badge/Badge.svelte'
+  import Expandable from '#lib/ui/shared/disclosure/Expandable.svelte'
+  import Popover from '#lib/ui/shared/popover/Popover.svelte'
   import SidebarButton from '#lib/ui/sidebar/SidebarButton.svelte'
-  import { Badge, Expandable, Popover } from 'mono-svelte'
   import { BuildingOffice, Icon, Newspaper, ServerStack } from 'svelte-hero-icons/dist'
   import type { ClassValue, HTMLAttributes } from 'svelte/elements'
 
@@ -58,9 +60,13 @@
       {$t('cards.site.stats')}
     </EndPlaceholder>
     <div class="flex flex-row gap-4 flex-wrap px-3">
-      <LabelStat label={$t('content.users')} content={site.local_site.users} formatted />
-      <LabelStat label={$t('content.posts')} content={site.local_site.posts} formatted />
-      <LabelStat label={$t('content.comments')} content={site.local_site.comments} formatted />
+      <LabelStat label={$t('content.users')} content={site.local_site.local_users} formatted />
+      <LabelStat label={$t('content.posts')} content={site.local_site.local_posts} formatted />
+      <LabelStat
+        label={$t('content.comments')}
+        content={site.local_site.local_comments}
+        formatted
+      />
       <Popover openOnHover placement="bottom-end">
         {#snippet target(attachment)}
           <button class="text-left cursor-pointer" {@attach attachment}>
@@ -91,7 +97,7 @@
       </Popover>
       <LabelStat
         label={$t('content.communities')}
-        content={site.local_site.communities.toString()}
+        content={site.local_site.local_communities.toString()}
         formatted
       />
     </div>

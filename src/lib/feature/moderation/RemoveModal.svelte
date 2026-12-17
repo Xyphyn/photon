@@ -1,6 +1,5 @@
 <script lang="ts">
   import { client, getClient } from '#lib/api/client.svelte.ts'
-  import type { CommentView } from '#lib/api/types/index.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
@@ -18,7 +17,7 @@
 
   interface Props {
     open: boolean
-    item?: PostModel | CommentView | undefined
+    item?: PostModel | CommentModel | undefined
     purge?: boolean
   }
 
@@ -185,7 +184,7 @@
         <Comment
           node={{
             children: [],
-            comment: new CommentModel(item),
+            comment: item,
             depth: 1,
           }}
           actions={false}

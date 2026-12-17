@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { browser } from '$app/env'
   import { client } from '#lib/api/client.svelte.ts'
   import type { GetPosts } from '#lib/api/types/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
@@ -9,6 +8,7 @@
   import { repos } from '#lib/feature/feeds/repo.svelte.ts'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
+  import { browser } from '$app/env'
   import type { PostView } from 'lemmy-js-client'
   import { Button, Material, Spinner } from 'mono-svelte'
   import { onDestroy, untrack } from 'svelte'
@@ -239,6 +239,9 @@
           {/snippet}
         </EndPlaceholder>
       </div>
+    {/if}
+    {#if settings.debugInfo}
+      <Button onclick={loadMore}>Load more</Button>
     {/if}
     <InfiniteScroll window threshold={300} on:loadMore />
   {/if}

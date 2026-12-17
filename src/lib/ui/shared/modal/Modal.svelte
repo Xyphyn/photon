@@ -1,9 +1,9 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { page } from '$app/state'
+  import { navigating, page } from '$app/state'
   import { Button } from 'mono-svelte'
   import Portal from 'mono-svelte/popover/Portal.svelte'
-  import type { Snippet } from 'svelte'
+  import { type Snippet, untrack } from 'svelte'
   import { XMark } from 'svelte-hero-icons/dist'
   import { backOut } from 'svelte/easing'
   import type { ClassValue } from 'svelte/elements'
@@ -36,45 +36,62 @@
     class: clazz = '',
   }: Props = $props()
 
-  const modalId = Math.random().toString()
+  const modalId = crypto.randomUUID?.() ?? Math.random().toString()
   let el = $state<HTMLElement>()
-  let hasHistoryEntry = false
+  let historyReady = $state(false)
+
+  function popHistoryEntry() {
+    if (!untrack(() => navigating.to) && untrack(() => page.state.openModals)?.includes(modalId)) {
+      history.back()
+    }
+  }
 
   $effect(() => {
-    if (open && modalId && !hasHistoryEntry) {
-      goto('', {
-        shallow: true,
-        state: { openModals: [...(page.state.openModals ?? []), modalId] },
-      })
+    if (!open) return
 
-      hasHistoryEntry = true
+    let active = true
+    const currentState = untrack(() => page.state)
+
+    goto('', {
+      shallow: true,
+      state: {
+        ...currentState,
+        openModals: [...(currentState.openModals ?? []), modalId],
+      },
+    }).then(
+      () => {
+        if (active && untrack(() => page.state.openModals)?.includes(modalId)) {
+          historyReady = true
+        } else if (!active) {
+          popHistoryEntry()
+        }
+      },
+      () => {},
+    )
+
+    return () => {
+      active = false
+      if (historyReady) {
+        historyReady = false
+        popHistoryEntry()
+      }
     }
   })
 
   $effect(() => {
-    if (modalId && hasHistoryEntry) {
-      const currentModals = page.state.openModals ?? []
-      const isInHistory = currentModals.includes(modalId)
-
-      if (!isInHistory && open) {
-        goto('', {
-          shallow: true,
-          replace: true,
-          state: { openModals: currentModals.filter((id) => id !== modalId) },
-        })
-
-        hasHistoryEntry = false
+    if (!historyReady) return
+    if (!(page.state.openModals ?? []).includes(modalId)) {
+      historyReady = false
+      if (untrack(() => open)) {
         open = false
+        ondismissed?.()
       }
     }
   })
 
   function onclose() {
+    if (!open) return
     open = false
-
-    if ((page.state.openModals ?? []).includes(modalId)) history.back()
-
-    hasHistoryEntry = false
     ondismissed?.()
   }
 </script>
@@ -92,8 +109,9 @@
       ]}
       transition:fade|global={{ duration: 100 }}
       onclick={(e) => {
-        // @ts-expect-error html node hell
-        if (!el.contains(e.target)) onclose()
+        if (dismissable && el && e.target instanceof Node && !el.contains(e.target)) {
+          onclose()
+        }
       }}
     >
       <div

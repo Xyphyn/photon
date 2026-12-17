@@ -1,4 +1,6 @@
 // See https://kit.svelte.dev/docs/types#app
+import type { Action } from '#lib/ui/navbar/commands/actions.svelte.ts'
+import type { Component } from 'svelte'
 
 // for information about these interfaces
 declare global {
@@ -10,7 +12,7 @@ declare global {
     interface PageData {
       slots?: {
         sidebar?: {
-          component?: Component<Props, unknown, 'community_view'>
+          component?: Component<any, any, any>
           props?: any
         }
       }
@@ -24,12 +26,8 @@ declare global {
     }
     // interface Platform {}
   }
-  declare const __VERSION__: string
+  const __VERSION__: string
 }
-
-export {}
-// eslint-disable-next-line
-declare const __VERSION__: string
 
 declare module 'markdown-it-sub'
 declare module 'markdown-it-sup'

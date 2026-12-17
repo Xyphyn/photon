@@ -2,11 +2,7 @@
   "extends": "$app/tsconfig",
   "compilerOptions": {
     "sourceMap": true,
-    "strict": true,
-    "types": [
-      "$app/types",
-      "vite-plugin-pwa/client"
-    ]
+    "strict": true
   },
   "include": [
     "src",
