@@ -10,7 +10,11 @@ export default function (
     name: 'spoiler',
     level: 'block',
     start(src: string) {
-      return src.match(/:::[^:\n]/)?.index
+      // Lemmy-ui only treats ::: as a spoiler when it begins a line. A :::
+      // after other text on the same line must stay ordinary text.
+      const match = /(?:^|\n)(:::)/.exec(src)
+      if (!match) return
+      return match.index + match[0].length - match[1].length
     },
     tokenizer(this: any, src: string) {
       const rule =
