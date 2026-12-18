@@ -1,20 +1,18 @@
 <script lang="ts">
-  import { page } from '$app/state'
-  import { PiefedClient } from '#lib/api/piefed/adapter.ts'
   import { type ListingType } from '#lib/api/types/index.ts'
-  import { profile } from '#lib/app/auth/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { searchParam } from '#lib/app/util.svelte.ts'
+  import { page } from '$app/state'
   import { Option, Select } from 'mono-svelte'
   import { type SelectProps } from 'mono-svelte/forms/select/Select.svelte'
   import {
-    ChartBar,
     GlobeAmericas,
     Icon,
     LightBulb,
     MapPin,
     Newspaper,
     ShieldCheck,
+    type IconSource,
   } from 'svelte-hero-icons/dist'
 
   interface Props extends Omit<SelectProps<string>, 'onchange'> {
@@ -27,6 +25,13 @@
 
   let { navigate = false, showLabel = true, children, onchange, ...rest }: Props = $props()
 
+  const locationOptions = $derived<{ value: ListingType; icon: IconSource; label: string }[]>([
+    { value: 'all', icon: GlobeAmericas, label: $t('filter.location.all') },
+    { value: 'local', icon: MapPin, label: $t('filter.location.local') },
+    { value: 'subscribed', icon: Newspaper, label: $t('filter.location.subscribed') },
+    { value: 'suggested', icon: LightBulb, label: $t('filter.location.suggested') },
+    { value: 'moderator_view', icon: ShieldCheck, label: $t('filter.location.moderator') },
+  ])
   let value = $derived(rest.selected)
 </script>
 
@@ -46,23 +51,10 @@
       </span>
     {/if}
   {/snippet}
-  <Option value="all" icon={GlobeAmericas}>
-    {$t('filter.location.all')}
-  </Option>
-  {#if profile.client instanceof PiefedClient}
-    <Option value="Popular" icon={ChartBar}>
-      {$t('filter.location.popular')}
+  {#each locationOptions as option}
+    <Option value={option.value} icon={option.icon}>
+      {option.label}
     </Option>
-  {/if}
-  <Option value="local" icon={MapPin}>{$t('filter.location.local')}</Option>
-  <Option value="subscribed" disabled={!profile.current?.jwt} icon={Newspaper}>
-    {$t('filter.location.subscribed')}
-  </Option>
-  <Option value="suggested" disabled={!profile.current.jwt} icon={LightBulb}>
-    {$t('filter.location.suggested')}
-  </Option>
-  <Option value="moderator_view" disabled={!profile.isMod()} icon={ShieldCheck}>
-    {$t('filter.location.moderator')}
-  </Option>
+  {/each}
   {@render children?.()}
 </Select>

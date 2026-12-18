@@ -1,8 +1,8 @@
 <script lang="ts" generics="T extends PostSortType | CommunitySortType">
-  import { page } from '$app/state'
   import type { CommunitySortType, PostSortType } from '#lib/api/types/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { searchParam } from '#lib/app/util.svelte.ts'
+  import { page } from '$app/state'
   import { Button, Option, Select } from 'mono-svelte'
   import { type SelectProps } from 'mono-svelte/forms/select/Select.svelte'
   import {
@@ -44,7 +44,7 @@
   let sort = $derived(rest.selected)
   let period = $derived(rest.period ?? 0)
 
-  const options: {
+  const sortOptions: {
     post: {
       value: PostSortType
       icon: IconVariants
@@ -174,7 +174,7 @@
         {$t('filter.sort.label')}
       </span>
     {/snippet}
-    {#each options[type] as option}
+    {#each sortOptions[type] as option}
       <Option value={option.value} icon={option.icon}>
         {option.name}
       </Option>
