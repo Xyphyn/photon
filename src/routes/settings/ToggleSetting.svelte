@@ -13,6 +13,7 @@
     title: string
     description?: string | undefined
     checked?: boolean
+    disabled?: boolean
     beta?: boolean
     supportedPlatforms?: {
       desktop: boolean
@@ -26,6 +27,7 @@
     title,
     description = undefined,
     checked = $bindable(false),
+    disabled = false,
     beta = false,
     supportedPlatforms = {
       desktop: true,
@@ -80,7 +82,12 @@
          rounded-lg color text-red-300 dark:text-red-300"
       />
     {/if}
-    <Switch bind:checked class="flex-row-reverse! items-center w-full" labelClass="flex-1 mr-auto">
+    <Switch
+      bind:checked
+      {disabled}
+      class="flex-row-reverse! items-center w-full"
+      labelClass="flex-1 mr-auto"
+    >
       <h1 class="font-medium text-base">{title}</h1>
       {#if description}
         <p class="text-slate-600 dark:text-zinc-400 text-sm">

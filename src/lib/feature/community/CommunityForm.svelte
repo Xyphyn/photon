@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { client, site } from '#lib/api/client.svelte.ts'
+  import { client } from '#lib/api/client.svelte.ts'
   import type { CommunityVisibility, VoteSettings } from '#lib/api/types/index.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
@@ -10,17 +10,15 @@
   import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
   import FormSection from '#lib/ui/form/FormSection.svelte'
   import FreeTextInput from '#lib/ui/form/FreeTextInput.svelte'
+  import LanguageSelector from '#lib/ui/form/LanguageSelector.svelte'
   import Avatar from '#lib/ui/generic/Avatar.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import { Header } from '#lib/ui/layout/index.ts'
   import { goto } from '$app/navigation'
   import {
     action,
-    Badge,
     Button,
     Material,
-    Menu,
-    MenuButton,
     modal,
     Option,
     Select,
@@ -39,10 +37,8 @@
     Key,
     LockClosed,
     NoSymbol,
-    Plus,
     Trash,
     Users,
-    XMark,
   } from 'svelte-hero-icons/dist'
   import type { CommunityModel } from './community-model.svelte.ts'
 
@@ -405,49 +401,10 @@
   </FormSection>
 
   <FormSection title={$t('form.profile.languages.title')} class="gap-2">
-    {#if site.data}
-      <div class="flex gap-2 flex-wrap flex-row items-center">
-        <Menu class="gap-px">
-          {#snippet target(attachment)}
-            <button {@attach attachment} type="button" class="cursor-pointer">
-              <Badge color="blue-subtle">
-                <Icon src={Plus} micro size="14" />
-                {$t('common.add')}
-              </Badge>
-            </button>
-          {/snippet}
-          {#each site.data.all_languages.filter((l) => !form.discussion_languages.includes(l.id)) as language (language.id)}
-            <MenuButton
-              class="min-h-4 py-0"
-              onclick={() => {
-                form.discussion_languages.push(language.id)
-              }}
-            >
-              {language.name}
-            </MenuButton>
-          {/each}
-        </Menu>
-        {#each form.discussion_languages as languageId, index (languageId)}
-          {@const language = site.data.all_languages.find((l) => l.id == languageId)}
-          <button
-            type="button"
-            class="hover:brightness-125 transition-all"
-            onclick={() => {
-              form.discussion_languages.splice(index, 1)
-            }}
-          >
-            <Badge class="cursor-pointer">
-              {language?.name}
-              <Icon src={XMark} micro size="12" />
-            </Badge>
-          </button>
-        {:else}
-          <span class="text-xs text-slate-500 dark:text-zinc-400">
-            {$t('form.community.languages.allAllowed')}
-          </span>
-        {/each}
-      </div>
-    {/if}
+    <LanguageSelector
+      bind:value={form.discussion_languages}
+      emptyText={$t('form.community.languages.allAllowed')}
+    />
   </FormSection>
 
   {#if community}

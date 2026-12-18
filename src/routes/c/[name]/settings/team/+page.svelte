@@ -25,24 +25,6 @@
   let addingModerator = $state(false)
   let removingId = $state<number>()
 
-  function syncSelfModStatus(nextModerators: CommunityModeratorView[]) {
-    if (!profile.current.user) return
-    const selfId = profile.current.user.local_user_view.person.id
-    const isNowMod = nextModerators.some((m) => m.moderator.id == selfId)
-    const idx = profile.current.user.moderates.findIndex(
-      (m) => m.community.id == community.community.id,
-    )
-
-    if (isNowMod && idx == -1) {
-      profile.current.user.moderates.push({
-        community: community.community,
-        moderator: profile.current.user.local_user_view.person,
-      })
-    } else if (!isNowMod && idx != -1) {
-      profile.current.user.moderates.splice(idx, 1)
-    }
-  }
-
   function addModerator() {
     if (!profile.current?.jwt) return
     if (!selectedUser) {
@@ -64,7 +46,6 @@
         })
 
         moderators = res.moderators
-        syncSelfModStatus(res.moderators)
         selectedUser = undefined
         searchQuery = ''
 
@@ -89,7 +70,6 @@
         })
 
         moderators = res.moderators
-        syncSelfModStatus(res.moderators)
 
         toast({
           content: $t('toast.updateMods'),

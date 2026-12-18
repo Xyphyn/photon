@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { ClassValue } from 'svelte/elements'
+  import type { ClassValue, HTMLInputAttributes } from 'svelte/elements'
 
-  interface Props {
+  interface Props extends HTMLInputAttributes {
     checked?: boolean
     labelClass?: string
     class?: ClassValue
@@ -15,12 +15,13 @@
     class: clazz = '',
     children,
     description,
+    ...rest
   }: Props = $props()
 </script>
 
 <label class={['switch-label', clazz]}>
   <div class="switch-track" class:checked>
-    <input bind:checked type="checkbox" class="switch-input" />
+    <input bind:checked type="checkbox" class="switch-input" {...rest} />
     <div class="switch-thumb"></div>
   </div>
   <div class={['flex flex-col switch-description', labelClass]}>

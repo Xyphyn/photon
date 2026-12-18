@@ -1,27 +1,25 @@
 <script lang="ts">
-  import { client, site } from '#lib/api/client.svelte.ts'
+  import { client } from '#lib/api/client.svelte.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
   import { loader } from '#lib/app/util.svelte.ts'
   import { proxify } from '#lib/app/util/reactivity.svelte.ts'
   import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
   import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
+  import LanguageSelector from '#lib/ui/form/LanguageSelector.svelte'
   import MultiSelect from '#lib/ui/form/Switch.svelte'
   import { Header } from '#lib/ui/layout/index.ts'
   import {
-    Badge,
     Button,
     Label,
     Material,
-    Menu,
-    MenuButton,
     Option,
     Select,
     Switch,
     TextInput,
     toast,
   } from 'mono-svelte'
-  import { DocumentPlus, Icon, Plus } from 'svelte-hero-icons/dist'
+  import { DocumentPlus, Icon } from 'svelte-hero-icons/dist'
 
   let { data } = $props()
 
@@ -264,42 +262,12 @@
       <Label>{$t('form.profile.languages.title')}</Label>
       <p>{$t('form.profile.languages.description')}</p>
       <Material rounding="xl" color="uniform" class="dark:bg-zinc-950">
-        {#if site.data}
-          <div class="flex gap-2 flex-wrap flex-row">
-            <Menu class="gap-px">
-              {#snippet target(attachment)}
-                <button {@attach attachment} type="button">
-                  <Badge color="blue-subtle">
-                    <Icon src={Plus} micro size="14" />
-                    {$t('common.add')}
-                  </Badge>
-                </button>
-              {/snippet}
-              {#each site.data.all_languages.filter((l) => !form.discussion_languages?.includes(l.id)) as language (language.id)}
-                <MenuButton
-                  class="min-h-4 py-0"
-                  onclick={() => {
-                    form.discussion_languages?.push(language.id)
-                  }}
-                >
-                  {language.name}
-                </MenuButton>
-              {/each}
-            </Menu>
-            {#each form.discussion_languages ?? [] as languageId, index (languageId)}
-              {@const language = site.data.all_languages.find((l) => l.id == languageId)}
-              <button
-                type="button"
-                class="hover:brightness-150 transition-all"
-                onclick={() => {
-                  form.discussion_languages?.splice(index, 1)
-                }}
-              >
-                <Badge class="cursor-pointer">{language?.name}</Badge>
-              </button>
-            {/each}
-          </div>
-        {/if}
+        <LanguageSelector
+          bind:value={
+            () => form.discussion_languages ?? [],
+            (v) => (form.discussion_languages = v)
+          }
+        />
       </Material>
     </div>
   {/if}

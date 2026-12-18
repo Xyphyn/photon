@@ -882,6 +882,15 @@
         "export": "Export",
         "import": "Import",
         "reset": "Reset",
+        "sections": {
+            "language": "Locale",
+            "appearance": "Appearance",
+            "browsing": "Posts",
+            "account": "Account preferences",
+            "accountDescription": "These are synced with your account.",
+            "filtering": "Filters",
+            "readingAndDisplay": "Display"
+        },
         "navigation": {
             "title": "Navigation",
             "autoHide": {
@@ -1032,6 +1041,10 @@
             "instances": {
                 "title": "Show server identifiers",
                 "description": "Shows the servers where certain content originated from."
+            },
+            "autoMarkRead": {
+                "title": "Auto-mark loaded posts as read",
+                "description": "Automatically marks posts as read when they are loaded."
             }
         },
         "moderation": {

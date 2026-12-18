@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { client, site } from '#lib/api/client.svelte.ts'
+  import { client } from '#lib/api/client.svelte.ts'
   import type { SaveUserSettings } from '#lib/api/types/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
@@ -8,22 +8,14 @@
   import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
   import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
   import FreeTextInput from '#lib/ui/form/FreeTextInput.svelte'
+  import LanguageSelector from '#lib/ui/form/LanguageSelector.svelte'
   import Avatar from '#lib/ui/generic/Avatar.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import { Header } from '#lib/ui/layout/index.ts'
-  import {
-    Badge,
-    Button,
-    Label,
-    Material,
-    Menu,
-    MenuButton,
-    Switch,
-    TextInput,
-    toast,
-  } from 'mono-svelte'
-  import { DocumentPlus, Icon, Plus } from 'svelte-hero-icons/dist'
+  import { Button, Label, Material, Switch, TextInput, toast } from 'mono-svelte'
+  import { DocumentPlus, Icon } from 'svelte-hero-icons/dist'
   import type { PageData } from './$types'
+  import FormSection from '#lib/ui/form/FormSection.svelte'
 
   interface Props {
     inline?: boolean
@@ -152,62 +144,17 @@
     bind:value={form.matrix_user_id}
     placeholder="@user:example.com"
   />
-  <Switch bind:checked={form.show_nsfw}>
-    {$t('form.profile.showNSFW')}
-  </Switch>
-  <Switch bind:checked={form.bot_account}>
-    {$t('form.profile.bot')}
-  </Switch>
-  <Switch bind:checked={form.show_bot_accounts}>
-    {$t('form.profile.showBots')}
-  </Switch>
-  <Switch bind:checked={form.show_read_posts}>
-    {$t('form.profile.showRead')}
-  </Switch>
-  <div class="space-y-1">
-    <Label id="languages">
-      {$t('form.profile.languages.title')}
-    </Label>
-    <p>{$t('form.profile.languages.description')}</p>
-    <Material rounding="xl" color="uniform" class="dark:bg-zinc-950">
-      {#if site.data && form.discussion_languages}
-        <div class="flex gap-2 flex-wrap flex-row">
-          <Menu class="gap-px">
-            {#snippet target(attachment)}
-              <button {@attach attachment} type="button">
-                <Badge color="blue-subtle">
-                  <Icon src={Plus} micro size="14" />
-                  {$t('common.add')}
-                </Badge>
-              </button>
-            {/snippet}
-            {#each site.data.all_languages.filter((l) => !form.discussion_languages?.includes(l.id)) as language (language.id)}
-              <MenuButton
-                class="min-h-4 py-0"
-                onclick={() => {
-                  form.discussion_languages?.push(language.id)
-                }}
-              >
-                {language.name}
-              </MenuButton>
-            {/each}
-          </Menu>
-          {#each form.discussion_languages as languageId, index (languageId)}
-            {@const language = site.data.all_languages.find((l) => l.id == languageId)}
-            <button
-              type="button"
-              class="hover:brightness-150 transition-all"
-              onclick={() => {
-                form.discussion_languages?.splice(index, 1)
-              }}
-            >
-              <Badge class="cursor-pointer">{language?.name}</Badge>
-            </button>
-          {/each}
-        </div>
-      {/if}
+  <FormSection
+    title={$t('form.profile.languages.title')}
+    description={$t('form.profile.languages.description')}
+    class="space-y-1"
+  >
+    <Material rounding="xl" color="uniform" class="dark:bg-zinc-950 overflow-auto max-h-64">
+      <LanguageSelector
+        bind:value={() => form.discussion_languages ?? [], (v) => (form.discussion_languages = v)}
+      />
     </Material>
-  </div>
+  </FormSection>
 </form>
 
 <Fixate styling placement="bottom">

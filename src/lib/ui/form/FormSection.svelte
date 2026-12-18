@@ -48,7 +48,7 @@
         {#if description}
           <p
             class={[
-              'text-xs',
+              'text-sm',
               mutedDescription ? 'text-slate-500 dark:text-zinc-400' : 'opacity-80',
             ]}
           >
