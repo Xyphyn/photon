@@ -118,7 +118,7 @@
 </Modal>
 <aside class={['min-w-full pt-0 text-slate-600 dark:text-zinc-400 flex flex-col gap-1', clazz]}>
   <EntityHeader
-    name={community.community.title}
+    name={community.community.title ?? community.community.name}
     avatar={community.community.icon}
     banner={community.community.banner}
     avatarCircle={false}

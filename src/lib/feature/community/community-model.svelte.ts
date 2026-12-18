@@ -1,6 +1,6 @@
 import { client } from '#lib/api/client.svelte.ts'
+import type { CommunityView, EditCommunity, MultiCommunityView } from '#lib/api/types/index.ts'
 import { profile } from '#lib/app/auth/index.ts'
-import type { CommunityView, MultiCommunityView } from 'lemmy-js-client'
 
 export class CommunityModel {
   data: CommunityView
@@ -27,6 +27,32 @@ export class CommunityModel {
 
   get banned() {
     return this.communityActions.received_ban_at != null
+  }
+
+  get deleted() {
+    return this.community.deleted
+  }
+
+  async edit(form: Omit<EditCommunity, 'community_id'>) {
+    const res = await client().editCommunity({
+      ...form,
+      community_id: this.community.id,
+    })
+
+    this.data = res.community_view
+    profile.refreshUser()
+    return res
+  }
+
+  async delete(deleted: boolean = !this.deleted) {
+    const res = await client().deleteCommunity({
+      community_id: this.community.id,
+      deleted,
+    })
+
+    this.data = res.community_view
+    profile.refreshUser()
+    return res
   }
 
   async subscribe(subscribe: boolean = !this.subscribed) {

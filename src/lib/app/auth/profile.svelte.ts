@@ -1,9 +1,9 @@
-import { browser } from '$app/env'
-import { PUBLIC_MIGRATE_COOKIE, PUBLIC_INSTANCE_URL } from '$app/env/public'
 import { DEFAULT_CLIENT_TYPE, type ClientType } from '#lib/api/base.ts'
 import { client, site } from '#lib/api/client.svelte.ts'
 import type { Community, GetSiteResponse, MyUserInfo } from '#lib/api/types/index.ts'
 import { publishedToDate } from '#lib/ui/util/date.ts'
+import { browser } from '$app/env'
+import { PUBLIC_INSTANCE_URL, PUBLIC_MIGRATE_COOKIE } from '$app/env/public'
 import { toast } from 'mono-svelte'
 import { errorMessage } from '../error.ts'
 import { t } from '../i18n/index.ts'
@@ -257,6 +257,11 @@ export class Profile {
 
   get isDefaultProfile(): boolean {
     return !this.#current.jwt && this.#current.instance == DEFAULT_INSTANCE_URL
+  }
+
+  async refreshUser() {
+    if (!this.#current.jwt) return
+    this.#current.user = await this.client.getMyUser()
   }
 
   mainEffect = $effect.root(() => {

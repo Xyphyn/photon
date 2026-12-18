@@ -162,6 +162,49 @@
             "autosubmit": "Submit automatically",
             "customThumbnail": "Set thumbnail"
         },
+        "community": {
+            "titlePlaceholder": "Community title",
+            "summary": "Summary",
+            "summaryPlaceholder": "A one-line description of the community.",
+            "sidebar": "Sidebar",
+            "sidebarPlaceholder": "Put rules, links, or details here.",
+            "access": {
+                "title": "Access",
+                "visibility": "Visibility",
+                "visibilityOptions": {
+                    "public": "Public",
+                    "unlisted": "Unlisted",
+                    "local_only_public": "Local only (public)",
+                    "local_only_private": "Local only (private)",
+                    "private": "Private"
+                },
+                "nsfwDescription": "Hide the community from users with NSFW content disabled.",
+                "modsOnly": "Only moderators can post",
+                "modsOnlyDescription": "Prevent users from submitting new posts to this community."
+            },
+            "voting": {
+                "description": "Changes who can vote on posts in this community.",
+                "options": {
+                    "all": "Everyone",
+                    "local": "Local users",
+                    "subscribed": "Subscribers",
+                    "disable": "Disabled"
+                }
+            },
+            "languages": {
+                "allAllowed": "All languages allowed"
+            },
+            "danger": {
+                "title": "Delete community",
+                "deletedTitle": "Community is deleted",
+                "deleteDescription": "Hide this community from users.",
+                "deletedDescription": "This community is currently deleted and hidden from users.",
+                "delete": "Delete community",
+                "restore": "Restore community",
+                "confirmDelete": "Are you sure you want to delete !{{name}}? Its content will be hidden from users.",
+                "confirmRestore": "Restore !{{name}}?"
+            }
+        },
         "profile": {
             "displayName": "Display name",
             "bio": "Bio",
@@ -569,7 +612,16 @@
             "settings": {
                 "team": "Team",
                 "settings": "Settings",
-                "manage": "Manage"
+                "manage": "Manage",
+                "notModWarning": "You are not a moderator of this community. Changes may be rejected.",
+                "teamEmpty": {
+                    "title": "No moderators",
+                    "description": "Add a user below to help moderate this community."
+                },
+                "you": "You",
+                "searchModerator": "Add a moderator",
+                "confirmRemoveMod": "Are you sure you want to remove {{user}} as a moderator?",
+                "confirmRemoveSelf": "Are you sure you want to remove yourself as a moderator of !{{community}}? You will lose access to community moderation."
             },
             "languageWarning": "Content in this community is in languages you do not have selected. Some or all posts may be missing."
         },
@@ -769,6 +821,8 @@
         "purgedCommunity": "Purged that community.",
         "blockedInstance": "Blocked that server.",
         "updatedCommunity": "Your community was updated.",
+        "deletedCommunity": "Community deleted.",
+        "restoredCommunity": "Community restored.",
         "sentMessage": "Sent that message.",
         "invalidDateAbsolute": "Invalid date. It must be an absolute date.",
         "invalidDateBeforeCurrent": "Invalid date. It is before the current time.",

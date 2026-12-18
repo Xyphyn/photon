@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { getClient } from '#lib/api/client.svelte.ts'
+  import { client } from '#lib/api/client.svelte.ts'
   import type { ListingType, Person } from '#lib/api/types/index.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import Avatar from '#lib/ui/generic/Avatar.svelte'
   import { MenuButton, Search } from 'mono-svelte'
-  import { createEventDispatcher } from 'svelte'
   import { Icon, XCircle } from 'svelte-hero-icons/dist'
   import { fly } from 'svelte/transition'
 
   interface Props {
     q?: string
+    selected?: Person | undefined
     instance?: string | undefined
     listing_type?: ListingType
     showWhenEmpty?: boolean
@@ -21,20 +21,20 @@
 
   let {
     q = $bindable(''),
+    selected = $bindable(undefined),
     instance = undefined,
     showWhenEmpty = false,
     hideOwnUser = false,
     label,
+    onselect,
     ...rest
   }: Props = $props()
-
-  const dispatcher = createEventDispatcher<{ select: Person | undefined }>()
 </script>
 
 <Search
   search={async (q) => {
     const users = (
-      await getClient(instance).search({
+      await client({ instanceURL: instance }).search({
         search_term: q || ' ',
         type_: 'users',
         limit: 20,
@@ -49,13 +49,20 @@
   }}
   extractName={(c) => `${c.name}@${new URL(c.ap_id).hostname}`}
   bind:query={q}
+  bind:selected
   {label}
+  {onselect}
   {...rest}
 >
   {#snippet noresults()}
     <div class="w-full h-full">
       {#if showWhenEmpty}
-        <MenuButton onclick={() => dispatcher('select', undefined)}>
+        <MenuButton
+          onclick={() => {
+            selected = undefined
+            onselect?.(undefined)
+          }}
+        >
           <Icon src={XCircle} size="16" mini />
           <div class="flex flex-col text-left">
             <span>None</span>

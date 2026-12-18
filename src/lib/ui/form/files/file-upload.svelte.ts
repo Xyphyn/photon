@@ -21,4 +21,18 @@ export const uploadStrategy = {
     client().uploadSiteBanner({
       image: file,
     }),
+  communityIcon: (id: number) => (file: File) =>
+    client().uploadCommunityIcon(
+      { id },
+      {
+        image: file,
+      },
+    ),
+  communityBanner: (id: number) => (file: File) =>
+    client().uploadCommunityBanner(
+      { id },
+      {
+        image: file,
+      },
+    ),
 }
