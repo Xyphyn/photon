@@ -50,6 +50,18 @@
 
 @custom-variant hover (&:hover);
 
+@keyframes pulse {
+  0% {
+    background-position: 100%;
+  }
+  50% {
+    background-position: 0%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
 @font-face {
   font-family: 'Inter';
   src: url('/font/Inter.woff2') format('woff2');

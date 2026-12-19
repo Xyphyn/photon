@@ -1,10 +1,11 @@
 <script lang="ts">
   import { client } from '#lib/api/client.svelte.ts'
+  import type { Person } from '#lib/api/types/index.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { proxify } from '#lib/app/util/reactivity.svelte.ts'
-  import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
+  import UserCombobox from '#lib/feature/user/UserCombobox.svelte'
   import UserLink from '#lib/feature/user/UserLink.svelte'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import { CommonList, Header } from '#lib/ui/layout/index.ts'
@@ -15,7 +16,7 @@
 
   let admins = $derived(proxify(data.site.admins))
 
-  let newAdmin = $state<number>(),
+  let newAdmin = $state<Person>(),
     adding: boolean = $state(false)
 
   async function removeAdmin(id: number, confirm: boolean): Promise<void | number> {
@@ -75,7 +76,7 @@
     {/if}
   </ul>
   <form
-    class="flex flex-row gap-2 mt-auto w-full"
+    class="flex flex-row items-center gap-2 mt-auto w-full"
     onsubmit={async (e) => {
       e.preventDefault()
       if (!profile.current?.jwt || !newAdmin) return
@@ -83,7 +84,7 @@
 
       const res = await client().addAdmin({
         added: true,
-        person_id: newAdmin,
+        person_id: newAdmin.id,
       })
 
       toast({
@@ -97,17 +98,18 @@
       adding = false
     }}
   >
-    <div class="w-full">
-      <UserAutocomplete listing_type="all" onselect={(p) => (newAdmin = p?.id)} />
+    <div class="w-full min-w-0">
+      <UserCombobox bind:value={newAdmin} />
     </div>
     <Button
       loading={adding}
-      disabled={adding}
+      disabled={adding || !newAdmin}
       rounding="xl"
       color="primary"
       size="sm"
       submit
       icon={Plus}
+      class="shrink-0"
     >
       {$t('common.add')}
     </Button>

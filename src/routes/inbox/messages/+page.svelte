@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { goto } from '$app/navigation'
-  import { resolve } from '$app/paths'
   import type { Person, PrivateMessageView } from '#lib/api/types/index.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
-  import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
+  import UserCombobox from '#lib/feature/user/UserCombobox.svelte'
   import Avatar from '#lib/ui/generic/Avatar.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import Skeleton from '#lib/ui/generic/Skeleton.svelte'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import { CommonList, Header, Pageination } from '#lib/ui/layout/index.ts'
   import { publishedToDate } from '#lib/ui/util/date.ts'
+  import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
   import { Button, Modal } from 'mono-svelte'
   import RelativeDate from 'mono-svelte/util/RelativeDate.svelte'
   import { ChatBubbleOvalLeftEllipsis, Icon, Inbox } from 'svelte-hero-icons/dist'
@@ -71,10 +71,9 @@
 </script>
 
 <Modal bind:open={searchModal.open} title={$t('routes.inbox.messages.start')}>
-  <UserAutocomplete
-    listing_type="all"
+  <UserCombobox
     hideOwnUser={true}
-    onselect={(u) => {
+    onchange={(u) => {
       if (!u) return
       goto(
         resolve('/inbox/messages/[user_id=integer]', {

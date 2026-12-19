@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { navigating, page } from '$app/state'
   import {
     type CommentView,
     type CommunityView,
@@ -9,27 +8,27 @@
     type SearchType,
   } from '#lib/api/types/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
-  import { searchParam, withParams } from '#lib/app/util.svelte.ts'
+  import { withParams } from '#lib/app/util.svelte.ts'
   import { proxify } from '#lib/app/util/reactivity.svelte.ts'
   import { CommentModel } from '#lib/feature/comment/comment.svelte.ts'
   import CommentItem from '#lib/feature/comment/CommentItem.svelte'
+  import CommunityCombobox from '#lib/feature/community/CommunityCombobox.svelte'
   import CommunityItem from '#lib/feature/community/CommunityItem.svelte'
   import { repos } from '#lib/feature/feeds/repo.svelte.ts'
   import { PostItem } from '#lib/feature/post/index.ts'
-  import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
+  import UserCombobox from '#lib/feature/user/UserCombobox.svelte'
   import UserItem from '#lib/feature/user/UserItem.svelte'
-  import ObjectAutocomplete from '#lib/ui/form/ObjectAutocomplete.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import Skeleton from '#lib/ui/generic/Skeleton.svelte'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
-  import { CommonList, Header, Pageination, SearchBar } from '#lib/ui/layout/index.ts'
   import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
-  import { Menu, Option, Select } from 'mono-svelte'
+  import { CommonList, Header, Pageination, SearchBar } from '#lib/ui/layout/index.ts'
+  import { navigating, page } from '$app/state'
+  import { Option, Select } from 'mono-svelte'
   import Button from 'mono-svelte/button/Button.svelte'
-  import type { Component } from 'svelte'
+  import { tick, type Component } from 'svelte'
   import {
     AdjustmentsHorizontal,
-    BarsArrowDown,
     ChevronRight,
     GlobeAmericas,
     Icon,
@@ -52,6 +51,11 @@
 
   let searchElement: HTMLInputElement | undefined = $state()
   let form = $state<HTMLFormElement>()
+
+  async function submitForm() {
+    await tick()
+    form?.requestSubmit()
+  }
 
   // wtf
   type Unpacked<T> = T extends (infer U)[] ? U : T
@@ -108,8 +112,8 @@
   {#snippet extended()}
     <form method="get" action="/search" class="contents" bind:this={form}>
       <SearchBar bind:query={params.query} />
-      <div class="flex flex-row flex-wrap items-center gap-4">
-        <Select name="type" value={params.type}>
+      <div class="flex flex-row flex-wrap items-end gap-3">
+        <Select name="type" bind:value={params.type} onchange={submitForm}>
           {#snippet customLabel()}
             <span class="flex items-center gap-1">
               <Icon src={AdjustmentsHorizontal} mini size="15" />
@@ -122,35 +126,24 @@
           <Option value="communities">{$t('content.communities')}</Option>
           <Option value="users">{$t('content.users')}</Option>
         </Select>
-        <Menu placement="bottom">
-          {#snippet target(attachment)}
-            <Button
-              {@attach attachment}
-              aria-label={$t('post.actions.more.label')}
-              icon={BarsArrowDown}
-              size="custom"
-              class="self-end h-8.5 aspect-square"
-            />
-          {/snippet}
-          {@render extraOptions()}
-        </Menu>
+        <CommunityCombobox
+          name="community"
+          label={$t('nav.create.community')}
+          bind:value={params.community}
+          onchange={submitForm}
+          class="flex-1 min-w-44"
+        />
+        <UserCombobox
+          name="creator"
+          label={$t('post.actions.more.creator')}
+          bind:value={params.creator}
+          onchange={submitForm}
+          class="flex-1 min-w-44"
+        />
       </div>
     </form>
   {/snippet}
 </Header>
-
-{#snippet extraOptions()}
-  <ObjectAutocomplete
-    label={$t('nav.create.community')}
-    onselect={(c) => searchParam(page.url, 'community', c?.community.id || undefined, 'page')}
-  />
-  <UserAutocomplete
-    label={$t('post.actions.more.creator')}
-    listing_type="all"
-    showWhenEmpty={true}
-    onselect={(c) => searchParam(page.url, 'creator', c?.id.toString() ?? '', 'page')}
-  />
-{/snippet}
 
 {#if empty}
   {#if navigating.to?.route.id == '/search'}
@@ -221,6 +214,7 @@
       <div>
         {@render label(section.type)}
         <!--it looks like svelte's typescript handler doesn't understand this-->
+        <!--I am too powerful -->
         <CommonList animate={false} items={results[section.key]}>
           {#snippet item(item)}
             {@const Component = section.component}

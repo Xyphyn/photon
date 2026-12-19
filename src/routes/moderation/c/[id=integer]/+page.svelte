@@ -1,9 +1,10 @@
 <script lang="ts">
+  import type { Person } from '#lib/api/types/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import CommunityHeader from '#lib/feature/community/CommunityHeader.svelte'
   import { repos } from '#lib/feature/feeds/repo.svelte.ts'
   import { ban } from '#lib/feature/moderation/moderation.ts'
-  import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
+  import UserCombobox from '#lib/feature/user/UserCombobox.svelte'
   import Switch from '#lib/ui/form/Switch.svelte'
   import { Header } from '#lib/ui/layout/index.ts'
   import { Button, Expandable, Material, Spinner } from 'mono-svelte'
@@ -12,6 +13,7 @@
   let { data } = $props()
 
   let banFromCommunity = $state(false)
+  let selectedUser = $state<Person>()
   let community = $derived(repos.communities.get(data.community.community_view))
 </script>
 
@@ -70,12 +72,13 @@
         optionNames={[$t('routes.moderation.manage.ban'), $t('routes.moderation.manage.unban')]}
         bind:selected={banFromCommunity}
       />
-      <UserAutocomplete
-        onselect={(p) => {
+      <UserCombobox
+        bind:value={selectedUser}
+        onchange={(p) => {
           if (!p) return
           ban(banFromCommunity, p, data.community.community_view.community)
+          selectedUser = undefined
         }}
-        listing_type="all"
       />
     </div>
   </Expandable>

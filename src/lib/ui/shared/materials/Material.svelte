@@ -18,6 +18,7 @@
 
   const paddingClass = {
     none: '',
+    '2xs': 'p-1',
     xs: 'p-1.5',
     sm: 'p-2',
     md: 'p-4',
@@ -39,6 +40,7 @@
   const colorClass = {
     default: 'material-default',
     distinct: 'material-distinct',
+    glass: 'material-glass',
     transparent: 'material-transparent',
     uniform: 'material-uniform',
     info: 'material-info',
@@ -54,6 +56,7 @@
     rounding?: Rounding
     color?: Color
     element?: string
+    ref?: HTMLElement | undefined
     icon?: IconSource
     class?: ClassValue
     children?: import('svelte').Snippet
@@ -66,6 +69,7 @@
     rounding = 'xl',
     color = 'uniform',
     element = 'div',
+    ref = $bindable(),
     icon,
     class: clazz = '',
     children,
@@ -75,6 +79,7 @@
 
 <svelte:element
   this={element}
+  bind:this={ref}
   {...rest}
   class={[
     elevationClass[elevation],
@@ -141,6 +146,22 @@
         background: linear-gradient(to bottom, var(--color-zinc-800), var(--color-zinc-900));
         border-color: oklab(0.2 0 00%);
         box-shadow: 0px 1.5px 0px 0px --alpha(var(--color-zinc-700) / 80%) inset;
+      }
+    }
+
+    .material-glass {
+      background-color: --alpha(var(--color-white) / 60%);
+      backdrop-filter: blur(var(--blur-xl));
+      border: 1px solid var(--color-slate-200);
+
+      @variant not-dark {
+        border-bottom-color: var(--color-slate-300);
+      }
+
+      @variant dark {
+        background-color: --alpha(var(--color-zinc-900) / 60%);
+        border-color: var(--color-zinc-800);
+        border-top-color: var(--color-zinc-700);
       }
     }
 

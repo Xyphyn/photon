@@ -1,20 +1,22 @@
 <script lang="ts">
-  import { browser } from '$app/env'
-  import { page } from '$app/state'
   import { client } from '#lib/api/client.svelte.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { settings } from '#lib/app/settings.svelte.ts'
   import { searchParam } from '#lib/app/util.svelte.ts'
+  import { proxify } from '#lib/app/util/reactivity.svelte.ts'
+  import CommunityCombobox from '#lib/feature/community/CommunityCombobox.svelte'
   import CommunityLink from '#lib/feature/community/CommunityLink.svelte'
   import { Listing } from '#lib/feature/feeds/listing.svelte.ts'
   import { postLink } from '#lib/feature/post/index.ts'
-  import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
+  import UserCombobox from '#lib/feature/user/UserCombobox.svelte'
   import UserLink from '#lib/feature/user/UserLink.svelte'
-  import ObjectAutocomplete from '#lib/ui/form/ObjectAutocomplete.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
   import { Header, Pageination } from '#lib/ui/layout/index.ts'
+  import { browser } from '$app/env'
+  import { goto } from '$app/navigation'
+  import { page } from '$app/state'
   import { Button, Option, Select, Spinner } from 'mono-svelte'
   import {
     Bars3BottomRight,
@@ -29,6 +31,7 @@
   let { data } = $props()
   let listing = $derived(new Listing(data.modlog, (i) => i))
   let params = $derived(data.params)
+  let selected = $derived(proxify(data.selected))
 
   let view = $state(
     `${
@@ -41,6 +44,26 @@
   $effect(() => {
     settings.modlogCardView = view == 'true' ? true : view == 'false' ? false : undefined
   })
+
+  function updateFilter(key: string, value?: number) {
+    const url = new URL(page.url.href)
+    if (value !== undefined) {
+      url.searchParams.set(key, value.toString())
+    } else {
+      url.searchParams.delete(key)
+    }
+    url.searchParams.delete('page')
+    url.searchParams.delete('cursor')
+    goto(url)
+  }
+
+  function clearFilters() {
+    const url = new URL(page.url.href)
+    for (const key of ['user', 'mod_id', 'community', 'instance', 'page', 'cursor']) {
+      url.searchParams.delete(key)
+    }
+    goto(url)
+  }
 </script>
 
 <svelte:head>
@@ -53,41 +76,29 @@
     {#snippet extended()}
       <span class="font-medium text-lg">{$t('routes.modlog.filters')}</span>
       <ul class="font-normal flex flex-col gap-2 mt-2">
-        {#if data.params.community}
+        {#if selected.community}
           <li>
             <div class="text-sm text-slate-600 dark:text-zinc-400">
               {$t('form.post.community')}
             </div>
-            {#await client().getCommunity({ id: data.params.community })}
-              <Spinner width={24} />
-            {:then community}
-              <CommunityLink community={community.community_view.community} />
-            {/await}
+            <CommunityLink community={selected.community} />
           </li>
         {/if}
-        {#if data.params.user}
+        {#if selected.user}
           <li>
             <div class="text-sm text-slate-600 dark:text-zinc-400">
               {$t('routes.admin.applications.user')}
             </div>
-            {#await client().getPersonDetails({ person_id: data.params.user })}
-              <Spinner width={24} />
-            {:then person}
-              <UserLink class="inline" user={person.person_view.person} />
-            {/await}
+            <UserLink class="inline" user={selected.user} />
           </li>
         {/if}
-        {#if data.params.moderator}
+        {#if selected.moderator}
           <li>
             <div class="text-sm text-slate-600 dark:text-zinc-400">
               <!--TODO add translation key-->
               Moderator
             </div>
-            {#await client().getPersonDetails({ person_id: data.params.moderator })}
-              <Spinner width={24} />
-            {:then person}
-              <UserLink class="inline" user={person.person_view.person} />
-            {/await}
+            <UserLink class="inline" user={selected.moderator} />
           </li>
         {/if}
         {#if data.params.post}
@@ -161,36 +172,33 @@
       <Option value="undefined">Default</Option>
     </Select>
   </div>
-  <div class="flex flex-col md:flex-row md:items-center gap-2 w-full">
-    <ObjectAutocomplete
+  <div class="flex flex-col md:flex-row md:items-end gap-2 w-full">
+    <CommunityCombobox
       placeholder="Filter by community"
-      showWhenEmpty={true}
       label="Community"
-      q={page.url.searchParams.get('community') ? 'Selected' : ''}
-      onselect={(e) => searchParam(page.url, 'community', e?.community.id.toString() ?? '', 'page')}
+      bind:value={selected.community}
+      onchange={(e) => updateFilter('community', e?.id)}
+      class="flex-1"
     />
-    <UserAutocomplete
+    <UserCombobox
       instance={page.url.searchParams.get('instance') || undefined}
       placeholder="Filter by user"
-      showWhenEmpty={true}
       label="User"
-      q={data.params.user ? 'Selected' : ''}
-      onselect={(e) => searchParam(page.url, 'user', e?.id.toString() ?? '', 'page')}
+      bind:value={selected.user}
+      onchange={(e) => updateFilter('user', e?.id)}
+      class="flex-1"
     />
     {#if profile.isAdmin}
-      <UserAutocomplete
+      <UserCombobox
         placeholder="Filter by moderator"
-        listing_type="all"
-        showWhenEmpty={true}
         label="Moderator"
-        q={data.params.moderator ? 'Selected' : ''}
-        onselect={(e) => searchParam(page.url, 'mod_id', e?.id.toString() ?? '', 'page')}
+        bind:value={selected.moderator}
+        onchange={(e) => updateFilter('mod_id', e?.id)}
+        class="flex-1"
       />
     {/if}
     <Button
-      onclick={() => {
-        searchParam(page.url, '', '', 'user', 'moderator', 'community', 'instance')
-      }}
+      onclick={clearFilters}
       size="custom"
       class="self-end shrink-0 h-8.5 aspect-square"
       title="Clear filters"

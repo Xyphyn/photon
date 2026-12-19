@@ -86,7 +86,7 @@
         {#if prefix}
           {@render prefix?.()}
         {:else if icon}
-          <Icon src={icon} size="20" mini />
+          <Icon src={icon} size="16" micro />
         {/if}
       </div>
     {/if}

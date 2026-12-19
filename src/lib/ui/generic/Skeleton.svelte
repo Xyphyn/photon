@@ -7,31 +7,24 @@
 
   interface Props {
     size?: keyof typeof sizes
+    items?: 1 | 2 | 3
   }
 
-  let { size = 'lg' }: Props = $props()
+  let { size = 'lg', items = 3 }: Props = $props()
 </script>
 
 <div class={['skeleton flex flex-col gap-2 w-full', sizes[size]]}>
-  <div class="w-2/3 h-1/6 rounded-lg"></div>
+  {#if items == 3}
+    <div class="w-2/3 h-1/6 rounded-lg"></div>
+  {/if}
   <div class="w-full h-4/6 rounded-lg"></div>
-  <div class="w-32 h-1/6 rounded-lg"></div>
+  {#if items >= 2}
+    <div class="w-32 h-1/6 rounded-lg"></div>
+  {/if}
 </div>
 
 <style>
   @reference '../../../app.css';
-
-  @keyframes pulse {
-    0% {
-      background-position: 100%;
-    }
-    50% {
-      background-position: 0%;
-    }
-    100% {
-      background-position: -100%;
-    }
-  }
 
   .skeleton * {
     background: linear-gradient(

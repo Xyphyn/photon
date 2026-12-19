@@ -8,16 +8,15 @@
   import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
   import { settings } from '#lib/app/settings.svelte.ts'
   import { isImage, isVideo, placeholders } from '#lib/app/util.svelte.ts'
+  import CommunityCombobox from '#lib/feature/community/CommunityCombobox.svelte'
   import Duration from '#lib/ui/form/Duration.svelte'
   import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
   import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
   import FreeTextInput from '#lib/ui/form/FreeTextInput.svelte'
-  import ObjectAutocomplete from '#lib/ui/form/ObjectAutocomplete.svelte'
   import MultiSelect from '#lib/ui/form/Switch.svelte'
-  import Avatar from '#lib/ui/generic/Avatar.svelte'
   import ErrorContainer, { pushError } from '#lib/ui/info/ErrorContainer.svelte'
-  import { CommonList, Header } from '#lib/ui/layout/index.ts'
   import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
+  import { CommonList, Header } from '#lib/ui/layout/index.ts'
   import { publishedToDate } from '#lib/ui/util/date.ts'
   import {
     Badge,
@@ -216,36 +215,7 @@
   {/if}
   <ErrorContainer scope="post-form" />
   {#if !editPost}
-    {#if !form.community}
-      <ObjectAutocomplete
-        label={$t('form.post.community')}
-        onselect={(i) => {
-          form.community = i.community
-        }}
-        required
-      />
-    {:else}
-      <div class="flex flex-col gap-1">
-        <Label>{$t('form.post.community')}</Label>
-        <Button
-          class="w-full"
-          onclick={() => (form.community = undefined)}
-          alignment="left"
-          size="sm"
-          rounding="xl"
-        >
-          {#snippet prefix()}
-            <Avatar url={form.community?.icon} alt={form.community?.name} width={24} />
-          {/snippet}
-          <div class="flex flex-col gap-0">
-            <span class="text-sm">{form.community.name}</span>
-            <span class="text-[10px] leading-3">
-              {new URL(form.community?.ap_id).hostname}
-            </span>
-          </div>
-        </Button>
-      </div>
-    {/if}
+    <CommunityCombobox bind:value={form.community} label={$t('form.post.community')} required />
   {/if}
 
   <FreeTextInput

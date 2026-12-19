@@ -1,12 +1,12 @@
 <script lang="ts">
   import { client } from '#lib/api/client.svelte.ts'
-  import type { CommunityModeratorView, Person } from '#lib/api/types/index.ts'
+  import type { Person } from '#lib/api/types/index.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { loader } from '#lib/app/util.svelte.ts'
   import { proxify } from '#lib/app/util/reactivity.svelte.ts'
   import { repos } from '#lib/feature/feeds/repo.svelte.ts'
-  import UserAutocomplete from '#lib/feature/user/UserAutocomplete.svelte'
+  import UserCombobox from '#lib/feature/user/UserCombobox.svelte'
   import UserLink from '#lib/feature/user/UserLink.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
@@ -151,15 +151,11 @@
     }}
     class="flex gap-2 w-full items-center"
   >
-    <div class="w-full">
-      <UserAutocomplete
-        bind:q={searchQuery}
-        bind:selected={selectedUser}
-        listing_type="all"
+    <div class="w-full min-w-0">
+      <UserCombobox
+        bind:query={searchQuery}
+        bind:value={selectedUser}
         placeholder={$t('routes.community.settings.searchModerator')}
-        onselect={(p) => {
-          selectedUser = p
-        }}
       />
     </div>
     <Button

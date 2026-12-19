@@ -138,51 +138,30 @@
     filter: hue-rotate(10deg);
   }
   :global(.setting:nth-child(17n + 2) .color) {
-    filter: hue-rotate(30deg);
-  }
-  :global(.setting:nth-child(17n + 3) .color) {
     filter: hue-rotate(50deg);
   }
-  :global(.setting:nth-child(17n + 4) .color) {
+  :global(.setting:nth-child(17n + 3) .color) {
     filter: hue-rotate(70deg);
   }
-  :global(.setting:nth-child(17n + 5) .color) {
-    filter: hue-rotate(90deg);
-  }
-  :global(.setting:nth-child(17n + 6) .color) {
+  :global(.setting:nth-child(17n + 4) .color) {
     filter: hue-rotate(110deg);
   }
-  :global(.setting:nth-child(17n + 7) .color) {
-    filter: hue-rotate(130deg);
-  }
-  :global(.setting:nth-child(17n + 8) .color) {
+  :global(.setting:nth-child(17n + 5) .color) {
     filter: hue-rotate(150deg);
   }
-  :global(.setting:nth-child(17n + 9) .color) {
-    filter: hue-rotate(170deg);
-  }
-  :global(.setting:nth-child(17n + 10) .color) {
+  :global(.setting:nth-child(17n + 6) .color) {
     filter: hue-rotate(190deg);
   }
-  :global(.setting:nth-child(17n + 11) .color) {
-    filter: hue-rotate(210deg);
-  }
-  :global(.setting:nth-child(17n + 12) .color) {
+  :global(.setting:nth-child(17n + 7) .color) {
     filter: hue-rotate(230deg);
   }
-  :global(.setting:nth-child(17n + 13) .color) {
-    filter: hue-rotate(250deg);
-  }
-  :global(.setting:nth-child(17n + 14) .color) {
+  :global(.setting:nth-child(17n + 8) .color) {
     filter: hue-rotate(270deg);
   }
-  :global(.setting:nth-child(17n + 15) .color) {
-    filter: hue-rotate(290deg);
-  }
-  :global(.setting:nth-child(17n + 16) .color) {
+  :global(.setting:nth-child(17n + 9) .color) {
     filter: hue-rotate(310deg);
   }
-  :global(.setting:nth-child(17n + 17) .color) {
+  :global(.setting:nth-child(17n + 10) .color) {
     filter: hue-rotate(330deg);
   }
 </style>

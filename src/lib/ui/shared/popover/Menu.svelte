@@ -1,58 +1,56 @@
-<script lang="ts">
-  import {
-    type Middleware,
-    type Placement,
-    type Strategy,
-    flip,
-    offset,
-    shift,
-  } from 'svelte-floating-ui/dom'
-  import { Popover } from 'mono-svelte'
-  import type { Snippet } from 'svelte'
-  import type { Attachment } from 'svelte/attachments'
+<script lang="ts" module>
+  import type { ClassValue } from 'svelte/elements'
+  import type { PopoverProps } from './Popover.svelte'
 
-  interface Props {
-    openOnHover?: boolean
-    open?: boolean
-    placement?: Placement
-    middleware?: Middleware[]
-    strategy?: Strategy
-    class?: string
-    target?: Snippet<[Attachment]>
-    children?: import('svelte').Snippet<[boolean]>
+  export interface MenuProps extends Omit<PopoverProps, 'unstyled' | 'popover' | 'popoverClass'> {
+    /** Extra classes applied to the inner menu `Material`. */
+    listClass?: ClassValue
   }
+</script>
+
+<script lang="ts">
+  import { Material, Popover } from 'mono-svelte'
+  import { flip, offset as offsetMiddleware, shift } from 'svelte-floating-ui/dom'
 
   let {
-    openOnHover = false,
     open = $bindable(false),
     placement = 'bottom-start',
-    middleware = [offset(6), shift({ padding: 6 }), flip()],
     strategy = 'absolute',
+    offset = 6,
+    middleware,
+    class: clazz = '',
+    listClass = '',
     target,
     children,
     ...rest
-  }: Props = $props()
+  }: MenuProps = $props()
+
+  let resolvedMiddleware = $derived(
+    middleware ?? [offsetMiddleware(offset), shift({ padding: 6 }), flip()],
+  )
 </script>
 
 <Popover
-  {openOnHover}
-  {placement}
-  {middleware}
-  {strategy}
-  {target}
-  {...rest}
   bind:open
-  popoverClass="rounded-xl w-full backdrop-blur-xl max-w-72"
+  {placement}
+  {strategy}
+  middleware={resolvedMiddleware}
+  {target}
+  unstyled
+  class={['rounded-xl backdrop-blur-xl w-full max-w-72', clazz]}
+  {...rest}
 >
-  {#snippet popover()}
-    <div class="w-full max-w-sm max-h-128 overflow-auto list-none shadow-lg rounded-xl select-none">
-      <div
-        class="flex flex-col p-1 list-none bg-white/60 dark:bg-zinc-900/60 rounded-xl
-        border border-slate-200 dark:border-zinc-800 dark:border-t-zinc-700 not-dark:border-b-slate-300 gap-px"
-        role="menu"
-      >
-        {@render children?.(open)}
-      </div>
-    </div>
-  {/snippet}
+  <Material
+    color="glass"
+    elevation="xhigh"
+    rounding="xl"
+    padding="2xs"
+    role="menu"
+    class={[
+      'backdrop-blur-none! w-full max-w-sm max-h-128 overflow-auto list-none select-none flex flex-col gap-px',
+      listClass,
+    ]}
+  >
+    {@render children?.(open)}
+  </Material>
 </Popover>
