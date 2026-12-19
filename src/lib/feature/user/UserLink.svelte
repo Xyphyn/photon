@@ -1,10 +1,9 @@
 <script lang="ts" module>
-  import { PUBLIC_BADGES } from '$app/env/public'
   import type { Person } from '#lib/api/types/index.ts'
   import { settings } from '#lib/app/settings.svelte.ts'
   import Avatar from '#lib/ui/generic/Avatar.svelte'
   import Logo from '#lib/ui/generic/Logo.svelte'
-  import { Badge } from 'mono-svelte'
+  import { PUBLIC_BADGES } from '$app/env/public'
   import { Icon, type IconSource, Language, NoSymbol } from 'svelte-hero-icons/dist'
 
   function parseBadge() {
@@ -120,16 +119,6 @@
       {:else}
         <Icon src={envBadge.icon} micro size="16" class={envBadge.iconClass ?? envBadge.classes} />
       {/if}
-    {/if}
-    {#if user.flair}
-      <Badge color="blue-subtle" class="px-1.5! py-0.5! whitespace-nowrap">
-        {user.flair}
-      </Badge>
-    {/if}
-    {#if user.note}
-      <Badge color="gray-subtle" class="px-1.5! py-0.5! whitespace-nowrap">
-        {user.note}
-      </Badge>
     {/if}
     {@render extraBadges?.()}
   {/if}

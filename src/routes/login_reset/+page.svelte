@@ -6,7 +6,6 @@
   import { DEFAULT_INSTANCE_URL, LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
   import { Header } from '#lib/ui/layout/index.ts'
   import { Button, TextInput, toast } from 'mono-svelte'
-  import { preventDefault } from 'svelte/legacy'
 
   let instance = $state(LINKED_INSTANCE_URL || profile.current.instance || '')
   let email = $state('')
@@ -17,7 +16,7 @@
     try {
       if (!(await validateInstance(instance))) throw new Error($t('toast.failInstanceURL'))
 
-      await getClient(instance).passwordReset({
+      await getClient(instance).resetPassword({
         email: email,
       })
 
@@ -40,7 +39,13 @@
   <p>
     {$t('routes.resetLogin.description')}
   </p>
-  <form class="mt-2 flex flex-col gap-4" onsubmit={preventDefault(submit)}>
+  <form
+    class="mt-2 flex flex-col gap-4"
+    onsubmit={(e) => {
+      e.preventDefault()
+      submit()
+    }}
+  >
     {#if !LINKED_INSTANCE_URL}
       <TextInput
         bind:value={instance}

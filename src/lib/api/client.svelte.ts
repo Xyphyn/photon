@@ -3,9 +3,7 @@ import { DEFAULT_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
 import { instanceToURL } from '#lib/app/util.svelte.ts'
 import { error } from '@sveltejs/kit'
 import { BaseClient, DEFAULT_CLIENT_TYPE, type ClientType } from './base.ts'
-import { LemmyV3Client } from './lemmy-v3/adapter.ts'
 import { LemmyV4Client } from './lemmy-v4/adapter.ts'
-import { PiefedClient } from './piefed/adapter.ts'
 import type { GetSiteResponse } from './types/index.ts'
 
 class SiteData {
@@ -73,12 +71,7 @@ export function client({
   // but not here, so that if jwt == '', it doesnt put a bearer
   const headers = jwt ? { authorization: `Bearer ${jwt}` } : {}
 
-  const Client =
-    clientType.name == 'piefed'
-      ? PiefedClient
-      : clientType.baseUrl == '/api/v3'
-        ? LemmyV3Client
-        : LemmyV4Client
+  const Client = LemmyV4Client
   return new Client(instanceToURL(instanceURL), {
     fetchFunction: (input, init) => customFetch(func, input, init, jwt),
     headers: headers,

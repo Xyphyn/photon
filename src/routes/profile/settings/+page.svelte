@@ -1,9 +1,9 @@
 <script lang="ts">
   import { client } from '#lib/api/client.svelte.ts'
-  import type { SaveUserSettings } from '#lib/api/types/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
   import { loader } from '#lib/app/util.svelte.ts'
+  import { proxify } from '#lib/app/util/reactivity.svelte.ts'
   import { UserModel } from '#lib/feature/user/user.svelte.ts'
   import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
   import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
@@ -25,10 +25,14 @@
 
   let { inline = false, data, children }: Props = $props()
 
-  let form = $state<SaveUserSettings>({
-    ...data.local_user_view.local_user,
-    discussion_languages: data.discussion_languages,
-  })
+  let form = $derived(
+    proxify({
+      display_name: data.local_user_view.person.display_name,
+      bio: data.local_user_view.person.bio,
+      matrix_user_id: data.local_user_view.person.matrix_user_id,
+      discussion_languages: data.discussion_languages,
+    }),
+  )
   let person = $derived(
     new UserModel({ ...data.local_user_view, is_admin: data.local_user_view.local_user.admin }),
   )
@@ -93,7 +97,10 @@
     </div>
     <div class="relative w-max -mt-8 group">
       <div
-        class="absolute pointer-events-none z-10 inset-0 grid place-items-center bg-white/40 dark:bg-black/40 rounded-full aspect-square group-hover:opacity-100 transition-opacity"
+        class={[
+          'absolute pointer-events-none z-10 inset-0 grid place-items-center bg-white/40 dark:bg-black/40 rounded-full aspect-square group-hover:opacity-100 transition-opacity',
+          person.person.avatar && 'opacity-0',
+        ]}
       >
         <Icon src={DocumentPlus} size="24" solid class="text-black/80 dark:text-white/80" />
       </div>
@@ -138,7 +145,6 @@
     />
   </Material>
   {@render children?.()}
-  <TextInput label={$t('form.profile.email')} bind:value={form.email} />
   <TextInput
     label={$t('form.profile.matrix')}
     bind:value={form.matrix_user_id}

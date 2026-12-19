@@ -1,11 +1,9 @@
 <script lang="ts">
-  import { PiefedClient } from '#lib/api/piefed/adapter.ts'
   import { profile } from '#lib/app/auth/index.ts'
-  import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { settings } from '#lib/app/settings.svelte.ts'
   import { report } from '#lib/feature/moderation/moderation.ts'
-  import { MenuButton, toast } from 'mono-svelte'
+  import { MenuButton } from 'mono-svelte'
   import {
     ArrowTopRightOnSquare,
     Eye,
@@ -13,7 +11,6 @@
     Flag,
     PencilSquare,
     Trash,
-    XMark,
   } from 'svelte-hero-icons/dist'
   import { type PostFormInit } from '../form/post-form.svelte.ts'
   import type { PostModel } from '../post-model.svelte.ts'
@@ -58,7 +55,7 @@
     </MenuButton>
   {/if}
   {#if profile.current.user?.local_user_view.person.id != post.creator.id}
-    {#if !(profile.client instanceof PiefedClient)}
+    <!-- {#if !(profile.client instanceof PiefedClient)}
       <MenuButton
         onclick={async () => {
           post
@@ -71,7 +68,7 @@
       >
         {post.hidden ? $t('post.actions.more.unhide') : $t('post.actions.more.hide')}
       </MenuButton>
-    {/if}
+    {/if} -->
     <MenuButton onclick={() => report(post)} color="danger-subtle" icon={Flag}>
       {$t('moderation.report')}
     </MenuButton>

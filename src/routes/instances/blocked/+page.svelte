@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Instance } from '#lib/api/types/index.js'
   import { t } from '#lib/app/i18n/index.ts'
   import VirtualList from '#lib/app/render/VirtualList.svelte'
   import Placeholder from '#lib/ui/info/Placeholder.svelte'
@@ -17,7 +18,7 @@
   function triggerFilter(filter: string) {
     if (!passedData.blocked) return
     loading = true
-    data.blocked = passedData.blocked.filter((i) => i.domain.includes(filter))
+    data.blocked = passedData.blocked.filter((i: Instance) => i.domain.includes(filter))
     loading = false
   }
 </script>

@@ -1,7 +1,4 @@
 <script lang="ts">
-  import { goto } from '$app/navigation'
-  import { resolve } from '$app/paths'
-  import { page } from '$app/state'
   import { client } from '#lib/api/client.svelte.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
@@ -9,6 +6,9 @@
   import ProfileButton from '#lib/feature/user/ProfileButton.svelte'
   import { Header } from '#lib/ui/layout/index.ts'
   import SidebarButton from '#lib/ui/sidebar/SidebarButton.svelte'
+  import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
+  import { page } from '$app/state'
   import { Button, Material, TextLoader, toast } from 'mono-svelte'
   import { Plus } from 'svelte-hero-icons/dist'
   import { expoOut } from 'svelte/easing'
@@ -40,14 +40,19 @@
         q: `https://${page.params.instance}/${type}/${page.params.id}`,
       })
 
-      if ((type == 'post' && !res.post) || (type == 'comment' && !res.comment))
+      if ((res.type_ == 'post' && !res.post) || (res.type_ == 'comment' && !res.comment))
         throw new Error('cant_find_object')
       if (initialManual != manual) return
 
       goto(
         resolve(`/${type}/[instance]/[id=integer]`, {
           instance: profile.current.instance,
-          id: type == 'post' ? res.post!.post.id.toString() : res.comment!.comment.id.toString(),
+          id:
+            res.type_ == 'post'
+              ? res.post.id.toString()
+              : res.type_ == 'comment'
+                ? res.comment.id.toString()
+                : '',
         }),
         { replace: true },
       )

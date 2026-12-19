@@ -1,12 +1,11 @@
 <script lang="ts">
   import { client } from '#lib/api/client.svelte.ts'
-  import { PiefedClient } from '#lib/api/piefed/adapter.ts'
   import type { Post, PostPoll } from '#lib/api/types/index.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
-  import { CommonList } from '#lib/ui/layout/index.ts'
   import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
+  import { CommonList } from '#lib/ui/layout/index.ts'
   import { publishedToDate } from '#lib/ui/util/date.ts'
   import { formatRelativeDate } from '#lib/ui/util/RelativeDate.svelte'
   import { Button, toast } from 'mono-svelte'
@@ -48,7 +47,7 @@
   async function castVote(id: number | number[]) {
     try {
       const api = client()
-      if (!(api instanceof PiefedClient)) throw new Error('unsupported')
+      // if (!(api instanceof PiefedClient)) throw new Error('unsupported')
 
       loading = true
 

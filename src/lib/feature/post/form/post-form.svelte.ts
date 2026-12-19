@@ -1,5 +1,4 @@
 import { client } from '#lib/api/client.svelte.ts'
-import { PiefedClient } from '#lib/api/piefed/adapter.ts'
 import type {
   Community,
   CommunityTag,
@@ -119,14 +118,14 @@ export class PostFormState {
       ).post_view
     }
 
-    if (api instanceof PiefedClient && api.assignFlair) {
-      const flairRes = await api.assignFlair({
-        flair_id_list: this.flairList.map((i) => i.id),
-        post_id: res.post.id,
-      })
-
-      res.tags = flairRes.tags
-    }
+    //     if (api instanceof PiefedClient && api.assignFlair) {
+    //       const flairRes = await api.assignFlair({
+    //         flair_id_list: this.flairList.map((i) => i.id),
+    //         post_id: res.post.id,
+    //       })
+    //
+    //       res.tags = flairRes.tags
+    //     }
 
     return res
   }

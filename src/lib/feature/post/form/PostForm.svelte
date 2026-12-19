@@ -1,8 +1,6 @@
 <script lang="ts">
   import { client, site } from '#lib/api/client.svelte.ts'
-  import { PiefedClient } from '#lib/api/piefed/adapter.ts'
   import type { PostView } from '#lib/api/types/index.ts'
-  import { profile } from '#lib/app/auth/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import MarkdownEditor from '#lib/app/markdown/MarkdownEditor.svelte'
@@ -13,7 +11,6 @@
   import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
   import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
   import FreeTextInput from '#lib/ui/form/FreeTextInput.svelte'
-  import MultiSelect from '#lib/ui/form/Switch.svelte'
   import ErrorContainer, { pushError } from '#lib/ui/info/ErrorContainer.svelte'
   import EndPlaceholder from '#lib/ui/layout/EndPlaceholder.svelte'
   import { CommonList, Header } from '#lib/ui/layout/index.ts'
@@ -101,7 +98,7 @@
   }
 </script>
 
-{#if profile.client instanceof PiefedClient && !editPost}
+<!-- {#if profile.client instanceof PiefedClient && !editPost}
   <div class="mb-3">
     <MultiSelect
       options={['normal', 'poll']}
@@ -113,7 +110,7 @@
       bind:selected={form.type}
     />
   </div>
-{/if}
+{/if} -->
 
 {#snippet altText()}
   <TextArea bind:value={form.altText} />

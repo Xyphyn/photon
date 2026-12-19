@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { goto } from '$app/navigation'
-  import { getClient, validateInstance } from '#lib/api/client.svelte.ts'
+  import { client, validateInstance } from '#lib/api/client.svelte.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { DEFAULT_INSTANCE_URL, LINKED_INSTANCE_URL } from '#lib/app/instance.svelte.ts'
   import { Header } from '#lib/ui/layout/index.ts'
+  import { goto } from '$app/navigation'
   import { Button, TextInput, toast } from 'mono-svelte'
   import { preventDefault } from 'svelte/legacy'
 
@@ -27,7 +27,7 @@
     try {
       if (!(await validateInstance(instance))) throw new Error($t('toast.failInstanceURL'))
 
-      await getClient(instance).passwordChangeAfterReset({
+      await client({ instanceURL: instance }).changePasswordAfterReset({
         password: password,
         password_verify: password_verify,
         token: data.token,

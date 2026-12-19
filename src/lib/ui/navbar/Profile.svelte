@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { PUBLIC_XYLIGHT_MODE } from '$app/env/public'
   import { site } from '#lib/api/client.svelte.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { t } from '#lib/app/i18n/index.ts'
   import { settings } from '#lib/app/settings.svelte.ts'
   import { theme } from '#lib/app/theme/theme.svelte.ts'
   import InstanceCard from '#lib/feature/instance/InstanceCard.svelte'
+  import { PUBLIC_XYLIGHT_MODE } from '$app/env/public'
   import {
     Badge,
     Button,
@@ -44,7 +44,7 @@
     <InstanceCard
       site={site.data.site_view}
       admins={site.data.admins}
-      taglines={site.data.taglines}
+      taglines={[site.data.tagline!]}
       version={site.data.version}
     />
   {:else}

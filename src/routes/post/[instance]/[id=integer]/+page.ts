@@ -1,5 +1,4 @@
 import { client } from '#lib/api/client.svelte.ts'
-import { PiefedClient } from '#lib/api/piefed/adapter.ts'
 import { profile } from '#lib/app/auth/index.ts'
 import { settings } from '#lib/app/settings.svelte.ts'
 import CommunityCard from '#lib/feature/community/CommunityCard.svelte'
@@ -69,7 +68,7 @@ export async function load({ params, url, route }) {
     comments: {
       post_id: Number(params.id),
       type_: 'all',
-      max_depth: profile.client instanceof PiefedClient ? max_depth - 1 : max_depth,
+      max_depth: max_depth,
       sort: sort,
       parent_id: parentId,
       limit: 10000000000,
