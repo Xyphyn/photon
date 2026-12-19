@@ -224,7 +224,12 @@
                 "totp": "TOTP",
                 "2fa": "2FA",
                 "paste": "Paste this in your authenticator app.",
-                "disabled": "2FA is disabled"
+                "disabled": "2FA is disabled",
+                "title": "Two-factor authentication",
+                "description": "Require a verification code from an authenticator app when logging in.",
+                "enabled": "2FA is enabled",
+                "enabledToast": "Two-factor authentication enabled.",
+                "disabledToast": "Two-factor authentication disabled."
             },
             "deleteAccount": {
                 "deleteContent": "Delete content",
@@ -235,9 +240,11 @@
                 "description": "If any are set, you will only see content explicitly tagged as that language. Most content, untagged, falls under 'Undetermined'."
             },
             "credentials": {
-              "title": "Manage how you log in",
-              "description": "You can enable 2FA for greater security, change your password, view logged in devices, or delete your account here."
-            }
+                "title": "Manage how you log in",
+                "description": "You can enable 2FA for greater security, change your password, view logged in devices, or delete your account here."
+            },
+            "passwordMismatch": "Passwords do not match.",
+            "stayLoggedIn": "Stay logged in"
         },
         "email": "Email",
         "setup": "Setup",
@@ -320,6 +327,20 @@
                         "title": "No blocked servers",
                         "description": "Blocking a server will hide posts from its communities from feeds."
                     }
+                },
+                "block": "Block",
+                "unblock": "Unblock",
+                "searchUser": "Search for a user to block...",
+                "searchCommunity": "Search for a community to block...",
+                "searchInstance": "Search for a server to block...",
+                "instanceScope": {
+                    "both": "Communities & users"
+                },
+                "keywords": {
+                    "title": "Keywords",
+                    "description": "Posts containing these keywords will be hidden from feeds.",
+                    "placeholder": "Enter a keyword to block...",
+                    "empty": "No blocked keywords"
                 }
             },
             "credentials": "Credentials",
@@ -338,7 +359,13 @@
             },
             "overview": "Overview",
             "submissions": "Submissions",
-            "edit": "Edit"
+            "edit": "Edit",
+            "security": {
+                "title": "Security",
+                "loginsDescription": "Active sessions currently signed in to your account.",
+                "unknownDevice": "Unknown device",
+                "noLogins": "No active logins"
+            }
         },
         "translators": "Translators",
         "accounts": "Accounts",
@@ -360,9 +387,9 @@
         "feeds": {
             "title": "Feeds",
             "feed": {
-              "item": "Feed",
-              "description1": "{{count:number;}} {{count; 1:community; default:communities;}}",
-              "description2": "by {{author}}"
+                "item": "Feed",
+                "description1": "{{count:number;}} {{count; 1:community; default:communities;}}",
+                "description2": "by {{author}}"
             }
         },
         "search": {
@@ -381,12 +408,12 @@
             "title": "Saved",
             "search": "Search your saved items",
             "placeholder": {
-              "title": "No saved items",
-              "description": "Save posts or comments, and they'll be placed here for future reference."
+                "title": "No saved items",
+                "description": "Save posts or comments, and they'll be placed here for future reference."
             },
             "noResults": {
-              "title": "No results",
-              "description": "You haven't saved anything that matches those filters."
+                "title": "No results",
+                "description": "You haven't saved anything that matches those filters."
             }
         },
         "post": {
@@ -433,20 +460,20 @@
                 "mention": "{{user}} mentioned you in {{post}}",
                 "message": "{{user}} messaged {{recipient}}",
                 "modActions": {
-                  "moderator": "A **{{community}}** moderator",
-                  "mod_ban_from_community": "{{moderator}} **banned you**",
-                  "mod_ban_from_community_inverse": "{{moderator}} **unbanned you**",
-                  "mod_add_to_community": "{{moderator}} **promoted you to moderator**",
-                  "mod_add_to_community_inverse": "{{moderator}} **demoted you as moderator**",
-                  "mod_remove_post": "{{moderator}} **removed your post**",
-                  "mod_remove_post_inverse": "{{moderator}} **restored your post**",
-                  "mod_remove_comment": "{{moderator}} **removed your comment**",
-                  "mod_remove_comment_inverse": "{{moderator}} **restored your comment**",
-                  "mod_lock_post": "{{moderator}} **locked your post**",
-                  "mod_lock_post_inverse": "{{moderator}} **unlocked your post**",
-                  "mod_lock_comment": "{{moderator}} **locked your comment**",
-                  "mod_lock_comment_inverse": "{{moderator}} **unlocked your comment**",
-                  "mod_lock_warn_comment": "{{moderator}} **warned you**"
+                    "moderator": "A **{{community}}** moderator",
+                    "mod_ban_from_community": "{{moderator}} **banned you**",
+                    "mod_ban_from_community_inverse": "{{moderator}} **unbanned you**",
+                    "mod_add_to_community": "{{moderator}} **promoted you to moderator**",
+                    "mod_add_to_community_inverse": "{{moderator}} **demoted you as moderator**",
+                    "mod_remove_post": "{{moderator}} **removed your post**",
+                    "mod_remove_post_inverse": "{{moderator}} **restored your post**",
+                    "mod_remove_comment": "{{moderator}} **removed your comment**",
+                    "mod_remove_comment_inverse": "{{moderator}} **restored your comment**",
+                    "mod_lock_post": "{{moderator}} **locked your post**",
+                    "mod_lock_post_inverse": "{{moderator}} **unlocked your post**",
+                    "mod_lock_comment": "{{moderator}} **locked your comment**",
+                    "mod_lock_comment_inverse": "{{moderator}} **unlocked your comment**",
+                    "mod_lock_warn_comment": "{{moderator}} **warned you**"
                 }
             },
             "messages": {
@@ -577,6 +604,10 @@
         "verifyEmail": {
             "message": "Your email was verified. You can now close this window.",
             "error": "Failed to verify your email."
+        },
+        "changeEmail": {
+            "title": "Change email",
+            "description": "You will need to verify the new address."
         },
         "passwordChange": {
             "title": "Change password",
@@ -806,7 +837,8 @@
         "attach": "Attach file",
         "info": "Info",
         "continue": "Continue",
-        "processing": "Processing..."
+        "processing": "Processing...",
+        "copy": "Copy"
     },
     "message": {
         "success": "Success",
@@ -852,7 +884,7 @@
         "passwordReset": "Your password was reset.",
         "loginRefresh": "Your login was refreshed.",
         "invalidLogin": "Invalid credentials",
-        "saveSettings": "Saved your user settings. If you changed your email, a verification link was sent.",
+        "saveSettings": "Saved your user settings.",
         "confirmDelete1": "Are you sure you want to delete your account?",
         "confirmDelete2": "Are you really sure?",
         "confirmDelete3": "Final warning. Are you really sure?",
@@ -871,7 +903,8 @@
         "settingsImport": "Successfully imported settings",
         "settingsImportWarning": "The imported settings don't seem valid. Are you sure you want to import this?",
         "userLoading": "Still loading your user data...",
-        "lemmyDonate": "Your account's server runs Lemmy, and the developers are requesting donations. They are able to develop Lemmy as an open source platform, free of tracking and ads, thanks to the generosity of its users.\n\nAnnually, they ask you to consider donating to support their work, and allow them to continue maintaining and improving Lemmy.\n\n[Donate](https://join-lemmy.org/donate)\n\n*Note: this is a donation to Lemmy, not Photon.*"
+        "lemmyDonate": "Your account's server runs Lemmy, and the developers are requesting donations. They are able to develop Lemmy as an open source platform, free of tracking and ads, thanks to the generosity of its users.\n\nAnnually, they ask you to consider donating to support their work, and allow them to continue maintaining and improving Lemmy.\n\n[Donate](https://join-lemmy.org/donate)\n\n*Note: this is a donation to Lemmy, not Photon.*",
+        "unblockedInstance": "Unblocked that server."
     },
     "settings": {
         "title": "Settings",
@@ -1122,12 +1155,12 @@
             "score": "Score: {{default}}"
         },
         "sidebar": {
-          "title": "Sidebar",
-          "accounts": "Accounts selector"
+            "title": "Sidebar",
+            "accounts": "Accounts selector"
         },
         "loading": "Loading",
         "element": {
-          "pageHeader": "Page header"
+            "pageHeader": "Page header"
         },
         "postDecor": {
             "openImage": "Open image: {{default}}",

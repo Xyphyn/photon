@@ -9,7 +9,7 @@
     instance?: string
   }
 
-  let { value = $bindable(), instance, ...rest }: Props = $props()
+  let { value = $bindable(), query = $bindable(), instance, ...rest }: Props = $props()
 
   async function search(query: string) {
     return (

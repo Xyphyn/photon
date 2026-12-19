@@ -2,8 +2,7 @@ import { client } from '#lib/api/client.svelte.ts'
 
 export async function load({ fetch }) {
   const response = await client({ func: fetch }).listLogins()
-
   return {
-    tokens: response,
+    logins: response.logins,
   }
 }

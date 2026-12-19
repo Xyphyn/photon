@@ -7,15 +7,15 @@
   import { UserModel } from '#lib/feature/user/user.svelte.ts'
   import { uploadStrategy } from '#lib/ui/form/files/file-upload.svelte.ts'
   import FileUpload from '#lib/ui/form/files/FileUpload.svelte'
+  import FormSection from '#lib/ui/form/FormSection.svelte'
   import FreeTextInput from '#lib/ui/form/FreeTextInput.svelte'
   import LanguageSelector from '#lib/ui/form/LanguageSelector.svelte'
   import Avatar from '#lib/ui/generic/Avatar.svelte'
   import Fixate from '#lib/ui/generic/Fixate.svelte'
   import { Header } from '#lib/ui/layout/index.ts'
-  import { Button, Label, Material, Switch, TextInput, toast } from 'mono-svelte'
+  import { Button, Material, TextInput, toast } from 'mono-svelte'
   import { DocumentPlus, Icon } from 'svelte-hero-icons/dist'
   import type { PageData } from './$types'
-  import FormSection from '#lib/ui/form/FormSection.svelte'
 
   interface Props {
     inline?: boolean

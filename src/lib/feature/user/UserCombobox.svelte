@@ -11,7 +11,13 @@
     hideOwnUser?: boolean
   }
 
-  let { value = $bindable(), instance, hideOwnUser = false, ...rest }: Props = $props()
+  let {
+    value = $bindable(),
+    query = $bindable(),
+    instance,
+    hideOwnUser = false,
+    ...rest
+  }: Props = $props()
 
   async function search(query: string) {
     const users = (
