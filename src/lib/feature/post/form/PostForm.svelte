@@ -342,10 +342,11 @@
           upload={uploadStrategy.default}
           preview={isImage(form.url) || isVideo(form.url) ? form.url : undefined}
           onupload={(res) => (form.url = res)}
+          accept="image/*,video/*"
         >
           {#snippet target(toggle)}
             <Button onclick={toggle} icon={Photo}>
-              {$t('form.post.uploadImage')}
+              {$t('form.post.uploadMedia')}
             </Button>
           {/snippet}
         </FileUpload>

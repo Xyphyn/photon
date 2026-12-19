@@ -74,7 +74,7 @@
 {@render target(toggleModal)}
 
 {#if open}
-  <Modal bind:open title={$t('form.post.uploadImage')}>
+  <Modal bind:open title={$t('form.post.uploadMedia')}>
     <form class="flex flex-col gap-2">
       <label>
         <div

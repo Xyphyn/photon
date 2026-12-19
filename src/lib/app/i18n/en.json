@@ -146,6 +146,7 @@
             "nsfw": "NSFW",
             "generateTitle": "Autofill post",
             "uploadImage": "Upload image",
+            "uploadMedia": "Upload media",
             "selectFile": "Select a file",
             "altText": "Alt text",
             "addUrl": "Add link",
