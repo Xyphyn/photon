@@ -1,10 +1,6 @@
 <script lang="ts">
-  import { goto } from '$app/navigation'
-  import { page } from '$app/state'
   import { BaseClient, type ClientType, DEFAULT_CLIENT_TYPE } from '#lib/api/base.ts'
   import { client } from '#lib/api/client.svelte.ts'
-  import { LemmyV3Client } from '#lib/api/lemmy-v3/adapter.ts'
-  import { PiefedClient } from '#lib/api/piefed/adapter.ts'
   import { profile } from '#lib/app/auth/index.ts'
   import { errorMessage } from '#lib/app/error.ts'
   import { t } from '#lib/app/i18n/index.ts'
@@ -12,6 +8,8 @@
   import { DOMAIN_REGEX_FORMS, instanceToURL } from '#lib/app/util.svelte.ts'
   import ErrorContainer, { clearErrorScope, pushError } from '#lib/ui/info/ErrorContainer.svelte'
   import { Header } from '#lib/ui/layout/index.ts'
+  import { goto } from '$app/navigation'
+  import { page } from '$app/state'
   import { Button, ButtonGroup, Note, Spinner, TextInput, toast } from 'mono-svelte'
   import { debounce } from 'mono-svelte/util/time'
   import { Identification, QuestionMarkCircle, UserCircle } from 'svelte-hero-icons/dist'
@@ -181,12 +179,7 @@
         bind:value={form.password}
         label={$t('form.password')}
         type="password"
-        minlength={form.client.name == 'piefed'
-          ? PiefedClient.constants.password.minLength
-          : LemmyV3Client.constants.password.minLength}
-        maxlength={form.client.name == 'piefed'
-          ? PiefedClient.constants.password.maxLength
-          : LemmyV3Client.constants.password.maxLength}
+        minlength={8}
         required
         class="w-full"
       />
