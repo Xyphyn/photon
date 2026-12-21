@@ -2,10 +2,10 @@ import auto from '@sveltejs/adapter-auto'
 import cloudflare from '@sveltejs/adapter-cloudflare'
 import node from '@sveltejs/adapter-node'
 import staticAdapter from '@sveltejs/adapter-static'
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
-import bun from 'svelte-adapter-bun-next'
 import { sveltekit } from '@sveltejs/kit/vite'
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
+import bun from 'svelte-adapter-bun-next'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -20,7 +20,7 @@ export default defineConfig({
       // See https://kit.svelte.dev/docs/adapters for more information about adapters.
       adapter:
         process.env.ADAPTER == 'static'
-          ? staticAdapter({ fallback: 'app.html', precompress: true })
+          ? staticAdapter({ fallback: 'index.html', precompress: true })
           : process.env.ADAPTER == 'node'
             ? node()
             : process.env.ADAPTER == 'bun'
