@@ -169,7 +169,26 @@
     }
   }
 
-  const debouncedUpdate = debounce((entries: ResizeObserverEntry[]) => {
+  const pendingHeights = new Map<number, number>()
+
+  const debouncedUpdate = debounce(() => {
+    let changed = false
+
+    for (const [index, newHeight] of pendingHeights) {
+      if (itemHeights[index] !== newHeight) {
+        itemHeights[index] = newHeight
+        changed = true
+      }
+    }
+
+    pendingHeights.clear()
+
+    if (changed && !initialRender) {
+      visibleItems = updateVisibleItems()
+    }
+  }, debounceResize)
+
+  const observer = new ResizeObserver((entries) => {
     for (const entry of entries) {
       const indexAttr = entry.target.getAttribute('data-index')
 
@@ -179,17 +198,10 @@
 
       if (isNaN(index)) continue
 
-      const newHeight = entry.contentRect.height
-
-      if (itemHeights[index] !== newHeight) {
-        itemHeights[index] = newHeight
-        if (!initialRender) visibleItems = updateVisibleItems()
-      }
+      pendingHeights.set(index, entry.contentRect.height)
     }
-  }, debounceResize)
 
-  const observer = new ResizeObserver((entries) => {
-    debouncedUpdate(entries)
+    if (pendingHeights.size > 0) debouncedUpdate()
   })
 
   onDestroy(() => {
