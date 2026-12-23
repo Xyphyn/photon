@@ -48,7 +48,7 @@
                     {...rest}
                     type="tablecell"
                     {renderers}
-                    tokens={heading.tokens}
+                    tokens={[heading]}
                     align={token.align[index]}
                   />
                 {/each}
@@ -65,7 +65,7 @@
                       {...rest}
                       type="tablecell"
                       {renderers}
-                      tokens={cell.tokens}
+                      tokens={[cell]}
                       align={token.align[index]}
                     />
                   {/each}
