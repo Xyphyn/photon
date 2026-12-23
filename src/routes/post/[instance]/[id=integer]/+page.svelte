@@ -29,7 +29,7 @@
   let { data } = $props()
 
   onMount(() => {
-    data.data.value.meta.then((i) => data.data.value.post == i.post_view)
+    data.data.value.meta.then((i) => (data.data.value.post = i.post_view))
 
     resumables.add({
       name: data.data.value.post.post.name,
