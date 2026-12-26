@@ -47,7 +47,7 @@
     Trash,
     XMark,
   } from 'svelte-hero-icons/dist'
-  import { autofillPost, PostFormState } from './postform.svelte'
+  import { autofillPost, PostFormState } from './postformstate.svelte'
 
   interface Props {
     editPost?: number
