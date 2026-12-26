@@ -30,11 +30,15 @@
           let language = locale ?? 'en'
 
           if (settings.absoluteDates) {
-            const rtf = new Intl.DateTimeFormat(language, {
-              ...options,
-              timeStyle: 'short',
-              dateStyle: 'short',
-            })
+            // Without a chosen language, follow the system's date format.
+            const rtf = new Intl.DateTimeFormat(
+              settings.language ?? undefined,
+              {
+                ...options,
+                timeStyle: 'short',
+                dateStyle: 'short',
+              },
+            )
             return rtf.format(date)
           } else {
             const rtf = new Intl.RelativeTimeFormat(language, options)

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Post, PostEvent } from '$lib/api/types'
-  import { locale, t } from '$lib/app/i18n'
+  import { t } from '$lib/app/i18n'
+  import { settings } from '$lib/app/settings.svelte'
   import Blobs from '$lib/ui/generic/Blobs.svelte'
   import { publishedToDate } from '$lib/ui/util/date'
   import RelativeDate from '$lib/ui/util/RelativeDate.svelte'
@@ -18,6 +19,9 @@
   }
 
   let { post }: Props = $props()
+
+  // Without a chosen language, follow the system's date format.
+  let dateLocale = $derived(settings.language ?? undefined)
 </script>
 
 <div class="grid grid-cols-2 gap-4">
@@ -39,7 +43,7 @@
       <Icon src={Calendar} size="20" mini />
       <h4 class="capitalize text-xl font-display">
         <date>
-          {startDate.toLocaleDateString($locale, {
+          {startDate.toLocaleDateString(dateLocale, {
             dateStyle: 'long',
           })}
         </date>
@@ -50,13 +54,13 @@
       <Icon src={Clock} size="20" mini />
       <h4 class="capitalize text-xl font-display">
         <time>
-          {startDate.toLocaleTimeString($locale, {
+          {startDate.toLocaleTimeString(dateLocale, {
             timeStyle: 'long',
           })}
         </time>
       </h4>
       <time>
-        {startDate.toLocaleTimeString($locale, {
+        {startDate.toLocaleTimeString(dateLocale, {
           timeZone: 'GMT',
           timeStyle: 'long',
         })}
