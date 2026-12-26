@@ -115,6 +115,23 @@
   }
 
   export type Renderer = keyof typeof renderers
+
+  /**
+   * Inline text can still look like a block, such as the title "- foo" or
+   * "# foo". Those have no inline renderer, so show their source as a paragraph.
+   */
+  function inlineTokens(src: string) {
+    return marked.lexer(src).map((token) =>
+      token.type == 'space' || token.type in inlineRenderers
+        ? token
+        : {
+            type: 'paragraph',
+            raw: token.raw,
+            text: token.raw,
+            tokens: marked.Lexer.lexInline(token.raw.trim()),
+          },
+    )
+  }
 </script>
 
 <script lang="ts">
@@ -148,7 +165,11 @@
     noStyle: noStyle,
   })
 
-  let tokens = $derived(marked.lexer(preprocess(source)))
+  let tokens = $derived(
+    inline
+      ? inlineTokens(preprocess(source))
+      : marked.lexer(preprocess(source)),
+  )
 </script>
 
 <svelte:element
