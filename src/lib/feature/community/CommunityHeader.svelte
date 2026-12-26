@@ -30,6 +30,7 @@
     Cog6Tooth,
     EllipsisHorizontal,
     Fire,
+    GlobeAlt,
     Icon,
     Newspaper,
     NoSymbol,
@@ -209,6 +210,16 @@
         <Icon src={Newspaper} size="16" mini />
         {$t('cards.community.modlog')}
       </MenuButton>
+      {#if !community.local}
+        <MenuButton
+          href={community.actor_id}
+          target="_blank"
+          rel="noopener noreferrer"
+          icon={GlobeAlt}
+        >
+          {$t('post.actions.more.share.global')}
+        </MenuButton>
+      {/if}
       {#if profile.isMod(community)}
         <MenuButton
           color="success-subtle"

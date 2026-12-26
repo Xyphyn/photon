@@ -29,6 +29,7 @@
     Cog6Tooth,
     EllipsisHorizontal,
     Fire,
+    GlobeAlt,
     Icon,
     Newspaper,
     NoSymbol,
@@ -235,6 +236,16 @@
         <Icon src={Newspaper} size="16" mini />
         {$t('cards.community.modlog')}
       </MenuButton>
+      {#if !community_view.community.local}
+        <MenuButton
+          href={community_view.community.actor_id}
+          target="_blank"
+          rel="noopener noreferrer"
+          icon={GlobeAlt}
+        >
+          {$t('post.actions.more.share.global')}
+        </MenuButton>
+      {/if}
       {#if profile.current?.jwt}
         {#if profile.isMod(community_view.community)}
           <MenuButton
